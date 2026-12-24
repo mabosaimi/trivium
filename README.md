@@ -28,7 +28,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 
 - `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without.
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
-- `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when it adds up to the total Wikimedia publishes, wherever the file came from.
+- `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
 - English has not been run live yet.
@@ -55,6 +55,7 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 - A build that changed anything becomes a GitHub release, `reference-ar-0001` and on, never edited, and a line in `releases.log`.
 - The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page.
 - The state is kept between runs in a draft release named `state`, so a run fetches only what is new.
+- A review sheet is not published. To read one, bring the kept state down into a clone you can push from, then write the sheet from it: `uv run python tools/publish.py restore reference-ar` and `uv run trivium sample --profile profiles/reference-ar.yaml --state state/reference-ar --out out/reference-ar`.
 
 [tools/publish.py](tools/publish.py) keeps the state and publishes, and says how the next run finishes one that stopped halfway.
 
