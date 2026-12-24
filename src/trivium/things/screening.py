@@ -38,6 +38,15 @@ def rule_properties(rules: dict[str, Condition]) -> set[str]:
     return set().union(*map(_properties, rules.values()))
 
 
+def _alone(cond: Condition) -> list[str]:
+    return [*(cond.keywords or []), *(keyword for part in cond.any or [] for keyword in _alone(part))]
+
+
+def keywords(rules: dict[str, Condition]) -> list[str]:
+    """Every keyword that excludes a thing by itself. One inside an `all` needs the other parts too."""
+    return [keyword for rule in rules.values() for keyword in _alone(rule)]
+
+
 def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Refs) -> bool:
     if cond.any is not None:
         return any(_matches(part, thing, seen, refs) for part in cond.any)

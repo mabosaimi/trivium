@@ -7,8 +7,11 @@ import httpx
 import yaml
 
 from trivium.http import Http
+from trivium.pools import POOL
+from trivium.profile import Profile
 from trivium.sources import pageviews, qrank, wiki, wikidata
 from trivium.state import State
+from trivium.things import build
 from trivium.things.facts import Refs, ThingFacts
 
 # One month's file in miniature: ar.wikipedia among its neighbours, with page 7087 under three titles.
@@ -296,3 +299,88 @@ def wikimedia(
         return httpx.Response(200, json={"batchcomplete": True, "query": {"pages": answered}})
 
     return reply
+
+
+MUSIC_IDS = {"wd:Q651785", "wd:Q3247658"}
+# Real pages of ar.wikipedia and their items, as read on 2026-12-24: the most read first.
+FOUND = [
+    ("Q79", 400490, "مصر", "country", "geography", "EG", 39678, 5.848561, ["جمهوريّة مصر العربيّة"]),
+    ("Q374365", 6915, "جدة", "city", "geography", "SA", 24924, 5.646635, []),
+    ("Q651785", 83408, "هيفاء وهبي", "singer", "music", "LB", 21511, 5.582681, []),
+    ("Q3247658", 1521, "فيروز", "singer", "music", "LB", 19361, 5.53695, ["نهاد حداد", "نهاد وديع حداد"]),
+]
+LEFT_OUT = [
+    ("Q149892", 819886, "كلب (جنس)", 362637, "excluded:adult-words", ""),
+    ("Q101081443", 7898683, "منصة مدرستي", 126579, "unmapped-kind", "platform as a service"),
+]
+
+
+def good(
+    root: Path, spoil: Callable[[list[dict], list[tuple[str, float]]], object] | None = None
+) -> tuple[State, Profile]:
+    """A state no check fails on, and its profile: four things, two to a category, all in the pool `names`.
+
+    `spoil(things, pool)` may change the rows before they are written. A pool row is (item, weight).
+    """
+    pools = {"names": {"layer": "things", "purpose": "known", "size": 4, "min_per_category": 1}}
+    profile = Profile.model_validate(reference(categories=["geography", "music"], pools=pools))
+    things = [
+        {
+            "id": f"wd:{qid}",
+            "kind": kind,
+            "category": category,
+            "regions": [region],
+            "fame": (len(FOUND) - place) / len(FOUND),
+            "fame_parts": {"views": float(views), "affinity": 3.0, "home": True, "raw": raw},
+            "names": {"ar": {"name": name, "accept": accept}},
+        }
+        for place, (qid, _, name, kind, category, region, views, raw, accept) in enumerate(FOUND)
+    ]
+    pool = [(thing["id"], thing["fame"]) for thing in things]
+    if spoil:
+        spoil(things, pool)
+    state = State(root / "state")
+    languages = dict.fromkeys(
+        [*profile.audience.languages, *(lang for thing in things for lang in thing["names"])]
+    )
+    state.write("things", things, build.thing_columns(list(languages)))
+    state.write("pools/names", [{"item": item, "weight": weight} for item, weight in pool], POOL)
+    months = [
+        {
+            "wiki": "ar.wikipedia",
+            "month": month,
+            "total_views": 84272217,
+            "pages": 2207946,
+            "kept": 200000,
+            "bytes_read": 58720256,
+        }
+        for month in ("2026-09", "2026-10", "2026-11")
+    ]
+    state.write("pageview_months", months, pageviews.MONTHS)
+    read = [(page_id, title, views) for _, page_id, title, _, _, _, views, _, _ in FOUND]
+    read += [(page_id, title, views) for _, page_id, title, views, _, _ in LEFT_OUT]
+    candidates = [
+        {
+            "wiki": "ar.wikipedia",
+            "page_id": page_id,
+            "title": title.replace(" ", "_"),
+            "views": float(views),
+            "monthly": [views] * 3,
+        }
+        for page_id, title, views in read
+    ]
+    state.write("candidates", candidates, build.CANDIDATES)
+    dropped = [
+        {
+            "wiki": "ar.wikipedia",
+            "page_id": page_id,
+            "title": title,
+            "qid": qid,
+            "views": float(views),
+            "reason": reason,
+            "detail": detail,
+        }
+        for qid, page_id, title, views, reason, detail in LEFT_OUT
+    ]
+    state.write("dropped", dropped, build.DROPPED)
+    return state, profile

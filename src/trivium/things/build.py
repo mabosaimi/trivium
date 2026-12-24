@@ -114,7 +114,8 @@ def regions(thing: ThingFacts, refs: Refs) -> list[str]:
     return sorted({code for country in countries if (code := refs.iso2(country))})
 
 
-def _columns(languages: Sequence[str]) -> dict[str, str]:
+def thing_columns(languages: Sequence[str]) -> dict[str, str]:
+    """The things table's columns: its names are a struct with one member for each language."""
     names = ", ".join(f'"{lang}" STRUCT("name" VARCHAR, "accept" VARCHAR[])' for lang in languages)
     return {
         "id": "VARCHAR",
@@ -268,6 +269,6 @@ def build_things(
     things = (
         {**thing, "fame": round((len(kept) - place) / len(kept), 6)} for place, thing in enumerate(kept)
     )
-    state.write("things", things, _columns(languages))
+    state.write("things", things, thing_columns(languages))
     state.write("dropped", dropped, DROPPED)
     return {"kept": len(kept), **dict(sorted(Counter(row["reason"] for row in dropped).items()))}

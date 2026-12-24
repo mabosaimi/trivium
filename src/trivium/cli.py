@@ -10,6 +10,7 @@ import httpx
 import typer
 
 from trivium import __version__
+from trivium.checks import KEPT, run_checks
 from trivium.http import ANONYMOUS, Http, HttpError
 from trivium.pools import build_pools
 from trivium.profile import load_profile
@@ -184,3 +185,23 @@ def pools(profile: ProfileFile, state: StateFolder) -> None:
         except ValueError as error:
             raise typer.BadParameter(str(error), param_hint="--profile") from error
     typer.echo("pools: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))
+
+
+@app.command()
+def check(profile: ProfileFile, state: StateFolder) -> None:
+    """Runs the checks a release must pass. Each prints the rows it should not have found."""
+    settings = load_profile(profile)
+    with _one_line("check"):
+        try:
+            failures = run_checks(State(state), settings)
+        except ValueError as error:
+            raise typer.BadParameter(str(error), param_hint="--profile") from error
+    for failure in failures:
+        typer.echo(f"{failure.name}:")
+        for row in failure.rows:
+            typer.echo(f"  {row}")
+        if len(failure.rows) == KEPT:
+            typer.echo(f"  and maybe more: these are the first {KEPT} rows")
+    if failures:
+        raise typer.Exit(1)
+    typer.echo("checks ok")
