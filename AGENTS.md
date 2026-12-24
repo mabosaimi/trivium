@@ -6,6 +6,8 @@
 
 `tools/check.sh` must pass before every commit. Do not pipe it: a pipe hides its exit code. `uv run ruff format .` fixes the formatting it complains about.
 
+Code that talks to a source also runs once against the real one, into a scratch state folder, before it is done. The fakes in the tests know only what was put in them.
+
 ## Writing
 
 - Short. Say a thing once.
@@ -24,6 +26,7 @@
 
 - DuckDB is 2.x and its Python API is not 1.x's. `con.sql(...)` gives a lazy relation with no `fetchone`. For one row use `con.execute(sql).fetchone()`.
 - Two `state.table(...)` in one join each need an alias: `{a} as x join {b} as y`. DuckDB 2.0 refuses bare ones, and for a semi or anti join its error talks about a missing FROM clause.
+- A MediaWiki reply over the size limit leaves whole entries out and says so only under `warnings`. Compare what came back with what was asked, as `wikidata._ask` does.
 
 ## This file
 
