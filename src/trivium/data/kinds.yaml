@@ -19,8 +19,9 @@ people:
   - { kind: model,            category: celebrities,   occupations: [Q4610556] }
   - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182] } # writer, poet, philosopher
   - { kind: painter,          category: arts,          occupations: [Q1028181] }
-  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631] } # scientist, inventor, astronaut, physician
   - { kind: businessperson,   category: tech-business, occupations: [Q43845] }
+  # Last among people: a profession from a degree is listed for many who are known for something else.
+  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631] } # scientist, inventor, astronaut, physician
 things:
   - { kind: country,          category: geography,     classes: [Q6256, Q3624078] }       # country, sovereign state
   - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972] } # city, city or town, human settlement
