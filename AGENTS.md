@@ -29,6 +29,8 @@ Code that talks to a source also runs once against the real one, into a scratch 
 - `sum` of a BIGINT is a HUGEINT. Cast it back before it is stored, or the column's type drifts without an error.
 - A temporary table or view belongs to the cursor that made it. Another cursor of the same connection does not see it.
 - `checks.py` sits beside the folder `checks/`, which holds only SQL. An `__init__.py` in that folder would hide the module.
+- An entry point in `pyproject.toml` exists only after `uv sync`.
+- `docs/contract/` is generated. After changing `contract.py`, run `uv run trivium schema --out docs/contract`.
 - A MediaWiki reply over the size limit leaves whole entries out and says so only under `warnings`. Compare what came back with what was asked, as `wikidata._ask` does.
 - Ruff sorts an import of a module that does not exist yet among the third-party ones. Tests come first here, so run `uv run ruff check --fix` again once the module is written.
 

@@ -12,8 +12,10 @@ import yaml
 from pydantic import ValidationError
 
 from trivium import __version__
-from trivium.checks import KEPT, run_checks
+from trivium.checks import KEPT, CheckFailure, run_checks
+from trivium.contract import Manifest, write_schemas
 from trivium.http import ANONYMOUS, Http, HttpError
+from trivium.outputs.release import ChecksFailed, write_release
 from trivium.pools import build_pools
 from trivium.profile import Profile, load_profile
 from trivium.sources.pageviews import (
@@ -89,6 +91,8 @@ def _one_line(command: str) -> Iterator[None]:
         DumpOrderError,
         build.NoMonths,
         MissingTable,
+        ChecksFailed,
+        FileExistsError,
     ) as error:
         typer.echo(f"{command} failed: {error}", err=True)
         raise typer.Exit(1) from error
@@ -104,6 +108,15 @@ def _profile(path: Path) -> Profile:
         raise typer.BadParameter(f"{path}: {'; '.join(faults)}", param_hint="--profile") from error
     except (OSError, yaml.YAMLError) as error:
         raise typer.BadParameter(f"{path}: {error}", param_hint="--profile") from error
+
+
+def _show(failures: list[CheckFailure]) -> None:
+    for failure in failures:
+        typer.echo(f"{failure.name}:")
+        for row in failure.rows:
+            typer.echo(f"  {row}")
+        if len(failure.rows) == KEPT:
+            typer.echo(f"  and maybe more: these are the first {KEPT} rows")
 
 
 def _moment(now: datetime | None) -> datetime:
@@ -210,12 +223,41 @@ def check(profile: ProfileFile, state: StateFolder) -> None:
             failures = run_checks(State(state), settings)
         except ValueError as error:
             raise typer.BadParameter(str(error), param_hint="--profile") from error
-    for failure in failures:
-        typer.echo(f"{failure.name}:")
-        for row in failure.rows:
-            typer.echo(f"  {row}")
-        if len(failure.rows) == KEPT:
-            typer.echo(f"  and maybe more: these are the first {KEPT} rows")
+    _show(failures)
     if failures:
         raise typer.Exit(1)
     typer.echo("checks ok")
+
+
+@app.command()
+def release(
+    profile: ProfileFile,
+    state: StateFolder,
+    out: Annotated[Path, typer.Option(help="The folder that holds the numbered releases.")],
+    now: Now = None,
+) -> None:
+    """Writes the next numbered release, if the checks pass and something changed."""
+    settings = _profile(profile)
+    store = State(state)
+    with _one_line("release"):
+        try:
+            folder = write_release(store, settings, out, _moment(now))
+        except ChecksFailed as error:
+            _show(error.failures)
+            raise
+    if folder is None:
+        (last,) = store.con.execute(f"select max(number) from {store.table('releases')}").fetchone()
+        typer.echo(f"nothing changed since release {last}")
+        return
+    made = Manifest.model_validate_json((folder / "manifest.json").read_text(encoding="utf-8"))
+    parts = [f"{made.counts['things']:,} things"]
+    if made.pools:
+        parts.append("pools " + ", ".join(f"{name} {pool.items:,}" for name, pool in made.pools.items()))
+    typer.echo(f"release {made.release}: {', '.join(parts)}, in {folder}")
+
+
+@app.command()
+def schema(out: Annotated[Path, typer.Option(help="The folder to write the JSON Schemas into.")]) -> None:
+    """Writes the JSON Schema of every shape in the contract."""
+    for path in write_schemas(out):
+        typer.echo(path)

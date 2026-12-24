@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "FameParts": {
+      "additionalProperties": true,
+      "properties": {
+        "affinity": {
+          "title": "Affinity",
+          "type": "number"
+        },
+        "home": {
+          "title": "Home",
+          "type": "boolean"
+        },
+        "raw": {
+          "title": "Raw",
+          "type": "number"
+        },
+        "views": {
+          "title": "Views",
+          "type": "number"
+        }
+      },
+      "required": [
+        "views",
+        "affinity",
+        "home",
+        "raw"
+      ],
+      "title": "FameParts",
+      "type": "object"
+    },
+    "Name": {
+      "additionalProperties": true,
+      "properties": {
+        "accept": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Accept",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Name",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "fame": {
+      "title": "Fame",
+      "type": "number"
+    },
+    "fame_parts": {
+      "$ref": "#/$defs/FameParts"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "title": "Kind",
+      "type": "string"
+    },
+    "names": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Name"
+      },
+      "title": "Names",
+      "type": "object"
+    },
+    "regions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Regions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "category",
+    "regions",
+    "fame",
+    "fame_parts",
+    "names"
+  ],
+  "title": "Thing",
+  "type": "object"
+}

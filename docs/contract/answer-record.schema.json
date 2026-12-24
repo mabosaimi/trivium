@@ -1,0 +1,123 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "answered": {
+      "title": "Answered",
+      "type": "integer"
+    },
+    "asked": {
+      "title": "Asked",
+      "type": "integer"
+    },
+    "boring": {
+      "default": 0,
+      "title": "Boring",
+      "type": "integer"
+    },
+    "correct": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Correct"
+    },
+    "day": {
+      "title": "Day",
+      "type": "string"
+    },
+    "fun": {
+      "default": 0,
+      "title": "Fun",
+      "type": "integer"
+    },
+    "guesses": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Guesses"
+    },
+    "item": {
+      "title": "Item",
+      "type": "string"
+    },
+    "ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ms"
+    },
+    "picks": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Picks",
+      "type": "object"
+    },
+    "release": {
+      "title": "Release",
+      "type": "integer"
+    },
+    "reports": {
+      "default": 0,
+      "title": "Reports",
+      "type": "integer"
+    },
+    "session": {
+      "title": "Session",
+      "type": "string"
+    },
+    "shown": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Shown",
+      "type": "array"
+    },
+    "signals": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "default": {},
+      "title": "Signals",
+      "type": "object"
+    },
+    "v": {
+      "const": 1,
+      "title": "V",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "v",
+    "item",
+    "release",
+    "session",
+    "day",
+    "asked",
+    "answered",
+    "correct"
+  ],
+  "title": "AnswerRecord",
+  "type": "object"
+}

@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "PoolInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "items": {
+          "title": "Items",
+          "type": "integer"
+        },
+        "layer": {
+          "title": "Layer",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        }
+      },
+      "required": [
+        "layer",
+        "purpose",
+        "items"
+      ],
+      "title": "PoolInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "built_at": {
+      "title": "Built At",
+      "type": "string"
+    },
+    "content_hash": {
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "engine": {
+      "title": "Engine",
+      "type": "string"
+    },
+    "fame_months": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fame Months",
+      "type": "array"
+    },
+    "format": {
+      "const": 1,
+      "title": "Format",
+      "type": "integer"
+    },
+    "languages": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Languages",
+      "type": "array"
+    },
+    "layers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Layers",
+      "type": "array"
+    },
+    "pools": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PoolInfo"
+      },
+      "title": "Pools",
+      "type": "object"
+    },
+    "profile": {
+      "title": "Profile",
+      "type": "string"
+    },
+    "release": {
+      "title": "Release",
+      "type": "integer"
+    },
+    "stage": {
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "release",
+    "stage",
+    "engine",
+    "profile",
+    "built_at",
+    "languages",
+    "layers",
+    "fame_months",
+    "counts",
+    "pools",
+    "content_hash"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

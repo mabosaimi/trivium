@@ -1,6 +1,7 @@
+import gzip
 import json
 from collections.abc import Callable, Sequence
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import httpx
@@ -384,3 +385,17 @@ def good(
     ]
     state.write("dropped", dropped, build.DROPPED)
     return state, profile
+
+
+NOW = datetime(2026, 12, 24, tzinfo=UTC)
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8") as lines:
+        return [json.loads(line) for line in lines]
+
+
+def release(root: Path, spoil=None) -> Path | None:
+    from trivium.outputs.release import write_release
+
+    return write_release(*good(root / "state", spoil), root / "out", NOW)

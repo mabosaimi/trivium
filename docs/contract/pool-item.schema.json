@@ -1,0 +1,19 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "item": {
+      "title": "Item",
+      "type": "string"
+    },
+    "weight": {
+      "title": "Weight",
+      "type": "number"
+    }
+  },
+  "required": [
+    "item",
+    "weight"
+  ],
+  "title": "PoolItem",
+  "type": "object"
+}

@@ -9,6 +9,9 @@ dependencies = ["typer", "pydantic>=2", "duckdb>=2", "httpx", "pyyaml"]
 [project.scripts]
 trivium = "trivium.cli:app"
 
+[project.entry-points."trivium.outputs"]
+release = "trivium.outputs.release:write_release"
+
 [dependency-groups]
 dev = ["pytest", "ruff"]
 
