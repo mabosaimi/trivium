@@ -1,6 +1,6 @@
 # trivium: design
 
-**Status:** step 1a (§14) is being built. The rest is designed, not built. Figures marked "measured" were taken from the real sources. [architecture.md](architecture.md) maps what is built.
+**Status:** step 1a (§14) is built, and its reference run is started by hand, not yet on a schedule. The rest is designed, not built. Figures marked "measured" were taken from the real sources. [architecture.md](architecture.md) maps what is built.
 
 ## 1. What this is and why
 
@@ -543,7 +543,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 - `sample` writes the review sheet: a readable table of random items per category and recipe, for a person to skim;
 - `export` writes a release in the public form.
 
-**State.** Everything the engine knows between runs is a folder of Parquet tables: snapshots, things, facts with their history, statements, questions, options, answers, scores, the AI cache and a run log. The engine reads and writes that folder locally. Getting it to and from wherever it is kept is the workflow's job, not the engine's: download the last published state before a run, upload the new state with the release. If a run fails, neither is uploaded, so the next run starts from the last good state.
+**State.** Everything the engine knows between runs is a folder of Parquet tables: snapshots, things, facts with their history, statements, questions, options, answers, scores, the AI cache and a run log. The engine reads and writes that folder locally. Getting it to and from wherever it is kept is the workflow's job, not the engine's: download the last kept state before a run, and after a build that passed, keep the new state and then publish. The kept state carries the last release folder, so when publishing stops halfway the next run finishes it. If the build fails, nothing is kept and nothing is published, so the next run starts from the last good state.
 
 **Schedule.** Weekly on GitHub Actions; fame is rebuilt monthly, when a new dump appears.
 - Each successful run commits one line to a release log in the repo. That line is the changelog, and it is also the activity that stops GitHub from switching the schedule off in a public repo.
@@ -566,7 +566,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 - Each fact carries a licence label. Nothing is enforced while collecting or building, and a private profile can ignore licences.
 - At public export only, anything that can't be shared is left out, and the credits file is written automatically.
 - Wikidata, page views and QRank are public domain. World Bank, Our World in Data and Mintaka ask for credit. Wikipedia text is share-alike, so hook-based statements and questions carry share-alike terms.
-- The engine's own code is proposed to be MIT (§16).
+- The engine's own code is MIT.
 
 ## 13. The stack and the repo
 
@@ -652,7 +652,6 @@ The order after step 2 can be reshuffled as answers show what is most fun.
   - several named pools with purposes, not one pool (§9);
   - a panel of models answers every question as one more check, when AI is on (§8);
   - the reference run publishes the things layer for more languages than it has packs for (§12).
-- **The code licence.** MIT is proposed.
 
 ## 17. Prior work
 

@@ -69,3 +69,7 @@ From the first real build, Arabic, December 2026 ([the review](docs/reviews/2026
 ## Working on it
 
 [tools/check.sh](tools/check.sh) formats, lints and runs the tests. [AGENTS.md](AGENTS.md) has the rules for changes.
+
+## Licence
+
+[MIT](LICENSE). A release's `credits.json` lists the sources of its data and their licences.
