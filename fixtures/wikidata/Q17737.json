@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "النظرية"
+   },
+   {
+    "language": "ar",
+    "value": "نظريات"
+   },
+   {
+    "language": "ar",
+    "value": "النظريات"
+   },
+   {
+    "language": "ar",
+    "value": "نظري"
+   },
+   {
+    "language": "ar",
+    "value": "نظريه"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "theories"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17737",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظرية"
+  },
   "en": {
    "language": "en",
    "value": "theory"

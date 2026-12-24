@@ -218,7 +218,7 @@ def things(
             )
             items = build.article_items(store)
             counts |= sync_entities(http, store, items, settings.audience.languages, today)
-            sync_refs(http, store, today, rule_properties(rules))
+            sync_refs(http, store, today, rule_properties(rules), settings.audience.languages)
             counts |= build.build_things(store, settings, months, keep)
         ok = True
     finally:

@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أندية رياضية"
+   },
+   {
+    "language": "ar",
+    "value": "نادي رياضي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "sport club"
+   },
+   {
+    "language": "en",
+    "value": "sporting club"
+   },
+   {
+    "language": "en",
+    "value": "athletics club"
+   },
+   {
+    "language": "en",
+    "value": "athletic club"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +99,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q847017",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ناد رياضي"
+  },
   "en": {
    "language": "en",
    "value": "sports club"

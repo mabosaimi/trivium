@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "structure type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q111972893",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من البنى"
+  },
   "en": {
    "language": "en",
    "value": "type of structure"

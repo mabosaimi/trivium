@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "national honorary title"
+   },
+   {
+    "language": "en",
+    "value": "national title of honor"
+   },
+   {
+    "language": "en",
+    "value": "official title of honor"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q85877875",
  "labels": {
   "en": {

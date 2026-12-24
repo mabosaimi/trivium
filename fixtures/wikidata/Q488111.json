@@ -1,5 +1,154 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ممثلة إباحية"
+   },
+   {
+    "language": "ar",
+    "value": "ممثلة اباحية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "porn star"
+   },
+   {
+    "language": "en",
+    "value": "pornstar"
+   },
+   {
+    "language": "en",
+    "value": "pornographic actress"
+   },
+   {
+    "language": "en",
+    "value": "porn actress"
+   },
+   {
+    "language": "en",
+    "value": "pornactor"
+   },
+   {
+    "language": "en",
+    "value": "adult film star"
+   },
+   {
+    "language": "en",
+    "value": "hardcore model"
+   },
+   {
+    "language": "en",
+    "value": "adult film actor"
+   },
+   {
+    "language": "en",
+    "value": "adult film actress"
+   },
+   {
+    "language": "en",
+    "value": "adult actor"
+   },
+   {
+    "language": "en",
+    "value": "adult actress"
+   },
+   {
+    "language": "en",
+    "value": "XXX star"
+   },
+   {
+    "language": "en",
+    "value": "adult pornographic actor"
+   },
+   {
+    "language": "en",
+    "value": "adult pornographic actress"
+   },
+   {
+    "language": "en",
+    "value": "pornstars"
+   },
+   {
+    "language": "en",
+    "value": "porn stars"
+   },
+   {
+    "language": "en",
+    "value": "adult performer"
+   },
+   {
+    "language": "en",
+    "value": "pornographic film actresses"
+   },
+   {
+    "language": "en",
+    "value": "adult model"
+   },
+   {
+    "language": "en",
+    "value": "adult models"
+   },
+   {
+    "language": "en",
+    "value": "adult film actresses"
+   },
+   {
+    "language": "en",
+    "value": "adult entertainer"
+   },
+   {
+    "language": "en",
+    "value": "pornographic performer"
+   },
+   {
+    "language": "en",
+    "value": "adult movies actress"
+   },
+   {
+    "language": "en",
+    "value": "adult movies actor"
+   },
+   {
+    "language": "en",
+    "value": "adult porn star"
+   },
+   {
+    "language": "en",
+    "value": "adult entertainment performer"
+   },
+   {
+    "language": "en",
+    "value": "adult film performer"
+   },
+   {
+    "language": "en",
+    "value": "professional porn star"
+   },
+   {
+    "language": "en",
+    "value": "adult entertainers"
+   },
+   {
+    "language": "en",
+    "value": "adult star"
+   },
+   {
+    "language": "en",
+    "value": "adult stars"
+   },
+   {
+    "language": "en",
+    "value": "porn actor"
+   },
+   {
+    "language": "en",
+    "value": "pornographic actor"
+   }
+  ]
+ },
  "claims": {
   "P136": [
    {
@@ -29,6 +178,40 @@
       "value": "Digital Playground Girls 2010.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "pornographic actress"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "ممثلة إباحية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -106,10 +289,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "pornographic actor"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q488111",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ممثل إباحي"
+  },
   "en": {
    "language": "en",
    "value": "pornographic film actor"

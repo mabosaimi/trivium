@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فلم تاريخ"
+   },
+   {
+    "language": "ar",
+    "value": "فيلم تاريخي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "historical movie"
+   },
+   {
+    "language": "en",
+    "value": "period film"
+   },
+   {
+    "language": "en",
+    "value": "historical fiction film"
+   },
+   {
+    "language": "en",
+    "value": "history film"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17013749",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم تاريخي"
+  },
   "en": {
    "language": "en",
    "value": "historical film"

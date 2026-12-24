@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sentential constituent"
+   },
+   {
+    "language": "en",
+    "value": "syntactic constituent"
+   },
+   {
+    "language": "en",
+    "value": "syntactic construction"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +36,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1786828",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مكون"
+  },
   "en": {
    "language": "en",
    "value": "constituent"

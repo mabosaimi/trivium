@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الخدمة الإلكترونية"
+   },
+   {
+    "language": "ar",
+    "value": "خدمات إلكترونية"
+   },
+   {
+    "language": "ar",
+    "value": "الخدمات الإلكترونية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "electronic services"
+   },
+   {
+    "language": "en",
+    "value": "electronic transactions"
+   },
+   {
+    "language": "en",
+    "value": "electronic service"
+   },
+   {
+    "language": "en",
+    "value": "digital service"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1273271",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خدمة إلكترونية"
+  },
   "en": {
    "language": "en",
    "value": "e-service"

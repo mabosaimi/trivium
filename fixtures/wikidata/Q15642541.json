@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كيانات إقليمية جغرافية إنسانية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "anthropogeographic territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "human territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "artificial territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "anthropogeographic entity"
+   },
+   {
+    "language": "en",
+    "value": "cultural territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "organisational territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "human geographic territorial entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +111,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15642541",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان إقليمي جغرافي إنساني"
+  },
   "en": {
    "language": "en",
    "value": "human-geographic territorial entity"

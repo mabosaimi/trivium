@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صنف ميتا ترتيب متغير"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "mixed-order class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q23958852",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب المتغير"
+  },
   "en": {
    "language": "en",
    "value": "variable-order class"

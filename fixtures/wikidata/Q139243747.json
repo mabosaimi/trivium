@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of artifical object"
+   },
+   {
+    "language": "en",
+    "value": "type of intellectual work"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q139243747",
  "labels": {
   "en": {

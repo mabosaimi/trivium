@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "rigid non-sortal"
+   },
+   {
+    "language": "en",
+    "value": "rigid nonsortal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:RigidMixin"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +74,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141700576",
  "labels": {
   "en": {

@@ -38,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4530267",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة بيئية من النباتات"
+  },
   "en": {
    "language": "en",
    "value": "ecological group of plants"

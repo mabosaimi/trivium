@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Mercia"
+   },
+   {
+    "language": "en",
+    "value": "Miercna"
+   }
+  ]
+ },
  "claims": {
   "P31": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q105092",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مرسيا"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of Mercia"

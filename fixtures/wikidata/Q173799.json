@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الترفيه"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Entertainment"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +83,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q173799",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ترفيه"
+  },
   "en": {
    "language": "en",
    "value": "entertainment"

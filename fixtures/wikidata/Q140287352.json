@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فئة مهنية"
+   },
+   {
+    "language": "ar",
+    "value": "تصنيف مهني"
+   },
+   {
+    "language": "ar",
+    "value": "فئة تصنيف للمهن"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "occupational class"
+   },
+   {
+    "language": "en",
+    "value": "occupational category"
+   },
+   {
+    "language": "en",
+    "value": "occupational classification category"
+   },
+   {
+    "language": "en",
+    "value": "occupation classification group"
+   },
+   {
+    "language": "en",
+    "value": "occupation category"
+   },
+   {
+    "language": "en",
+    "value": "class of occupations"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q140287352",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فئة تصنيف مهني"
+  },
   "en": {
    "language": "en",
    "value": "occupational classification group"

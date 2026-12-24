@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "location"
+   },
+   {
+    "language": "en",
+    "value": "location (GMEOW)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gmeow:Location"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +108,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142324757",
  "labels": {
   "en": {

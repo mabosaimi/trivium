@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الجمهورية العربية"
+   },
+   {
+    "language": "ar",
+    "value": "الوحدة السورية-المصرية"
+   },
+   {
+    "language": "ar",
+    "value": "الجمهوريه العربيه المتحده"
+   },
+   {
+    "language": "ar",
+    "value": "جمهورية عربية متحدة"
+   },
+   {
+    "language": "ar",
+    "value": "الوحدة بين سوريا ومصر"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "UAR"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -107,8 +136,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q170468",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الجمهورية العربية المتحدة"
+  },
   "en": {
    "language": "en",
    "value": "United Arab Republic"

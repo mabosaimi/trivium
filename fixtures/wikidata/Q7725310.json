@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سلسلة من الأعمال الإبداعية"
+   },
+   {
+    "language": "ar",
+    "value": "سلسلة أعمال"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "serial"
+   },
+   {
+    "language": "en",
+    "value": "series of works"
+   },
+   {
+    "language": "en",
+    "value": "series fiction"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +99,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7725310",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سلسلة أعمال إبداعية"
+  },
   "en": {
    "language": "en",
    "value": "series of creative works"

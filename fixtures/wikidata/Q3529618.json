@@ -55,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3529618",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لقب أكاديمي"
+  },
   "en": {
    "language": "en",
    "value": "academic title"

@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "temporarily empty class"
+   },
+   {
+    "language": "en",
+    "value": "currently empty set"
+   },
+   {
+    "language": "en",
+    "value": "temporarily empty set"
+   },
+   {
+    "language": "en",
+    "value": "currently nonexistent class"
+   },
+   {
+    "language": "en",
+    "value": "temporarily nonexistent"
+   },
+   {
+    "language": "en",
+    "value": "dormant class"
+   },
+   {
+    "language": "en",
+    "value": "class in abeyance"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +71,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q86098365",
  "labels": {
   "en": {

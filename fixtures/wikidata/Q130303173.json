@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of service"
+   },
+   {
+    "language": "en",
+    "value": "category of service"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q130303173",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع خدمة"
+  },
   "en": {
    "language": "en",
    "value": "service type"

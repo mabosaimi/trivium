@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kurul"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +113,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4358176",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجلس"
+  },
   "en": {
    "language": "en",
    "value": "council"

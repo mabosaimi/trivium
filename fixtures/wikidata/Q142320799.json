@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "object type"
+   },
+   {
+    "language": "en",
+    "value": "type of object"
+   },
+   {
+    "language": "en",
+    "value": "object universal"
+   },
+   {
+    "language": "en",
+    "value": "functional complex type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:ObjectType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:ObjectUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +69,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142320799",
  "labels": {
   "en": {

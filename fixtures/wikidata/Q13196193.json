@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "portion"
+   },
+   {
+    "language": "en",
+    "value": "piece"
+   },
+   {
+    "language": "en",
+    "value": "element"
+   },
+   {
+    "language": "en",
+    "value": "sub-item"
+   },
+   {
+    "language": "en",
+    "value": "entity part"
+   },
+   {
+    "language": "en",
+    "value": "part of a whole"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:EntityPart"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +90,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q13196193",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "جزء"
+  },
   "en": {
    "language": "en",
    "value": "part"

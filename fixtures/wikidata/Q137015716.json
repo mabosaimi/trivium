@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "location type"
+   },
+   {
+    "language": "en",
+    "value": "place type"
+   },
+   {
+    "language": "en",
+    "value": "type of place"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sem:PlaceType"
+   },
+   {
+    "language": "mul",
+    "value": "pair:PlaceType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q137015716",
  "labels": {
   "en": {

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "naming scheme"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q863247",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تسمية"
+  },
   "en": {
    "language": "en",
    "value": "nomenclature"

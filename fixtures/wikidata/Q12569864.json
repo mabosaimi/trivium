@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12569864",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان اقتصادي"
+  },
   "en": {
    "language": "en",
    "value": "economic entity"

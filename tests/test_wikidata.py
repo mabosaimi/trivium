@@ -34,6 +34,7 @@ ENTITY = {
         "mul": {"language": "mul", "value": "Test Person"},
     },
     "aliases": {"ar": [{"language": "ar", "value": "تجريبي"}]},
+    "descriptions": {"ar": {"language": "ar", "value": "لاعب كرة قدم تجريبي"}},
     "claims": {
         "P31": [item("P31", "Q5")],
         "P106": [item("P106", "Q937857"), item("P106", "Q33999", rank="deprecated")],
@@ -58,6 +59,11 @@ def thing(qid, rev=1, **claims):
 
 def ref(qid, label, lang="en", **claims):
     return {**thing(qid, **claims), "labels": {lang: {"language": lang, "value": label}}}
+
+
+def form(prop, text, lang, **kw):
+    """A female or male form of an item's label."""
+    return claim(prop, "monolingualtext", {"text": text, "language": lang}, **kw)
 
 
 def wikidata(*entities):
@@ -136,6 +142,7 @@ def test_compact_keeps_what_later_steps_need():
     assert (row["qid"], row["lastrevid"], row["modified"]) == ("Q9000000002", 100, "2026-12-20T10:00:00Z")
     assert json.loads(row["labels"]) == {"ar": "شخص تجريبي", "mul": "Test Person"}
     assert json.loads(row["aliases"]) == {"ar": ["تجريبي"]}
+    assert json.loads(row["descriptions"]) == {"ar": "لاعب كرة قدم تجريبي"}
     by = {(c["property"], c["value_type"]): c for c in claims}
     assert {c["property"] for c in claims} == {"P31", "P106", "P569", "P570", "P2048", "P18"}
     assert json.loads(by[("P569", "time")]["value"]) == {"time": "+1987-06-24T00:00:00Z", "precision": 11}
@@ -300,7 +307,7 @@ def test_languages_always_include_the_shared_label():
     h, sent, _ = client(wikidata(thing("Q615")), per_minute=6000)
     list(fetch_entities(h, ["Q615"], ["ar"]))
     assert sent[0].url.params["languages"] == "ar|mul"
-    assert sent[0].url.params["props"] == "info|labels|aliases|claims"
+    assert sent[0].url.params["props"] == "info|labels|aliases|descriptions|claims"
 
 
 def test_a_new_item_skips_the_revision_request(tmp_path):
@@ -316,6 +323,7 @@ def test_a_new_item_skips_the_revision_request(tmp_path):
             "2026-12-20T10:00:00Z",
             '{"ar":"شخص تجريبي","mul":"Test Person"}',
             '{"ar":["تجريبي"]}',
+            '{"ar":"لاعب كرة قدم تجريبي"}',
             ["ar", "mul"],
             D1,
             D1,
@@ -332,7 +340,8 @@ def test_an_unchanged_item_is_not_fetched_again(tmp_path):
     assert counts == {"checked": 1, "fetched": 0, "gone": 0}
     assert [request.url.params["props"] for request in sent] == ["info"]
     assert claims_of(s, "count(*), min(first_seen), max(first_seen), min(last_seen)") == [(7, D1, D1, D2)]
-    assert s.con.sql(f"select fetched_on, checked_on from {s.table('entities')}").fetchall() == [(D1, D2)]
+    kept = s.con.sql(f"select descriptions, fetched_on, checked_on from {s.table('entities')}").fetchall()
+    assert kept == [('{"ar":"لاعب كرة قدم تجريبي"}', D1, D2)]
 
 
 def test_an_item_checked_today_is_left_alone(tmp_path):
@@ -374,7 +383,8 @@ def test_a_changed_value_starts_a_new_history(tmp_path):
     changed["claims"]["P106"][0] = item("P106", "Q177220")
     counts, sent = sync(s, D2, changed)
     assert counts == {"checked": 1, "fetched": 1, "gone": 0}
-    assert [request.url.params["props"] for request in sent] == ["info", "info|labels|aliases|claims"]
+    asked = [request.url.params["props"] for request in sent]
+    assert asked == ["info", "info|labels|aliases|descriptions|claims"]
     history = {value: (first, last) for prop, value, first, last in claims_of(s) if prop in ("P31", "P106")}
     assert history == {
         "Q5": (D1, D2),
@@ -486,11 +496,45 @@ def test_refs_walk_up_the_subclasses(tmp_path):
     assert refs_of(s, "distinct fetched_on") == [(D1,)]
 
 
-def test_refs_ask_for_labels_and_claims_in_english(tmp_path):
+def test_refs_ask_in_english_and_the_languages_given(tmp_path):
     s = State(tmp_path)
     sync(s, D1, thing("Q1", P31=["Q515"]))
-    [request] = refs_sync(s, D1, ref("Q515", "city"))
-    assert request.url.params["props"] == "labels|claims" and request.url.params["languages"] == "en|mul"
+    [request] = refs_sync(s, D1, ref("Q515", "city"), languages=["ar"])
+    assert request.url.params["props"] == "labels|aliases|claims"
+    assert request.url.params["languages"] == "ar|en|mul"
+
+
+def test_refs_keep_the_names_of_each_language(tmp_path):
+    s = State(tmp_path)
+    sync(s, D1, thing("Q1", P106=["Q33999"]))
+    actor = ref("Q33999", "actor")
+    actor["labels"]["ar"] = {"language": "ar", "value": "ممثل"}
+    actor["aliases"] = {"en": [{"language": "en", "value": "thespian"}]}
+    actor["claims"] = {
+        "P2521": [
+            form("P2521", "actress", "en"),
+            form("P2521", "ممثلة", "ar"),
+            form("P2521", "actrice", "fr"),
+            form("P2521", "actoress", "en", rank="deprecated"),
+            claim("P2521", "monolingualtext", snaktype="somevalue"),
+        ],
+        "P3321": [form("P3321", "actor", "en")],
+    }
+    refs_sync(s, D1, actor, languages=["ar"])
+    [(names, languages)] = refs_of(s, "names, languages")
+    # The label, the aliases, then the female and male forms of the label, each once.
+    assert json.loads(names) == {"ar": ["ممثل", "ممثلة"], "en": ["actor", "thespian", "actress"]}
+    assert languages == ["ar", "en", "mul"]
+
+
+def test_a_ref_stored_without_a_language_is_fetched_again(tmp_path):
+    s = State(tmp_path)
+    sync(s, D1, thing("Q1", P31=["Q515"]))
+    refs_sync(s, D1, ref("Q515", "city"), languages=["ar"])
+    assert refs_sync(s, D1, ref("Q515", "city"), languages=["ar"]) == []
+    [request] = refs_sync(s, D1, ref("Q515", "city"), languages=["fr"])
+    # What the first profile reads is kept.
+    assert request.url.params["languages"] == "ar|en|fr|mul"
 
 
 def test_refs_read_the_country_code(tmp_path):
@@ -606,7 +650,7 @@ def test_a_dead_refs_sync_keeps_what_it_saved(tmp_path):
 def test_refs_stored_without_classes_have_none(tmp_path):
     s = State(tmp_path)
     sync(s, D1, thing("Q1", P31=["Q515"]))
-    s.write("refs", [{"qid": "Q515", "label": "city", "fetched_on": D1}], REFS)
+    s.write("refs", [{"qid": "Q515", "label": "city", "languages": ["en", "mul"], "fetched_on": D1}], REFS)
     assert refs_sync(s, D1) == []
 
 

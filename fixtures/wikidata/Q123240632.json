@@ -1,5 +1,48 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "bfo:SDC"
+   },
+   {
+    "language": "en",
+    "value": "bfo:SpecifcallyDependentContinuant"
+   },
+   {
+    "language": "en",
+    "value": "SDC"
+   },
+   {
+    "language": "en",
+    "value": "attribute"
+   },
+   {
+    "language": "en",
+    "value": "attributed"
+   },
+   {
+    "language": "en",
+    "value": "sio:Attribute"
+   },
+   {
+    "language": "en",
+    "value": "quality or realizable entity"
+   },
+   {
+    "language": "en",
+    "value": "realizable entity or quality"
+   },
+   {
+    "language": "en",
+    "value": "characteristic"
+   },
+   {
+    "language": "en",
+    "value": "specifically_dependent_continuant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +117,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q123240632",
  "labels": {
   "en": {

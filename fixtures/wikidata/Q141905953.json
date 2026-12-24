@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "composite entity"
+   },
+   {
+    "language": "en",
+    "value": "pm:CompositeEntity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +32,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141905953",
  "labels": {
   "en": {

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "group movement"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +77,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3533467",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حركة"
+  },
   "en": {
    "language": "en",
    "value": "group action"

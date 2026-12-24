@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سمسارة"
+   },
+   {
+    "language": "ar",
+    "value": "وسيط"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +21,24 @@
       "value": "NY stock exchange gsc 5a30622.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "سمسارة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -53,10 +82,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q160117",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سمسار"
+  },
   "en": {
    "language": "en",
    "value": "broker"

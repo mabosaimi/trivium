@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فيلم دراما"
+   },
+   {
+    "language": "ar",
+    "value": "مسلسل دراما"
+   },
+   {
+    "language": "ar",
+    "value": "فلم درامي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "drama movie"
+   },
+   {
+    "language": "en",
+    "value": "drama"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q130232",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم دراما"
+  },
   "en": {
    "language": "en",
    "value": "drama film"

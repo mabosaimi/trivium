@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ممارسة"
+   },
+   {
+    "language": "ar",
+    "value": "نشاط إنساني"
+   },
+   {
+    "language": "ar",
+    "value": "نشاط بشري متعمد"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "willful action"
+   },
+   {
+    "language": "en",
+    "value": "purposeful action"
+   },
+   {
+    "language": "en",
+    "value": "purposeful activity"
+   },
+   {
+    "language": "en",
+    "value": "deliberate action"
+   },
+   {
+    "language": "en",
+    "value": "deliberate activity"
+   },
+   {
+    "language": "en",
+    "value": "intentional human action"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q451967",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نشاط بشري مقصود"
+  },
   "en": {
    "language": "en",
    "value": "intentional human activity"

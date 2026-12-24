@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "political science term"
+   },
+   {
+    "language": "en",
+    "value": "political science concept"
+   },
+   {
+    "language": "en",
+    "value": "political term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q33104069",
  "labels": {
   "en": {

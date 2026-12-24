@@ -1,6 +1,14 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "United Nations High Commissioner for Refugees Goodwill Ambassador"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -72,10 +80,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q3346582",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سفير النوايا الحسنة لمفوضية الأمم المتحدة لشؤون اللاجئين"
+  },
   "en": {
    "language": "en",
    "value": "UNHCR Goodwill Ambassador"

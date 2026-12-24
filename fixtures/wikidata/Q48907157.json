@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "part of populated place"
+   },
+   {
+    "language": "en",
+    "value": "part of a populated place"
+   },
+   {
+    "language": "en",
+    "value": "section of a populated place"
+   },
+   {
+    "language": "en",
+    "value": "section of human settlement"
+   },
+   {
+    "language": "en",
+    "value": "part of human settlement"
+   },
+   {
+    "language": "en",
+    "value": "P.PPLX"
+   },
+   {
+    "language": "en",
+    "value": "PPLX"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +69,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q48907157",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة مأهولة بالسكان"
+  },
   "en": {
    "language": "en",
    "value": "section of populated place"

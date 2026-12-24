@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "borderless country"
+   },
+   {
+    "language": "en",
+    "value": "borderless state"
+   },
+   {
+    "language": "en",
+    "value": "island state"
+   },
+   {
+    "language": "en",
+    "value": "borderless nation"
+   },
+   {
+    "language": "en",
+    "value": "island nation"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +112,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q112099",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة جزرية"
+  },
   "en": {
    "language": "en",
    "value": "island country"

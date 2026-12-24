@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "agent"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "rdac:C10002"
+   },
+   {
+    "language": "mul",
+    "value": "cco:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "prov:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "iof-core:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "foaf:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "gmeow:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "lrmer:E6"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,6 +145,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141248991",
  "labels": {
   "en": {

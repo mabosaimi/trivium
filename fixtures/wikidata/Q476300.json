@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "rivalry"
+   },
+   {
+    "language": "en",
+    "value": "competitive behavior"
+   },
+   {
+    "language": "en",
+    "value": "competitive behaviour"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -115,8 +130,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q476300",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منافسة"
+  },
   "en": {
    "language": "en",
    "value": "competition"

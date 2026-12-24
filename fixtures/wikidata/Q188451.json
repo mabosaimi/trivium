@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نمط موسيقي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "music style"
+   },
+   {
+    "language": "en",
+    "value": "musical genre"
+   },
+   {
+    "language": "en",
+    "value": "musical style"
+   },
+   {
+    "language": "en",
+    "value": "genre of music"
+   },
+   {
+    "language": "en",
+    "value": "style of music"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +103,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q188451",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "music genre"

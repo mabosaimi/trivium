@@ -1,6 +1,41 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الخبير"
+   },
+   {
+    "language": "ar",
+    "value": "خبير (اقتصاد)"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "experts"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "خبيرة"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
   "P279": [
    {
     "mainsnak": {
@@ -89,10 +124,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q381160",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خبير"
+  },
   "en": {
    "language": "en",
    "value": "expert"

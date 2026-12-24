@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "England"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -73,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q179876",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة إنجلترا"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of England"

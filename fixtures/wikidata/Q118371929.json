@@ -1,6 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "web videographer"
+   },
+   {
+    "language": "en",
+    "value": "internet videographer"
+   },
+   {
+    "language": "en",
+    "value": "web video creator"
+   },
+   {
+    "language": "en",
+    "value": "online video producer"
+   },
+   {
+    "language": "en",
+    "value": "online video creator"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -38,8 +62,10 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q118371929",
  "labels": {
   "en": {

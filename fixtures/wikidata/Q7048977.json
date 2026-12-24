@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شيء مجرد"
+   },
+   {
+    "language": "ar",
+    "value": "كيان لامادي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "abstractum"
+   },
+   {
+    "language": "en",
+    "value": "non-physical entity"
+   },
+   {
+    "language": "en",
+    "value": "abstract entity"
+   },
+   {
+    "language": "en",
+    "value": "intangible"
+   },
+   {
+    "language": "en",
+    "value": "intangible object"
+   },
+   {
+    "language": "en",
+    "value": "intangible thing"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "schema:Intangible"
+   },
+   {
+    "language": "mul",
+    "value": "omega:IntangibleObject"
+   },
+   {
+    "language": "mul",
+    "value": "cyc:Intangible"
+   },
+   {
+    "language": "mul",
+    "value": "akts:Intangible-Thing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +129,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7048977",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان مجرد"
+  },
   "en": {
    "language": "en",
    "value": "intangible entity"

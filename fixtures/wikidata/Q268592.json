@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "economic industry"
+   },
+   {
+    "language": "en",
+    "value": "industrial branch"
+   },
+   {
+    "language": "en",
+    "value": "industry (economics)"
+   },
+   {
+    "language": "en",
+    "value": "industries"
+   },
+   {
+    "language": "en",
+    "value": "industrial sector"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +78,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q268592",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صناعة"
+  },
   "en": {
    "language": "en",
    "value": "industry"

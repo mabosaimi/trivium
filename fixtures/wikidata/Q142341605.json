@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "fibo-be-ge-ge:GovernmentBody"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142341605",
  "labels": {
   "en": {

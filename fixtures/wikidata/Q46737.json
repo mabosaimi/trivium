@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "اصول"
+   },
+   {
+    "language": "ar",
+    "value": "الأصول"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "assets"
+   },
+   {
+    "language": "en",
+    "value": "Assets"
+   },
+   {
+    "language": "en",
+    "value": "economic asset"
+   },
+   {
+    "language": "en",
+    "value": "business asset"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +69,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q46737",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أصول"
+  },
   "en": {
    "language": "en",
    "value": "asset"

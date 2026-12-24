@@ -307,6 +307,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "لاعب كرة قدم برتغالي (مواليد 1985)"
+  },
+  "en": {
+   "language": "en",
+   "value": "Portuguese association football player (born 1985)"
+  }
+ },
  "id": "Q11571",
  "labels": {
   "ar": {

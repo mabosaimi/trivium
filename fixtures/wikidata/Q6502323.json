@@ -1,5 +1,56 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الجزئية (ما وراء الطبيعة)"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "individual"
+   },
+   {
+    "language": "en",
+    "value": "entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Individual"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Particular"
+   },
+   {
+    "language": "mul",
+    "value": "yamato:Particular"
+   },
+   {
+    "language": "mul",
+    "value": "gum:GUMThing"
+   },
+   {
+    "language": "mul",
+    "value": "db:Particular"
+   },
+   {
+    "language": "mul",
+    "value": "gsoc:Particular"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Entity"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Individual"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +91,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6502323",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الجزئية"
+  },
   "en": {
    "language": "en",
    "value": "particular"

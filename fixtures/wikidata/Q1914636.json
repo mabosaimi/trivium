@@ -1,5 +1,92 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عملية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "act"
+   },
+   {
+    "language": "en",
+    "value": "action"
+   },
+   {
+    "language": "en",
+    "value": "operation"
+   },
+   {
+    "language": "en",
+    "value": "doing"
+   },
+   {
+    "language": "en",
+    "value": "do"
+   },
+   {
+    "language": "en",
+    "value": "acting"
+   },
+   {
+    "language": "en",
+    "value": "practice"
+   },
+   {
+    "language": "en",
+    "value": "process"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "db:Process"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Process"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Process"
+   },
+   {
+    "language": "mul",
+    "value": "yamato:Process"
+   },
+   {
+    "language": "mul",
+    "value": "rfm:Process"
+   },
+   {
+    "language": "mul",
+    "value": "ffo:Process"
+   },
+   {
+    "language": "mul",
+    "value": "proton:Event"
+   },
+   {
+    "language": "mul",
+    "value": "as:Activity"
+   },
+   {
+    "language": "mul",
+    "value": "glo:Activity"
+   },
+   {
+    "language": "mul",
+    "value": "af-p:Activity"
+   },
+   {
+    "language": "mul",
+    "value": "sty:T052"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +159,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1914636",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نشاط"
+  },
   "en": {
    "language": "en",
    "value": "activity"

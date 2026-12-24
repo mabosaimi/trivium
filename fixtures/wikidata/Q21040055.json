@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جانب موضوع"
+   },
+   {
+    "language": "ar",
+    "value": "مظهر موضوع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "facet"
+   },
+   {
+    "language": "en",
+    "value": "aspect of"
+   },
+   {
+    "language": "en",
+    "value": "facet on"
+   },
+   {
+    "language": "en",
+    "value": "thematic aspect"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +69,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q21040055",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عنصر موضوع"
+  },
   "en": {
    "language": "en",
    "value": "aspect"

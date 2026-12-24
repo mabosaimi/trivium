@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "individuals"
+   },
+   {
+    "language": "en",
+    "value": "individual person"
+   },
+   {
+    "language": "en",
+    "value": "individual organism"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +87,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q795052",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فرد"
+  },
   "en": {
    "language": "en",
    "value": "individual"

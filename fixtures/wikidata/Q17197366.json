@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of an organization"
+   },
+   {
+    "language": "en",
+    "value": "org type"
+   },
+   {
+    "language": "en",
+    "value": "type of organisation"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +104,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17197366",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من منظمة"
+  },
   "en": {
    "language": "en",
    "value": "type of organization"

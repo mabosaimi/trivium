@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "d0:CognitiveEntity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141751599",
  "labels": {
   "en": {

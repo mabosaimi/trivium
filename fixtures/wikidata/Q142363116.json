@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gmeow:InformationObject"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +81,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142363116",
  "labels": {
   "en": {

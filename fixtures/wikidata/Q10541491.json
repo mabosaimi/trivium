@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الشكل القانوني"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q10541491",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شكل قانوني"
+  },
   "en": {
    "language": "en",
    "value": "legal form"

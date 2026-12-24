@@ -1,5 +1,136 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أمريكا"
+   },
+   {
+    "language": "ar",
+    "value": "و م أ"
+   },
+   {
+    "language": "ar",
+    "value": "الولايات المتحدة الأمريكية"
+   },
+   {
+    "language": "ar",
+    "value": "و.م.أ"
+   },
+   {
+    "language": "ar",
+    "value": "و م"
+   },
+   {
+    "language": "ar",
+    "value": "و.م"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "the States"
+   },
+   {
+    "language": "en",
+    "value": "the United States of America"
+   },
+   {
+    "language": "en",
+    "value": "US of America"
+   },
+   {
+    "language": "en",
+    "value": "the US"
+   },
+   {
+    "language": "en",
+    "value": "the U.S."
+   },
+   {
+    "language": "en",
+    "value": "the US of A"
+   },
+   {
+    "language": "en",
+    "value": "U.S. of America"
+   },
+   {
+    "language": "en",
+    "value": "the US of America"
+   },
+   {
+    "language": "en",
+    "value": "the USA"
+   },
+   {
+    "language": "en",
+    "value": "the U.S.A."
+   },
+   {
+    "language": "en",
+    "value": "the U.S. of A"
+   },
+   {
+    "language": "en",
+    "value": "US of A"
+   },
+   {
+    "language": "en",
+    "value": "the U.S. of America"
+   },
+   {
+    "language": "en",
+    "value": "the United States"
+   },
+   {
+    "language": "en",
+    "value": "Merica"
+   },
+   {
+    "language": "en",
+    "value": "Murica"
+   },
+   {
+    "language": "en",
+    "value": "U. S."
+   },
+   {
+    "language": "en",
+    "value": "U. S. A."
+   },
+   {
+    "language": "en",
+    "value": "United States of America"
+   },
+   {
+    "language": "en",
+    "value": "'Murica"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "US"
+   },
+   {
+    "language": "mul",
+    "value": "USA"
+   },
+   {
+    "language": "mul",
+    "value": "EUA"
+   },
+   {
+    "language": "mul",
+    "value": "U.S."
+   },
+   {
+    "language": "mul",
+    "value": "U.S.A."
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -1059,8 +1190,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q30",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الولايات المتحدة"
+  },
   "en": {
    "language": "en",
    "value": "United States"

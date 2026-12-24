@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "subtype"
+   },
+   {
+    "language": "en",
+    "value": "sub-kind"
+   },
+   {
+    "language": "en",
+    "value": "sub-type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:SubKind"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:SubKind"
+   },
+   {
+    "language": "mul",
+    "value": "logic:SubKind"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +69,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141444839",
  "labels": {
   "en": {

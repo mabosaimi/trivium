@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "romance fiction"
+   },
+   {
+    "language": "en",
+    "value": "love story"
+   },
+   {
+    "language": "en",
+    "value": "love fiction"
+   },
+   {
+    "language": "en",
+    "value": "romance"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q19765983",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خيال رومانسي"
+  },
   "en": {
    "language": "en",
    "value": "romantic fiction"

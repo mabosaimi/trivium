@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "indicator"
+   },
+   {
+    "language": "en",
+    "value": "indication"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +66,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3695082",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "علامة"
+  },
   "en": {
    "language": "en",
    "value": "sign"

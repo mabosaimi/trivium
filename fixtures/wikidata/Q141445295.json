@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "category"
+   },
+   {
+    "language": "en",
+    "value": "non-sortal rigid category"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:Category"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Category"
+   },
+   {
+    "language": "mul",
+    "value": "logic:Category"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +65,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141445295",
  "labels": {
   "en": {

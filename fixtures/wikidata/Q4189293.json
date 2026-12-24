@@ -70,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4189293",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رتبة"
+  },
   "en": {
    "language": "en",
    "value": "rank"

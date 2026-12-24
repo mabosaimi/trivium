@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "city (1,000,000+)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1637706",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مدينة مليونية"
+  },
   "en": {
    "language": "en",
    "value": "million city"

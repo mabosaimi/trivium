@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "role type"
+   },
+   {
+    "language": "en",
+    "value": "role"
+   },
+   {
+    "language": "en",
+    "value": "type of role"
+   },
+   {
+    "language": "en",
+    "value": "role (gUFO)"
+   },
+   {
+    "language": "en",
+    "value": "role (UFO)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:Role"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Role"
+   },
+   {
+    "language": "mul",
+    "value": "logic:Role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +94,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141695547",
  "labels": {
   "en": {

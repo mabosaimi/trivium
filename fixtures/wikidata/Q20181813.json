@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q20181813",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "قوة استعمارية"
+  },
   "en": {
    "language": "en",
    "value": "colonial power"

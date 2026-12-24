@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "method"
+   },
+   {
+    "language": "en",
+    "value": "methods"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2695280",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تقنية"
+  },
   "en": {
    "language": "en",
    "value": "technique"

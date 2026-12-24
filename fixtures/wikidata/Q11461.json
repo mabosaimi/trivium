@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الصوتية"
+   },
+   {
+    "language": "ar",
+    "value": "أصوات"
+   },
+   {
+    "language": "ar",
+    "value": "الأصوات"
+   },
+   {
+    "language": "ar",
+    "value": "الصوت"
+   },
+   {
+    "language": "ar",
+    "value": "موجة صوتية"
+   },
+   {
+    "language": "ar",
+    "value": "الموجات الصوتية"
+   },
+   {
+    "language": "ar",
+    "value": "موجات صوتية"
+   },
+   {
+    "language": "ar",
+    "value": "الموجات الصوتيه"
+   },
+   {
+    "language": "ar",
+    "value": "الموجة الصوتية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "acoustic oscillation"
+   },
+   {
+    "language": "en",
+    "value": "acoustic vibration"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +119,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11461",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صوت"
+  },
   "en": {
    "language": "en",
    "value": "sound"

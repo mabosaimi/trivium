@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "collective agent, persona or post"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "crm:E74_Group"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E74_Group"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +57,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142352748",
  "labels": {
   "en": {

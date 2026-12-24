@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أقسام كلام"
+   },
+   {
+    "language": "ar",
+    "value": "أقسام الكلمة"
+   },
+   {
+    "language": "ar",
+    "value": "اقسام كلام"
+   },
+   {
+    "language": "ar",
+    "value": "أقسام الكلمه في العربيه"
+   },
+   {
+    "language": "ar",
+    "value": "أقسام الكلمة في العربية"
+   },
+   {
+    "language": "ar",
+    "value": "أقسام الكلام"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "lexical class"
+   },
+   {
+    "language": "en",
+    "value": "lexical category"
+   },
+   {
+    "language": "en",
+    "value": "word class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +115,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q82042",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أقسام الكلم"
+  },
   "en": {
    "language": "en",
    "value": "part of speech"

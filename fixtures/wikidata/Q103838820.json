@@ -38,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q103838820",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصب منتخب"
+  },
   "en": {
    "language": "en",
    "value": "elected position"

@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صفحة وب"
+   },
+   {
+    "language": "ar",
+    "value": "صفحه ويب"
+   },
+   {
+    "language": "ar",
+    "value": "صفحة نت"
+   },
+   {
+    "language": "ar",
+    "value": "صفحات الانترنت"
+   },
+   {
+    "language": "ar",
+    "value": "صفحات الويب"
+   },
+   {
+    "language": "ar",
+    "value": "صفحة انترنت"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "webpage"
+   },
+   {
+    "language": "en",
+    "value": "web"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -123,8 +160,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q36774",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة ويب"
+  },
   "en": {
    "language": "en",
    "value": "web page"

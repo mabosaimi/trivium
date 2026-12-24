@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منتجات"
+   },
+   {
+    "language": "ar",
+    "value": "المنتجات"
+   },
+   {
+    "language": "ar",
+    "value": "سلع"
+   },
+   {
+    "language": "ar",
+    "value": "للسلع"
+   },
+   {
+    "language": "ar",
+    "value": "للسلعة"
+   },
+   {
+    "language": "ar",
+    "value": "المنتج"
+   },
+   {
+    "language": "ar",
+    "value": "منتوج"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "goods"
+   },
+   {
+    "language": "en",
+    "value": "merchandise"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +113,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2424752",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منتج"
+  },
   "en": {
    "language": "en",
    "value": "product"

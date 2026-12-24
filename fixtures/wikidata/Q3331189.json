@@ -1,5 +1,80 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نسخة"
+   },
+   {
+    "language": "ar",
+    "value": "طبعة"
+   },
+   {
+    "language": "ar",
+    "value": "ترجمة"
+   },
+   {
+    "language": "ar",
+    "value": "تحقيق"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "edition"
+   },
+   {
+    "language": "en",
+    "value": "version"
+   },
+   {
+    "language": "en",
+    "value": "expression"
+   },
+   {
+    "language": "en",
+    "value": "translation"
+   },
+   {
+    "language": "en",
+    "value": "issue"
+   },
+   {
+    "language": "en",
+    "value": "version, edition, or translation"
+   },
+   {
+    "language": "en",
+    "value": "(translated) version or edition"
+   },
+   {
+    "language": "en",
+    "value": "(translated) version or (translated) edition"
+   },
+   {
+    "language": "en",
+    "value": "version, edition, translated version or translated edition"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "版本"
+   },
+   {
+    "language": "mul",
+    "value": "ed."
+   },
+   {
+    "language": "mul",
+    "value": "v."
+   },
+   {
+    "language": "mul",
+    "value": "tr."
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +166,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3331189",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نسخة أو طبعة أو ترجمة"
+  },
   "en": {
    "language": "en",
    "value": "version, edition or translation"

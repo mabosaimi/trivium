@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "spatial entity"
+   },
+   {
+    "language": "en",
+    "value": "space"
+   },
+   {
+    "language": "en",
+    "value": "spatial object"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Space"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Space"
+   },
+   {
+    "language": "mul",
+    "value": "gum:SpatialObject"
+   },
+   {
+    "language": "mul",
+    "value": "sio:SpatialRegion"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +71,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141182957",
  "labels": {
   "en": {

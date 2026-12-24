@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "physical or virtual place"
+   },
+   {
+    "language": "en",
+    "value": "place"
+   },
+   {
+    "language": "en",
+    "value": "location"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "crm:E53_Place"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E53_Place"
+   },
+   {
+    "language": "mul",
+    "value": "cmns-loc:Location"
+   },
+   {
+    "language": "mul",
+    "value": "schema:Place"
+   },
+   {
+    "language": "mul",
+    "value": "sem:Place"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +111,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142325463",
  "labels": {
   "en": {

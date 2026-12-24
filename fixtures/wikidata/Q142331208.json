@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "human aspect type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "coreo:HumanAspectType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +53,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142331208",
  "labels": {
   "en": {

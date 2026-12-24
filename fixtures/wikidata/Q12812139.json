@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "jargon"
+   },
+   {
+    "language": "en",
+    "value": "term of art"
+   },
+   {
+    "language": "en",
+    "value": "specialised term"
+   },
+   {
+    "language": "en",
+    "value": "technical term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12812139",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح تقني"
+  },
   "en": {
    "language": "en",
    "value": "specialized term"

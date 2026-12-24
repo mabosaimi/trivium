@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "publication"
+   },
+   {
+    "language": "en",
+    "value": "introduction"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +66,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115668308",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نسخة"
+  },
   "en": {
    "language": "en",
    "value": "release"

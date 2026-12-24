@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "contact person"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +81,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q30322502",
  "labels": {
   "en": {

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "group or class of things"
+   }
+  ]
+ },
  "claims": {
   "P31": [
    {
@@ -21,6 +28,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142401116",
  "labels": {
   "en": {

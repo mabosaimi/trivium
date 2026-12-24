@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "status"
+   },
+   {
+    "language": "en",
+    "value": "legal state"
+   },
+   {
+    "language": "en",
+    "value": "legal situation"
+   },
+   {
+    "language": "en",
+    "value": "legal circumstances"
+   },
+   {
+    "language": "en",
+    "value": "legal state (law)"
+   },
+   {
+    "language": "en",
+    "value": "legal context"
+   },
+   {
+    "language": "en",
+    "value": "legal position"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +105,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2628882",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وضع قانوني"
+  },
   "en": {
    "language": "en",
    "value": "legal status"

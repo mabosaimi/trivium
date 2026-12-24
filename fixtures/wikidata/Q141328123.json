@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "description"
+   },
+   {
+    "language": "en",
+    "value": "content"
+   },
+   {
+    "language": "en",
+    "value": "proposition"
+   },
+   {
+    "language": "en",
+    "value": "assertion"
+   },
+   {
+    "language": "en",
+    "value": "statement"
+   },
+   {
+    "language": "en",
+    "value": "AFR:Proposition"
+   },
+   {
+    "language": "en",
+    "value": "descriptive information content entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +52,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141328123",
  "labels": {
   "en": {

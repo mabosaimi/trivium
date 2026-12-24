@@ -1,5 +1,116 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الكيف"
+   },
+   {
+    "language": "ar",
+    "value": "كيفيات"
+   },
+   {
+    "language": "ar",
+    "value": "ميزة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "feature"
+   },
+   {
+    "language": "en",
+    "value": "attribute"
+   },
+   {
+    "language": "en",
+    "value": "nature"
+   },
+   {
+    "language": "en",
+    "value": "trait"
+   },
+   {
+    "language": "en",
+    "value": "characteristic"
+   },
+   {
+    "language": "en",
+    "value": "specifically dependent quality"
+   },
+   {
+    "language": "en",
+    "value": "property"
+   },
+   {
+    "language": "en",
+    "value": "quality (DOLCE)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "yamato:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "db:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "gsoc:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "gufo:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "bu:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "stuff:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "rfm:Quality"
+   },
+   {
+    "language": "mul",
+    "value": "ffo:Property"
+   },
+   {
+    "language": "mul",
+    "value": "gfo:Property"
+   },
+   {
+    "language": "mul",
+    "value": "ao:Quality"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -159,8 +270,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1207505",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيف"
+  },
   "en": {
    "language": "en",
    "value": "quality"

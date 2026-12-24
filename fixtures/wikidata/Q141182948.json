@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "gfo:Space_time"
+   },
+   {
+    "language": "en",
+    "value": "gum:SpatialTemporal"
+   },
+   {
+    "language": "en",
+    "value": "spatial temporal entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +72,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141182948",
  "labels": {
   "en": {

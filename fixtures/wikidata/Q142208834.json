@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كيان غير ملموس جزئيا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "partially intangible"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cyc:PartiallyIntangible"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142208834",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان غير ملموس جزئيًّا"
+  },
   "en": {
    "language": "en",
    "value": "partially intangible entity"

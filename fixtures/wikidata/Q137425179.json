@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of goods"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q137425179",
  "labels": {
   "en": {

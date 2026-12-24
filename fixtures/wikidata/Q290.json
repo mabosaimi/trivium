@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sexed"
+   },
+   {
+    "language": "en",
+    "value": "sex (biology)"
+   },
+   {
+    "language": "en",
+    "value": "sex (biological division)"
+   },
+   {
+    "language": "en",
+    "value": "anatomical sex"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q290",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "جنس"
+  },
   "en": {
    "language": "en",
    "value": "biological sex"

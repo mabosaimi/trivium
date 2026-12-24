@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "epidemologist"
+   },
+   {
+    "language": "en",
+    "value": "epidemiologists"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +21,24 @@
       "value": "GISED 2004.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عالمة وبائيات"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +116,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عالم وبائيات"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q12765408",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عالم وبائيات"
+  },
   "en": {
    "language": "en",
    "value": "epidemiologist"

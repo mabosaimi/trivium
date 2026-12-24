@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "place"
+   },
+   {
+    "language": "en",
+    "value": "geographical location"
+   },
+   {
+    "language": "en",
+    "value": "setting"
+   },
+   {
+    "language": "en",
+    "value": "location"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +125,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2221906",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مكان"
+  },
   "en": {
    "language": "en",
    "value": "geographic location"

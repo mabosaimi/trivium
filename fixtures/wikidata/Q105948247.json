@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "knowledge systems"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q105948247",
  "labels": {
   "en": {

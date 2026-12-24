@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المشرع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "lawmaker"
+   },
+   {
+    "language": "en",
+    "value": "legislators"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +27,24 @@
       "value": "114th United States Congress.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مشرعة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +122,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q4175034",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مشرع"
+  },
   "en": {
    "language": "en",
    "value": "legislator"

@@ -57,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6266",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أمة"
+  },
   "en": {
    "language": "en",
    "value": "nation"

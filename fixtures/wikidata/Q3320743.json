@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "لقب الشرف"
+   },
+   {
+    "language": "ar",
+    "value": "لقب شرفي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "honorary title"
+   },
+   {
+    "language": "en",
+    "value": "honorific title"
+   },
+   {
+    "language": "en",
+    "value": "title of honour"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +114,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3320743",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لقب تشريف"
+  },
   "en": {
    "language": "en",
    "value": "title of honor"

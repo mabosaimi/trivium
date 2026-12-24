@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "health workers"
+   },
+   {
+    "language": "en",
+    "value": "medical personnel"
+   },
+   {
+    "language": "en",
+    "value": "health care professional"
+   },
+   {
+    "language": "en",
+    "value": "healthcare worker"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +110,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q59283400",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل في مجال الصحة"
+  },
   "en": {
    "language": "en",
    "value": "health personnel"

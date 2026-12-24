@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "political entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16562419",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان سياسي"
+  },
   "en": {
    "language": "en",
    "value": "geopolitical entity"

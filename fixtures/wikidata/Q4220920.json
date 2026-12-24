@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مهنة سينمائية"
+   },
+   {
+    "language": "ar",
+    "value": "مهن السينما"
+   },
+   {
+    "language": "ar",
+    "value": "مهنة إنتاج إعلامي"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,10 +53,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q4220920",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة صناعة الأفلام"
+  },
   "en": {
    "language": "en",
    "value": "filmmaking occupation"

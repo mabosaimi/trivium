@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108290434",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مندوبو المبيعات التجارية"
+  },
   "en": {
    "language": "en",
    "value": "commercial sales representatives"

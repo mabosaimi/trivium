@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "personal title"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +62,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q216353",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لقب"
+  },
   "en": {
    "language": "en",
    "value": "title"

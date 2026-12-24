@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "mode of narration"
+   },
+   {
+    "language": "en",
+    "value": "narrative technique"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q745775",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "السرد الروائي"
+  },
   "en": {
    "language": "en",
    "value": "narrative mode"

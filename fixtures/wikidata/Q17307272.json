@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فنان سيرك"
+   },
+   {
+    "language": "ar",
+    "value": "فنان السيرك"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "circus artist"
+   },
+   {
+    "language": "en",
+    "value": "circus performers"
+   },
+   {
+    "language": "en",
+    "value": "circus artists"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +35,24 @@
       "value": "Acrobats at Cirque du Soleils Nouvelle Experience Finale 1994.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "لاعبة سيرك"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -53,10 +96,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q17307272",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لاعب سيرك"
+  },
   "en": {
    "language": "en",
    "value": "circus performer"

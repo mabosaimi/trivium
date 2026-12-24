@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "medal"
+   },
+   {
+    "language": "en",
+    "value": "honour"
+   },
+   {
+    "language": "en",
+    "value": "honor"
+   },
+   {
+    "language": "en",
+    "value": "prize"
+   },
+   {
+    "language": "en",
+    "value": "Awards and Prizes"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -115,8 +138,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q618779",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "جائزة"
+  },
   "en": {
    "language": "en",
    "value": "award"

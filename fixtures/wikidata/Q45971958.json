@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نوع الفنون الادائية"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q45971958",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع الفنون الأدائية"
+  },
   "en": {
    "language": "en",
    "value": "performing arts genre"

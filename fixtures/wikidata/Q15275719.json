@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "periodic event"
+   },
+   {
+    "language": "en",
+    "value": "periodical event"
+   },
+   {
+    "language": "en",
+    "value": "repeating event"
+   },
+   {
+    "language": "en",
+    "value": "repeated event"
+   },
+   {
+    "language": "en",
+    "value": "recurrent event"
+   },
+   {
+    "language": "en",
+    "value": "cyclical event"
+   },
+   {
+    "language": "en",
+    "value": "ongoing event"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +105,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15275719",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث متكرر"
+  },
   "en": {
    "language": "en",
    "value": "recurring event"

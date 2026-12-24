@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "person, collective agent, persona or post"
+   },
+   {
+    "language": "en",
+    "value": "actor"
+   },
+   {
+    "language": "en",
+    "value": "actor (CIDOC CRM)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "crm:E39_Actor"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E39_Actor"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +65,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142352616",
  "labels": {
   "en": {

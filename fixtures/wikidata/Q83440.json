@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كنتري"
+   },
+   {
+    "language": "ar",
+    "value": "موسيقى الريف الأمريكي"
+   },
+   {
+    "language": "ar",
+    "value": "الريفية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "country and western"
+   },
+   {
+    "language": "en",
+    "value": "country & western"
+   },
+   {
+    "language": "en",
+    "value": "country"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -108,8 +137,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q83440",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كانتري"
+  },
   "en": {
    "language": "en",
    "value": "country music"

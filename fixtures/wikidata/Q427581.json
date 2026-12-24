@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "intangible assets"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q427581",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أصول غير ملموسة"
+  },
   "en": {
    "language": "en",
    "value": "intangible asset"

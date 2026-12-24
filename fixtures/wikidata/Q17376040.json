@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الشركة ذات المسؤولية المحدودة"
+   },
+   {
+    "language": "ar",
+    "value": "شركة مسؤولية محدودة"
+   },
+   {
+    "language": "ar",
+    "value": "شركة محدودة المسؤولية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "private limited liability company"
+   },
+   {
+    "language": "en",
+    "value": "liability company partnership"
+   },
+   {
+    "language": "en",
+    "value": "limited liability company"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +103,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17376040",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة ذات مسؤولية محدودة"
+  },
   "en": {
    "language": "en",
    "value": "private limited company"

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "substance sortal universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:SortalUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +70,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142331327",
  "labels": {
   "en": {

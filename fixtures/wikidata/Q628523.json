@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الرسائل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "communication"
+   },
+   {
+    "language": "en",
+    "value": "statement"
+   },
+   {
+    "language": "en",
+    "value": "core message"
+   },
+   {
+    "language": "en",
+    "value": "main idea"
+   },
+   {
+    "language": "en",
+    "value": "theme"
+   },
+   {
+    "language": "en",
+    "value": "messages"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +122,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q628523",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رسالة"
+  },
   "en": {
    "language": "en",
    "value": "message"

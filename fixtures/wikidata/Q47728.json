@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "هوايه"
+   },
+   {
+    "language": "ar",
+    "value": "هوايات"
+   },
+   {
+    "language": "ar",
+    "value": "الهوايات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "public sport"
+   },
+   {
+    "language": "en",
+    "value": "pastime"
+   },
+   {
+    "language": "en",
+    "value": "passtime"
+   },
+   {
+    "language": "en",
+    "value": "hobbies"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +86,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q47728",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "هواية"
+  },
   "en": {
    "language": "en",
    "value": "hobby"

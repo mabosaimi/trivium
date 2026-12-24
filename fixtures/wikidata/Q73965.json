@@ -104,6 +104,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "نادي كرة قدم في المملكة العربية السعودية"
+  },
+  "en": {
+   "language": "en",
+   "value": "association football club in Saudi Arabia"
+  }
+ },
  "id": "Q73965",
  "labels": {
   "ar": {

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المراكز المالية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "financial centre"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -66,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1066984",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مركز مالي"
+  },
   "en": {
    "language": "en",
    "value": "financial center"

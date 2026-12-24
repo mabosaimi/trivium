@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مفهوم (فقه)"
+   },
+   {
+    "language": "ar",
+    "value": "لولي"
+   },
+   {
+    "language": "ar",
+    "value": "وغالبًا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "legal notion"
+   },
+   {
+    "language": "en",
+    "value": "legal concepts"
+   },
+   {
+    "language": "en",
+    "value": "legal notions"
+   },
+   {
+    "language": "en",
+    "value": "legal terms"
+   },
+   {
+    "language": "en",
+    "value": "law term"
+   },
+   {
+    "language": "en",
+    "value": "legalese"
+   },
+   {
+    "language": "en",
+    "value": "liole"
+   },
+   {
+    "language": "en",
+    "value": "legal concept"
+   },
+   {
+    "language": "en",
+    "value": "legal term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +110,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2135465",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح قانوني"
+  },
   "en": {
    "language": "en",
    "value": "legal term or legal concept"

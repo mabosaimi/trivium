@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "genre of drama"
+   },
+   {
+    "language": "en",
+    "value": "dramatic genre"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q117422360",
  "labels": {
   "en": {

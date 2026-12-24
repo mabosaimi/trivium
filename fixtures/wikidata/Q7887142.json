@@ -38,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7887142",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وحدة التحليل"
+  },
   "en": {
    "language": "en",
    "value": "unit of analysis"

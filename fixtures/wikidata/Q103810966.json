@@ -57,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q103810966",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة سيرك"
+  },
   "en": {
    "language": "en",
    "value": "circus profession"

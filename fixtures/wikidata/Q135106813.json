@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "music occupation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +28,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q135106813",
  "labels": {
   "en": {

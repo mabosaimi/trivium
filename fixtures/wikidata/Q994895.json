@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "technology system"
+   },
+   {
+    "language": "en",
+    "value": "engineered system"
+   },
+   {
+    "language": "en",
+    "value": "designed system"
+   },
+   {
+    "language": "en",
+    "value": "artificial system"
+   },
+   {
+    "language": "en",
+    "value": "manmade system"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q994895",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام تقانة"
+  },
   "en": {
    "language": "en",
    "value": "technical system"

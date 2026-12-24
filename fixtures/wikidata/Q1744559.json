@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sport classification"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1744559",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تصنيفات في الرياضة"
+  },
   "en": {
    "language": "en",
    "value": "classification in sports"

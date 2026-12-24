@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الحرفة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "trade"
+   },
+   {
+    "language": "en",
+    "value": "crafts"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -85,8 +102,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2207288",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حرفة"
+  },
   "en": {
    "language": "en",
    "value": "craft"

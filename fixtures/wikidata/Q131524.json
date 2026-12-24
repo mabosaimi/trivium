@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رائد اعمال"
+   },
+   {
+    "language": "ar",
+    "value": "مقاول"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "entrepreneurs"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +27,24 @@
       "value": "Steve Jobs and Bill Gates (522695099).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "رائدة أعمال"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -104,10 +139,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q131524",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رائد أعمال"
+  },
   "en": {
    "language": "en",
    "value": "entrepreneur"

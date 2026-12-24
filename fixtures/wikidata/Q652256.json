@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "epic movie"
+   },
+   {
+    "language": "en",
+    "value": "film epic"
+   },
+   {
+    "language": "en",
+    "value": "epic motion picture"
+   },
+   {
+    "language": "en",
+    "value": "film spectacle"
+   },
+   {
+    "language": "en",
+    "value": "spectacle film"
+   },
+   {
+    "language": "en",
+    "value": "spectacle"
+   },
+   {
+    "language": "en",
+    "value": "spectacular"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +88,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q652256",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم ملحمي"
+  },
   "en": {
    "language": "en",
    "value": "epic film"

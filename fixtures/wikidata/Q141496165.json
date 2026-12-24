@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "quality type"
+   },
+   {
+    "language": "en",
+    "value": "quality universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:QualityType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:QualityUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +78,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141496165",
  "labels": {
   "en": {

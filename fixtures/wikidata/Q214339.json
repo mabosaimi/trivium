@@ -1,5 +1,40 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دور اجتماعي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "role"
+   },
+   {
+    "language": "en",
+    "value": "social function"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Social-role"
+   },
+   {
+    "language": "mul",
+    "value": "edns:Social-role"
+   },
+   {
+    "language": "mul",
+    "value": "roles:SocialFunction"
+   },
+   {
+    "language": "mul",
+    "value": "sio:SocialRole"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +56,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q214339",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دور"
+  },
   "en": {
    "language": "en",
    "value": "social role"

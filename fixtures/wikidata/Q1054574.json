@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رومانسى"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "romantic film"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1054574",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم رومانسي"
+  },
   "en": {
    "language": "en",
    "value": "romance film"

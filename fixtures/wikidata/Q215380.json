@@ -1,5 +1,66 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الفرقة الموسيقية"
+   },
+   {
+    "language": "ar",
+    "value": "فرق موسيقية"
+   },
+   {
+    "language": "ar",
+    "value": "مجموعة موسيقية"
+   },
+   {
+    "language": "ar",
+    "value": "فرقه موسيقيه"
+   },
+   {
+    "language": "ar",
+    "value": "فريق الموسيقا"
+   },
+   {
+    "language": "ar",
+    "value": "فريق الموسيقى"
+   },
+   {
+    "language": "ar",
+    "value": "طاقم موسيقي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "music band"
+   },
+   {
+    "language": "en",
+    "value": "musical project"
+   },
+   {
+    "language": "en",
+    "value": "group"
+   },
+   {
+    "language": "en",
+    "value": "band"
+   },
+   {
+    "language": "en",
+    "value": "music group"
+   },
+   {
+    "language": "en",
+    "value": "musical band"
+   },
+   {
+    "language": "en",
+    "value": "musical ensemble"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q215380",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فرقة موسيقية"
+  },
   "en": {
    "language": "en",
    "value": "musical group"

@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "البلديات السعودية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Arabian baladiyah"
+   },
+   {
+    "language": "en",
+    "value": "baladiyat of Saudi Arabia"
+   },
+   {
+    "language": "en",
+    "value": "municipalities in Saudi Arabia"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -74,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108800505",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلدية في السعودية"
+  },
   "en": {
    "language": "en",
    "value": "municipality of Saudi Arabia"

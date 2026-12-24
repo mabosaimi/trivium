@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حيوان الثديي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "mammalian"
+   },
+   {
+    "language": "en",
+    "value": "mammals"
+   },
+   {
+    "language": "en",
+    "value": "mammalians"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110551885",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الحيوان الثديي"
+  },
   "en": {
    "language": "en",
    "value": "mammal"

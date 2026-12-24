@@ -57,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q109598321",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أسلوب أدبي"
+  },
   "en": {
    "language": "en",
    "value": "literary style"

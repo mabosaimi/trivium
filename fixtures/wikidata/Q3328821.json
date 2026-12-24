@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "narratology"
+   },
+   {
+    "language": "en",
+    "value": "narrative"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3328821",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سرد"
+  },
   "en": {
    "language": "en",
    "value": "narration"

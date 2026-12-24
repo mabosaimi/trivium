@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "معلومات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "information artifact"
+   },
+   {
+    "language": "en",
+    "value": "info"
+   },
+   {
+    "language": "en",
+    "value": "knowledge"
+   },
+   {
+    "language": "en",
+    "value": "information artefact"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11028",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "معلومة"
+  },
   "en": {
    "language": "en",
    "value": "information"

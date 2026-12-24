@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "resource"
+   },
+   {
+    "language": "en",
+    "value": "computer resource"
+   },
+   {
+    "language": "en",
+    "value": "computing resource"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q771906",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موارد النظام"
+  },
   "en": {
    "language": "en",
    "value": "system resource"

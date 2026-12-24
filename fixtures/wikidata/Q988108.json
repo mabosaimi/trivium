@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ناد"
+   },
+   {
+    "language": "ar",
+    "value": "نادي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "association"
+   },
+   {
+    "language": "en",
+    "value": "club (recreational)"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +110,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q988108",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نادٍ"
+  },
   "en": {
    "language": "en",
    "value": "club"

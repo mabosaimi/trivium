@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كيان إقليمي إداري سابق"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "former administrative division"
+   },
+   {
+    "language": "en",
+    "value": "extinct administrative division"
+   },
+   {
+    "language": "en",
+    "value": "former country subdivision"
+   },
+   {
+    "language": "en",
+    "value": "former state"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -72,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q19953632",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تقسيم إداري سابق"
+  },
   "en": {
    "language": "en",
    "value": "former administrative territorial entity"

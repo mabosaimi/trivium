@@ -1,5 +1,82 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "برامج التلفزة"
+   },
+   {
+    "language": "ar",
+    "value": "برامج تلفزيون"
+   },
+   {
+    "language": "ar",
+    "value": "برنامج تلفزيوني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "television programme"
+   },
+   {
+    "language": "en",
+    "value": "television show"
+   },
+   {
+    "language": "en",
+    "value": "TV program"
+   },
+   {
+    "language": "en",
+    "value": "TV show"
+   },
+   {
+    "language": "en",
+    "value": "TV programme"
+   },
+   {
+    "language": "en",
+    "value": "TV broadcast"
+   },
+   {
+    "language": "en",
+    "value": "television broadcast"
+   },
+   {
+    "language": "en",
+    "value": "T.V. program"
+   },
+   {
+    "language": "en",
+    "value": "T. V. program"
+   },
+   {
+    "language": "en",
+    "value": "T.V. show"
+   },
+   {
+    "language": "en",
+    "value": "T. V. show"
+   },
+   {
+    "language": "en",
+    "value": "T.V. broadcast"
+   },
+   {
+    "language": "en",
+    "value": "T. V. broadcast"
+   },
+   {
+    "language": "en",
+    "value": "television appearance"
+   },
+   {
+    "language": "en",
+    "value": "streaming television"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +183,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15416",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "برنامج تلفزيون"
+  },
   "en": {
    "language": "en",
    "value": "television program"

@@ -1,6 +1,40 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مستعمل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "computer user"
+   },
+   {
+    "language": "en",
+    "value": "virtual service user"
+   },
+   {
+    "language": "en",
+    "value": "website user"
+   },
+   {
+    "language": "en",
+    "value": "app user"
+   },
+   {
+    "language": "en",
+    "value": "tool user"
+   },
+   {
+    "language": "en",
+    "value": "users"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -38,10 +72,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q278368",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مستخدم"
+  },
   "en": {
    "language": "en",
    "value": "user"

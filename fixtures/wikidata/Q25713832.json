@@ -1,6 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "زعيم المنظمة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "leader of an organization"
+   },
+   {
+    "language": "en",
+    "value": "head of organization"
+   },
+   {
+    "language": "en",
+    "value": "leader"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -72,10 +94,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q25713832",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "زعيم منظمة"
+  },
   "en": {
    "language": "en",
    "value": "leader of organization"

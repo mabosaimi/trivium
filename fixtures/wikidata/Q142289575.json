@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "GeoRegion"
+   },
+   {
+    "language": "en",
+    "value": "geographic region"
+   },
+   {
+    "language": "en",
+    "value": "geo-region"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gist:GeoRegion"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +78,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142289575",
  "labels": {
   "en": {

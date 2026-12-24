@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form of publication"
+   },
+   {
+    "language": "en",
+    "value": "kind of publication"
+   },
+   {
+    "language": "en",
+    "value": "publication type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +89,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q39725049",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع النشر"
+  },
   "en": {
    "language": "en",
    "value": "type of publication"

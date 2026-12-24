@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "group or class of living organisms"
+   },
+   {
+    "language": "en",
+    "value": "group or class of organisms"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q21871294",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة أو فئة من الكائنات الحية"
+  },
   "en": {
    "language": "en",
    "value": "group or class of living things"

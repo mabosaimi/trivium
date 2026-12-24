@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "metro city"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -68,8 +75,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q200250",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حاضرة"
+  },
   "en": {
    "language": "en",
    "value": "metropolis"

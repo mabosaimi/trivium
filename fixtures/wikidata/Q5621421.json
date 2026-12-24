@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5621421",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة خاصة"
+  },
   "en": {
    "language": "en",
    "value": "private company"

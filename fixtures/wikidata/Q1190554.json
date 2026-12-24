@@ -1,5 +1,66 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "occurrant"
+   },
+   {
+    "language": "en",
+    "value": "perdurant"
+   },
+   {
+    "language": "en",
+    "value": "event"
+   },
+   {
+    "language": "en",
+    "value": "occurrences"
+   },
+   {
+    "language": "en",
+    "value": "occurants"
+   },
+   {
+    "language": "en",
+    "value": "perdurants"
+   },
+   {
+    "language": "en",
+    "value": "incident"
+   },
+   {
+    "language": "en",
+    "value": "occurring"
+   },
+   {
+    "language": "en",
+    "value": "occurrent"
+   },
+   {
+    "language": "en",
+    "value": "event context"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "event:Event"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Event"
+   },
+   {
+    "language": "mul",
+    "value": "dbo:Event"
+   },
+   {
+    "language": "mul",
+    "value": "kko:Events"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +152,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1190554",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث"
+  },
   "en": {
    "language": "en",
    "value": "occurrence"

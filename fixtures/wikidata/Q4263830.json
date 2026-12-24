@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شكل أدبي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "literary format"
+   },
+   {
+    "language": "en",
+    "value": "form of literature"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4263830",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صيغة أدبية"
+  },
   "en": {
    "language": "en",
    "value": "literary form"

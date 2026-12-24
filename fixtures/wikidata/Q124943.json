@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مملكة مصر والسودان"
+   },
+   {
+    "language": "ar",
+    "value": "مملكة مصر"
+   },
+   {
+    "language": "ar",
+    "value": "الملكية المصرية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Egyptian Kingdom"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -74,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q124943",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "المملكة المصرية"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of Egypt"

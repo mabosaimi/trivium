@@ -1,5 +1,124 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "لاربحية"
+   },
+   {
+    "language": "ar",
+    "value": "منظمه غير ربحيه"
+   },
+   {
+    "language": "ar",
+    "value": "منظمة غير تجارية"
+   },
+   {
+    "language": "ar",
+    "value": "غير ربحي"
+   },
+   {
+    "language": "ar",
+    "value": "اللاربحية"
+   },
+   {
+    "language": "ar",
+    "value": "مؤسسة غير ربحية"
+   },
+   {
+    "language": "ar",
+    "value": "غير ربحية"
+   },
+   {
+    "language": "ar",
+    "value": "منظمة غير هادفة للربح"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "not-for-profit organization"
+   },
+   {
+    "language": "en",
+    "value": "non-profit organization"
+   },
+   {
+    "language": "en",
+    "value": "non profit organization"
+   },
+   {
+    "language": "en",
+    "value": "non-profit organisation"
+   },
+   {
+    "language": "en",
+    "value": "nonprofit organisation"
+   },
+   {
+    "language": "en",
+    "value": "not-for-profit organisation"
+   },
+   {
+    "language": "en",
+    "value": "not for profit organization"
+   },
+   {
+    "language": "en",
+    "value": "civil association"
+   },
+   {
+    "language": "en",
+    "value": "citizen sector organization"
+   },
+   {
+    "language": "en",
+    "value": "civil society organization"
+   },
+   {
+    "language": "en",
+    "value": "non-profit agency"
+   },
+   {
+    "language": "en",
+    "value": "nonprofit institution"
+   },
+   {
+    "language": "en",
+    "value": "non-profit institution"
+   },
+   {
+    "language": "en",
+    "value": "not for profit institution"
+   },
+   {
+    "language": "en",
+    "value": "Organizations, Nonprofit"
+   },
+   {
+    "language": "en",
+    "value": "NPI"
+   },
+   {
+    "language": "en",
+    "value": "np organization"
+   },
+   {
+    "language": "en",
+    "value": "nonprofit"
+   },
+   {
+    "language": "en",
+    "value": "non-profit"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "NPO"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +176,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q163740",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منظمة غير ربحية"
+  },
   "en": {
    "language": "en",
    "value": "nonprofit organization"

@@ -1,5 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "artwork"
+   },
+   {
+    "language": "en",
+    "value": "piece of art"
+   },
+   {
+    "language": "en",
+    "value": "art work"
+   },
+   {
+    "language": "en",
+    "value": "art object"
+   },
+   {
+    "language": "en",
+    "value": "art piece"
+   },
+   {
+    "language": "en",
+    "value": "artistic work"
+   },
+   {
+    "language": "en",
+    "value": "art"
+   },
+   {
+    "language": "en",
+    "value": "artworks"
+   },
+   {
+    "language": "en",
+    "value": "art works"
+   },
+   {
+    "language": "en",
+    "value": "artistic works"
+   },
+   {
+    "language": "en",
+    "value": "art objects"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -174,8 +221,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q838948",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل فني"
+  },
   "en": {
    "language": "en",
    "value": "work of art"

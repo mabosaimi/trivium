@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q129586023",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخص لديه نشاط"
+  },
   "en": {
    "language": "en",
    "value": "person with an activity"

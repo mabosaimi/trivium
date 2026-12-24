@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "annual sports event"
+   },
+   {
+    "language": "en",
+    "value": "annual sport event"
+   },
+   {
+    "language": "en",
+    "value": "annual sporting competition"
+   },
+   {
+    "language": "en",
+    "value": "annual sports competition"
+   },
+   {
+    "language": "en",
+    "value": "annual sport competition"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q114608872",
  "labels": {
   "en": {

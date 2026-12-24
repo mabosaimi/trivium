@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:SituationPlayingSomeRole"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +64,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142200248",
  "labels": {
   "en": {

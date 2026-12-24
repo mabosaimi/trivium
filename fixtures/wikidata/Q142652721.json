@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "ultimate sortal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:Kind"
+   },
+   {
+    "language": "mul",
+    "value": "logic:Kind"
+   },
+   {
+    "language": "mul",
+    "value": "sdh:C50"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142652721",
  "labels": {
   "en": {

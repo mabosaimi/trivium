@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-link object"
+   },
+   {
+    "language": "en",
+    "value": "object (Activity Streams)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "as:Object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +38,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142238051",
  "labels": {
   "en": {

@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نص أدبي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "work in literature"
+   },
+   {
+    "language": "en",
+    "value": "literary text"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +91,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7725634",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل أدبي"
+  },
   "en": {
    "language": "en",
    "value": "literary work"

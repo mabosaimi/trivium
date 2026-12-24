@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الجمهورية المصرية"
+   },
+   {
+    "language": "ar",
+    "value": "جمهورية مصر البرلمانية"
+   },
+   {
+    "language": "ar",
+    "value": "أول جمهورية مصرية"
+   },
+   {
+    "language": "ar",
+    "value": "جمهوريه مصر"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Egyptian First Republic"
+   },
+   {
+    "language": "en",
+    "value": "Egyptian Republic (1953–1958)"
+   }
+  ]
+ },
  "claims": {
   "P31": [
    {
@@ -21,8 +50,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3087763",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "جمهورية مصر"
+  },
   "en": {
    "language": "en",
    "value": "Republic of Egypt"

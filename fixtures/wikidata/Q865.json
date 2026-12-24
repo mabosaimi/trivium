@@ -1,5 +1,78 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جمهورية الصين"
+   },
+   {
+    "language": "ar",
+    "value": "تايبيه الصينية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Taiwan ROC"
+   },
+   {
+    "language": "en",
+    "value": "The ROC"
+   },
+   {
+    "language": "en",
+    "value": "Republic of China (Taiwan)"
+   },
+   {
+    "language": "en",
+    "value": "Chunghwa Minkuo"
+   },
+   {
+    "language": "en",
+    "value": "Nationalist China"
+   },
+   {
+    "language": "en",
+    "value": "Chunghwa Minkwo"
+   },
+   {
+    "language": "en",
+    "value": "Chinese Taipei"
+   },
+   {
+    "language": "en",
+    "value": "Free China"
+   },
+   {
+    "language": "en",
+    "value": "Republic of China"
+   },
+   {
+    "language": "en",
+    "value": "China, Republic of"
+   },
+   {
+    "language": "en",
+    "value": "Chinese Republic"
+   },
+   {
+    "language": "en",
+    "value": "TW"
+   },
+   {
+    "language": "en",
+    "value": "TWN"
+   },
+   {
+    "language": "en",
+    "value": "Taiwan"
+   },
+   {
+    "language": "en",
+    "value": "ROC"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -237,8 +310,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q865",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تايوان"
+  },
   "en": {
    "language": "en",
    "value": "Taiwan"

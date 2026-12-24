@@ -816,6 +816,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "عاصمة إنجلترا والمملكة المتحدة وأكبر مدينة فيهما"
+  },
+  "en": {
+   "language": "en",
+   "value": "capital and largest city of England and the United Kingdom"
+  }
+ },
  "id": "Q84",
  "labels": {
   "ar": {

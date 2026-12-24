@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مُوَظَّف"
+   },
+   {
+    "language": "ar",
+    "value": "مستخدَم"
+   },
+   {
+    "language": "ar",
+    "value": "موظف"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "emp"
+   },
+   {
+    "language": "en",
+    "value": "staff member"
+   },
+   {
+    "language": "en",
+    "value": "personnel"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +39,24 @@
       "value": "Rebar worker.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "أجيرة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +134,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "موظف"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q703534",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أجير"
+  },
   "en": {
    "language": "en",
    "value": "employee"

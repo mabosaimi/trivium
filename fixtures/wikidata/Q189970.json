@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رتبة إجتماعية"
+   },
+   {
+    "language": "ar",
+    "value": "وضع اجتماعي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "status role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q189970",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حالة اجتماعية"
+  },
   "en": {
    "language": "en",
    "value": "social status"

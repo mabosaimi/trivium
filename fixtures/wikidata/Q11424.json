@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أفلام"
+   },
+   {
+    "language": "ar",
+    "value": "الأفلام"
+   },
+   {
+    "language": "ar",
+    "value": "الفلم"
+   },
+   {
+    "language": "ar",
+    "value": "فيلم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "movie"
+   },
+   {
+    "language": "en",
+    "value": "motion picture"
+   },
+   {
+    "language": "en",
+    "value": "cinematic work"
+   },
+   {
+    "language": "en",
+    "value": "moving picture"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -100,8 +137,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11424",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم"
+  },
   "en": {
    "language": "en",
    "value": "film"

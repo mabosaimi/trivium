@@ -1,6 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "متخصص"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "specialist worker"
+   },
+   {
+    "language": "en",
+    "value": "professional"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -38,10 +56,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q1391344",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اختصاصي"
+  },
   "en": {
    "language": "en",
    "value": "specialist"

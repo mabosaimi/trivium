@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رئيسة تنفيذية"
+   },
+   {
+    "language": "ar",
+    "value": "الرئيس التنفيذي لشركة"
+   },
+   {
+    "language": "ar",
+    "value": "كبير المدراء التنفيذيين"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "CE"
+   },
+   {
+    "language": "en",
+    "value": "CEx"
+   },
+   {
+    "language": "en",
+    "value": "chief executive"
+   },
+   {
+    "language": "en",
+    "value": "CEO"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "CEO"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +49,24 @@
       "value": "Group of Fortune 500 CEOs in 2015 (cropped to remove non-CEO).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "رئيسة تنفيذية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -121,10 +178,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "رئيس تنفيذي"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q484876",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رئيس تنفيذي"
+  },
   "en": {
    "language": "en",
    "value": "chief executive officer"

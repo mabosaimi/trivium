@@ -38,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q51576574",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلد متوسطي"
+  },
   "en": {
    "language": "en",
    "value": "Mediterranean country"

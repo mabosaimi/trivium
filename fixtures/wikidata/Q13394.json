@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الليغ آن"
+   },
+   {
+    "language": "ar",
+    "value": "ليغ آن"
+   },
+   {
+    "language": "ar",
+    "value": "الليغ 1"
+   },
+   {
+    "language": "ar",
+    "value": "ليغ 1"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Ligue 1 Uber Eats"
+   },
+   {
+    "language": "en",
+    "value": "Ligue 1 Orange"
+   },
+   {
+    "language": "en",
+    "value": "Ligue 1 Conforama"
+   },
+   {
+    "language": "en",
+    "value": "French Ligue 1"
+   },
+   {
+    "language": "en",
+    "value": "French League"
+   },
+   {
+    "language": "en",
+    "value": "Ligue 1 France"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Ligue1"
+   },
+   {
+    "language": "mul",
+    "value": "L1"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -93,8 +148,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q13394",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الفرنسي الدرجة الأولى"
+  },
   "en": {
    "language": "en",
    "value": "Ligue 1"

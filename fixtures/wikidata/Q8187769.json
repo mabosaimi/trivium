@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نشاط اقتصاد"
+   },
+   {
+    "language": "ar",
+    "value": "أنشطة اقتصادية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "business activity"
+   },
+   {
+    "language": "en",
+    "value": "commercial activity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q8187769",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نشاط اقتصادي"
+  },
   "en": {
    "language": "en",
    "value": "economic activity"

@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "category or facet or characteristic"
+   },
+   {
+    "language": "en",
+    "value": "characteristic or facet or category"
+   },
+   {
+    "language": "en",
+    "value": "characteristic or category or facet"
+   },
+   {
+    "language": "en",
+    "value": "category or characteristic or facet"
+   },
+   {
+    "language": "en",
+    "value": "facet or characteristic or category"
+   },
+   {
+    "language": "en",
+    "value": "aspect"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cmns-cls:Aspect"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +73,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142288941",
  "labels": {
   "en": {

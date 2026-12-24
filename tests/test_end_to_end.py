@@ -138,9 +138,9 @@ def test_the_fixtures_answer_as_wikidata_does():
     ask = {"action": "wbgetentities", "format": "json"}
     url = "https://www.wikidata.org/w/api.php"
     # Only what was asked for comes back, so code that reads more than it asks fails here as it would live.
-    item = web.get(url, params={**ask, "ids": "Q851", "props": "labels", "languages": "en"}).json()[
-        "entities"
-    ]["Q851"]
-    assert set(item) == {"id", "labels"} and set(item["labels"]) == {"en"}
+    asked = {**ask, "ids": "Q851", "props": "labels|descriptions", "languages": "en"}
+    item = web.get(url, params=asked).json()["entities"]["Q851"]
+    assert set(item) == {"id", "labels", "descriptions"}
+    assert set(item["labels"]) == {"en"} == set(item["descriptions"])
     gone = web.get(url, params={**ask, "ids": "Q851|Q9000000009", "props": "info"}).json()
     assert (gone["error"]["code"], gone["error"]["id"]) == ("no-such-entity", "Q9000000009")

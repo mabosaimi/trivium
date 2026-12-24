@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "United Nations International Children's Emergency Fund Goodwill Ambassador"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -16,6 +23,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -104,10 +112,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q19969187",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سفير النوايا الحسنة لليونيسيف"
+  },
   "en": {
    "language": "en",
    "value": "UNICEF Goodwill Ambassador"

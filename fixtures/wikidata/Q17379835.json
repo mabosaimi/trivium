@@ -30,8 +30,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17379835",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة ويكيميديا خارج شجرة المعرفة الرئيسية"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia page outside the main knowledge tree"

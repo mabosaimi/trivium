@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "literary style"
+   },
+   {
+    "language": "en",
+    "value": "artistic style"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2243831",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أسلوب كتابة"
+  },
   "en": {
    "language": "en",
    "value": "writing style"

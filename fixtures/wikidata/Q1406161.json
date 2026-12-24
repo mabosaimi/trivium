@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "theme"
+   },
+   {
+    "language": "en",
+    "value": "artistic subject"
+   },
+   {
+    "language": "en",
+    "value": "painting theme"
+   },
+   {
+    "language": "en",
+    "value": "painting subject"
+   },
+   {
+    "language": "en",
+    "value": "art theme"
+   },
+   {
+    "language": "en",
+    "value": "Aihe"
+   },
+   {
+    "language": "en",
+    "value": "motif"
+   },
+   {
+    "language": "en",
+    "value": "artistic motif"
+   },
+   {
+    "language": "en",
+    "value": "art motif"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +96,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1406161",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موضوع (فنون)"
+  },
   "en": {
    "language": "en",
    "value": "artistic theme"

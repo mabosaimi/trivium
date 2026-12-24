@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "US senator"
+   },
+   {
+    "language": "en",
+    "value": "U.S. senator"
+   },
+   {
+    "language": "en",
+    "value": "member of the United States Senate"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -29,6 +44,24 @@
       "value": "111th US Senate class photo.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عضوة مجلس الشيوخ الأمريكي"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +120,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عضو مجلس الشيوخ الأمريكي"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q4416090",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عضو مجلس الشيوخ الأمريكي"
+  },
   "en": {
    "language": "en",
    "value": "United States senator"

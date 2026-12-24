@@ -1,5 +1,82 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مستخدم YouTube"
+   },
+   {
+    "language": "ar",
+    "value": "مشهور يوتيوب"
+   },
+   {
+    "language": "ar",
+    "value": "يوتيبر"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "YouTubers"
+   },
+   {
+    "language": "en",
+    "value": "YouTube celebrities"
+   },
+   {
+    "language": "en",
+    "value": "YouTube celebrity"
+   },
+   {
+    "language": "en",
+    "value": "YouTube content creator"
+   },
+   {
+    "language": "en",
+    "value": "YouTube content creators"
+   },
+   {
+    "language": "en",
+    "value": "YouTube personalities"
+   },
+   {
+    "language": "en",
+    "value": "YouTube personality"
+   },
+   {
+    "language": "en",
+    "value": "YouTube star"
+   },
+   {
+    "language": "en",
+    "value": "YouTube stars"
+   },
+   {
+    "language": "en",
+    "value": "YouTube user"
+   },
+   {
+    "language": "en",
+    "value": "YouTube users"
+   },
+   {
+    "language": "en",
+    "value": "YTer"
+   },
+   {
+    "language": "en",
+    "value": "YTers"
+   },
+   {
+    "language": "en",
+    "value": "Tuber"
+   },
+   {
+    "language": "en",
+    "value": "Tubers"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +87,24 @@
       "value": "JP's Pet Nation collaboration with other pettubers from around the world.png"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "يوتيوبية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -155,10 +250,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q17125263",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صانع محتوى على يوتيوب"
+  },
   "en": {
    "language": "en",
    "value": "YouTuber"

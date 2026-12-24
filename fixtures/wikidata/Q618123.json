@@ -1,5 +1,50 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عنصر جغرافي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "geographical object"
+   },
+   {
+    "language": "en",
+    "value": "geographic feature"
+   },
+   {
+    "language": "en",
+    "value": "geographic object"
+   },
+   {
+    "language": "en",
+    "value": "topological feature"
+   },
+   {
+    "language": "en",
+    "value": "topological object"
+   },
+   {
+    "language": "en",
+    "value": "topologic feature"
+   },
+   {
+    "language": "en",
+    "value": "topologic object"
+   },
+   {
+    "language": "en",
+    "value": "terrain feature"
+   },
+   {
+    "language": "en",
+    "value": "terrain object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +136,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q618123",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "معلم جغرافي"
+  },
   "en": {
    "language": "en",
    "value": "geographical feature"

@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دولة سابقة"
+   },
+   {
+    "language": "ar",
+    "value": "دولة تاريخية"
+   },
+   {
+    "language": "ar",
+    "value": "بلد تاريخي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "former state"
+   },
+   {
+    "language": "en",
+    "value": "former country"
+   },
+   {
+    "language": "en",
+    "value": "historical state"
+   },
+   {
+    "language": "en",
+    "value": "country or state that no longer exists"
+   },
+   {
+    "language": "en",
+    "value": "country or state that doesn't exist"
+   },
+   {
+    "language": "en",
+    "value": "defunct state"
+   },
+   {
+    "language": "en",
+    "value": "historical nation"
+   },
+   {
+    "language": "en",
+    "value": "Former Countries"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -89,8 +138,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3024240",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلد سابق"
+  },
   "en": {
    "language": "en",
    "value": "historical country"

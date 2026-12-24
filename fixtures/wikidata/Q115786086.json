@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صيغة لسانياتية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "linguistic form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115786086",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صيغة لغوية"
+  },
   "en": {
    "language": "en",
    "value": "form"

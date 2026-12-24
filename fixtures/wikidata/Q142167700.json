@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "class or set"
+   },
+   {
+    "language": "en",
+    "value": "sumo:SetOrClass or rdfs:Class"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:set_or_class"
+   },
+   {
+    "language": "mul",
+    "value": "pm#set_or_class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +59,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142167700",
  "labels": {
   "en": {

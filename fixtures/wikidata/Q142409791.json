@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "3D thing"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ffo:3D"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +34,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142409791",
  "labels": {
   "en": {

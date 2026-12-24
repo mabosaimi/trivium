@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "inherent"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gsoc:Inherant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +70,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141222582",
  "labels": {
   "en": {

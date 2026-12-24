@@ -1,5 +1,56 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حيوان"
+   },
+   {
+    "language": "ar",
+    "value": "الحيوان"
+   },
+   {
+    "language": "ar",
+    "value": "الحيوانات"
+   },
+   {
+    "language": "ar",
+    "value": "دابة"
+   },
+   {
+    "language": "ar",
+    "value": "الدابة"
+   },
+   {
+    "language": "ar",
+    "value": "دواب"
+   },
+   {
+    "language": "ar",
+    "value": "الدواب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "animals"
+   },
+   {
+    "language": "en",
+    "value": "the animal kingdom"
+   },
+   {
+    "language": "en",
+    "value": "animal kingdom"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Metazoa"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +140,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q729",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حيوانات"
+  },
   "en": {
    "language": "en",
    "value": "animal"

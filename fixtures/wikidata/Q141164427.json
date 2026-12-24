@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "physical agent"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dul:PhysicalAgent"
+   },
+   {
+    "language": "mul",
+    "value": "db:AgentivePhysicalObject"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Agentive-physical-object"
+   },
+   {
+    "language": "mul",
+    "value": "edns:Agentive-physical-object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +99,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141164427",
  "labels": {
   "en": {

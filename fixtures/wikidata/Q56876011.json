@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q56876011",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مؤسسة خاصة"
+  },
   "en": {
    "language": "en",
    "value": "private corporation"

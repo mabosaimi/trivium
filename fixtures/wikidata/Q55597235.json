@@ -1,5 +1,64 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form"
+   },
+   {
+    "language": "en",
+    "value": "state"
+   },
+   {
+    "language": "en",
+    "value": "stage"
+   },
+   {
+    "language": "en",
+    "value": "organism forms"
+   },
+   {
+    "language": "en",
+    "value": "stage of development"
+   },
+   {
+    "language": "en",
+    "value": "developmental stage"
+   },
+   {
+    "language": "en",
+    "value": "life cycle stage"
+   },
+   {
+    "language": "en",
+    "value": "organism type"
+   },
+   {
+    "language": "en",
+    "value": "class of organism"
+   },
+   {
+    "language": "en",
+    "value": "kind of organism"
+   },
+   {
+    "language": "en",
+    "value": "type of organism"
+   },
+   {
+    "language": "en",
+    "value": "organism class"
+   },
+   {
+    "language": "en",
+    "value": "organism kind"
+   },
+   {
+    "language": "en",
+    "value": "organism form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -125,8 +184,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q55597235",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فئة من الكائنات الحية"
+  },
   "en": {
    "language": "en",
    "value": "class of living thing"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "state (former or current)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q96196009",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلد سابق أو حالي"
+  },
   "en": {
    "language": "en",
    "value": "former or current state"

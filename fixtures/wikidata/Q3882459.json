@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sound wave"
+   },
+   {
+    "language": "en",
+    "value": "pressure wave"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +32,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3882459",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موجة صوتية"
+  },
   "en": {
    "language": "en",
    "value": "acoustic wave"

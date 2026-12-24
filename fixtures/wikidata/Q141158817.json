@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "physical object"
+   },
+   {
+    "language": "en",
+    "value": "object"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Physical-object"
+   },
+   {
+    "language": "mul",
+    "value": "dul:PhysicalObject"
+   },
+   {
+    "language": "mul",
+    "value": "yamato:Object"
+   },
+   {
+    "language": "mul",
+    "value": "stuff:PhysicalObject"
+   },
+   {
+    "language": "mul",
+    "value": "rfm:Object"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:PhysicalObject"
+   },
+   {
+    "language": "mul",
+    "value": "db:PhysicalObject"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +115,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141158817",
  "labels": {
   "en": {

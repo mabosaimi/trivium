@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of substantial"
+   },
+   {
+    "language": "en",
+    "value": "substantial type"
+   },
+   {
+    "language": "en",
+    "value": "substantial universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:SubstantialUniversal"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:SubstantialType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142310010",
  "labels": {
   "en": {

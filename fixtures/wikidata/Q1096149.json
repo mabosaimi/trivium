@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "classifier (UML)"
+   },
+   {
+    "language": "en",
+    "value": "classification"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cmns-cls:Classifier"
+   },
+   {
+    "language": "mul",
+    "value": "ontouml:Classifier"
+   },
+   {
+    "language": "mul",
+    "value": "uml:Classifier"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -142,6 +167,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1096149",
  "labels": {
   "en": {

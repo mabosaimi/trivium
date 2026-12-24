@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "first large city"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +62,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q51929311",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أكبر مدينة"
+  },
   "en": {
    "language": "en",
    "value": "largest city"

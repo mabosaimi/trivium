@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "biological system component"
+   },
+   {
+    "language": "en",
+    "value": "biological entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +66,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28845870",
  "labels": {
   "en": {

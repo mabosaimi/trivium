@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form of business entity"
+   },
+   {
+    "language": "en",
+    "value": "type of legal entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +49,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1269299",
  "labels": {
   "en": {

@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "temporal thing"
+   },
+   {
+    "language": "en",
+    "value": "temporal object"
+   },
+   {
+    "language": "en",
+    "value": "temporary entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +89,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q26907166",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كائن زماني"
+  },
   "en": {
    "language": "en",
    "value": "temporal entity"

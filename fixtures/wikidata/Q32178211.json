@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "musical organisation"
+   },
+   {
+    "language": "en",
+    "value": "music organisation"
+   },
+   {
+    "language": "en",
+    "value": "organization in music"
+   },
+   {
+    "language": "en",
+    "value": "organization (music)"
+   },
+   {
+    "language": "en",
+    "value": "organisation in music"
+   },
+   {
+    "language": "en",
+    "value": "organisation (music)"
+   },
+   {
+    "language": "en",
+    "value": "musical organization"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +52,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q32178211",
  "labels": {
   "en": {

@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2367164",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ملحمية (نوع أدبي)"
+  },
   "en": {
    "language": "en",
    "value": "epic"

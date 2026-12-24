@@ -1,5 +1,82 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "embodiment"
+   },
+   {
+    "language": "en",
+    "value": "information content entity"
+   },
+   {
+    "language": "en",
+    "value": "realization"
+   },
+   {
+    "language": "en",
+    "value": "rendition"
+   },
+   {
+    "language": "en",
+    "value": "quasi-abstract entity"
+   },
+   {
+    "language": "en",
+    "value": "real"
+   },
+   {
+    "language": "en",
+    "value": "manifestations"
+   },
+   {
+    "language": "en",
+    "value": "embodiments"
+   },
+   {
+    "language": "en",
+    "value": "information content entities"
+   },
+   {
+    "language": "en",
+    "value": "realizations"
+   },
+   {
+    "language": "en",
+    "value": "renditions"
+   },
+   {
+    "language": "en",
+    "value": "quasi-abstract entities"
+   },
+   {
+    "language": "en",
+    "value": "edition"
+   },
+   {
+    "language": "en",
+    "value": "FRBR manifestation"
+   },
+   {
+    "language": "en",
+    "value": "manifestation (FRBR/LRM)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "frbr:Manifestation"
+   },
+   {
+    "language": "mul",
+    "value": "lrmoo:Manifestation"
+   },
+   {
+    "language": "mul",
+    "value": "gmeow:Manifestation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +134,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q286583",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مظهر"
+  },
   "en": {
    "language": "en",
    "value": "manifestation"

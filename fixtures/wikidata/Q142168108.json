@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "abstract (SUMO)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sumo:Abstract"
+   },
+   {
+    "language": "mul",
+    "value": "gold:Abstract"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +38,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142168108",
  "labels": {
   "en": {

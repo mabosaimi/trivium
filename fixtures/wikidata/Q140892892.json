@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دولة تعتبر أحيانًا عابرة للقارات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "occasionally transcontinental country"
+   },
+   {
+    "language": "en",
+    "value": "possibly transcontinental country"
+   },
+   {
+    "language": "en",
+    "value": "arguably transcontinental country"
+   },
+   {
+    "language": "en",
+    "value": "country formerly and/or never widely or officially considered as transcontinental"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q140892892",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة قد تعتبر  عابرة للقارات"
+  },
   "en": {
    "language": "en",
    "value": "country sometimes considered transcontinental"

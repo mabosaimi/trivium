@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Health Care Facilities, Manpower, and Services"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q70477383",
  "labels": {
   "en": {

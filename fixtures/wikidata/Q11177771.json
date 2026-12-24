@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "art technique"
+   },
+   {
+    "language": "en",
+    "value": "artistic method"
+   },
+   {
+    "language": "en",
+    "value": "art-related technique"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +36,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11177771",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تقنية فنية"
+  },
   "en": {
    "language": "en",
    "value": "artistic technique"

@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "إثاره"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "suspense"
+   },
+   {
+    "language": "en",
+    "value": "suspense fiction"
+   },
+   {
+    "language": "en",
+    "value": "thriller fiction"
+   },
+   {
+    "language": "en",
+    "value": "suspense thriller"
+   },
+   {
+    "language": "en",
+    "value": "Rysare"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q182015",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إثارة"
+  },
   "en": {
    "language": "en",
    "value": "thriller"

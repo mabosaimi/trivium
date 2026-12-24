@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "electronic pages"
+   },
+   {
+    "language": "en",
+    "value": "PDF page"
+   },
+   {
+    "language": "en",
+    "value": "PDF pages"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +70,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5358404",
  "labels": {
   "en": {

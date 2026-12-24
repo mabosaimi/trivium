@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "physical person"
+   },
+   {
+    "language": "en",
+    "value": "natural entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,8 +119,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q154954",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخص طبيعي"
+  },
   "en": {
    "language": "en",
    "value": "natural person"

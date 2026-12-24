@@ -1,6 +1,7 @@
 {
  "aliases": {},
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -55,8 +56,10 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q107100767",
  "labels": {
   "en": {

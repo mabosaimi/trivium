@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "rigid endurant type"
+   },
+   {
+    "language": "en",
+    "value": "rigid concrete endurant type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:RigidType"
+   },
+   {
+    "language": "mul",
+    "value": "logic:RigidType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +95,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141444818",
  "labels": {
   "en": {

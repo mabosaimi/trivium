@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "person role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +28,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141749534",
  "labels": {
   "en": {

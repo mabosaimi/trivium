@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sport event"
+   },
+   {
+    "language": "en",
+    "value": "sports event"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +117,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16510064",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث رياضي"
+  },
   "en": {
    "language": "en",
    "value": "sporting event"

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "municipalities"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "munisipyo"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15284",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلدية"
+  },
   "en": {
    "language": "en",
    "value": "municipality"

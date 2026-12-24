@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "continuant entity"
+   },
+   {
+    "language": "en",
+    "value": "continuant"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "bfo:Continuant"
+   },
+   {
+    "language": "mul",
+    "value": "snap#Continuant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q103940464",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان مستمر"
+  },
   "en": {
    "language": "en",
    "value": "continuant particular"

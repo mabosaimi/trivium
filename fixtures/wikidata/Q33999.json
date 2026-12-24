@@ -1,5 +1,50 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الممثل"
+   },
+   {
+    "language": "ar",
+    "value": "ممثلة"
+   },
+   {
+    "language": "ar",
+    "value": "الممثلين"
+   },
+   {
+    "language": "ar",
+    "value": "الممثلة"
+   },
+   {
+    "language": "ar",
+    "value": "الممثلات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "actress"
+   },
+   {
+    "language": "en",
+    "value": "actors"
+   },
+   {
+    "language": "en",
+    "value": "actresses"
+   },
+   {
+    "language": "en",
+    "value": "movie actresses"
+   },
+   {
+    "language": "en",
+    "value": "movie actress"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +55,40 @@
       "value": "Chaplin The Kid edit.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "ممثلة"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "actress"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -138,10 +217,49 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "ممثل"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "actor"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q33999",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ممثل"
+  },
   "en": {
    "language": "en",
    "value": "actor"

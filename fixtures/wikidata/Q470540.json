@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مقر رسمي"
+   },
+   {
+    "language": "ar",
+    "value": "قاعدة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "head office"
+   },
+   {
+    "language": "en",
+    "value": "legal seat"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q470540",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مقر"
+  },
   "en": {
    "language": "en",
    "value": "seat"

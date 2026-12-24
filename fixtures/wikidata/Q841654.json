@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مسابقة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "competitive event"
+   },
+   {
+    "language": "en",
+    "value": "prize competition"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q841654",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منافسة"
+  },
   "en": {
    "language": "en",
    "value": "contest"

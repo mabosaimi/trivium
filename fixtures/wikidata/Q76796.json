@@ -176,6 +176,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "مغني وملحن سعودي"
+  },
+  "en": {
+   "language": "en",
+   "value": "Saudi Singer"
+  }
+ },
  "id": "Q76796",
  "labels": {
   "ar": {

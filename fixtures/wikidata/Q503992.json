@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "nameword"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q503992",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الاسم الوظيفي"
+  },
   "en": {
    "language": "en",
    "value": "nominal"

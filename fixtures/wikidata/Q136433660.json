@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "entity"
+   },
+   {
+    "language": "en",
+    "value": "BFO entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "BFO_0000001"
+   },
+   {
+    "language": "mul",
+    "value": "bfo:Entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +95,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q136433660",
  "labels": {
   "en": {

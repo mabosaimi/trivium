@@ -68,6 +68,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "منصة سعودية للتعليم عن بعد"
+  },
+  "en": {
+   "language": "en",
+   "value": "Saudi Arabian distance education system"
+  }
+ },
  "id": "Q101081443",
  "labels": {
   "ar": {

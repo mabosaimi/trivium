@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عامل جنس"
+   },
+   {
+    "language": "ar",
+    "value": "عامل بالجنس"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "sex workers"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -29,6 +46,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -66,10 +84,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q852857",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل جنسي"
+  },
   "en": {
    "language": "en",
    "value": "sex worker"

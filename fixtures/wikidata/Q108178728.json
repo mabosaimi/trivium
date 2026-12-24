@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عاصمة"
+   },
+   {
+    "language": "ar",
+    "value": "العاصمة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "country capital"
+   },
+   {
+    "language": "en",
+    "value": "national capital city"
+   },
+   {
+    "language": "en",
+    "value": "official national capital"
+   },
+   {
+    "language": "en",
+    "value": "official national capital city"
+   },
+   {
+    "language": "en",
+    "value": "state capital (country)"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +69,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108178728",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عاصمة الدولة"
+  },
   "en": {
    "language": "en",
    "value": "national capital"

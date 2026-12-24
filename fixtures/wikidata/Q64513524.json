@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "economics jargon"
+   },
+   {
+    "language": "en",
+    "value": "term in economics"
+   },
+   {
+    "language": "en",
+    "value": "economic jargon"
+   },
+   {
+    "language": "en",
+    "value": "term in economic"
+   },
+   {
+    "language": "en",
+    "value": "economics terms"
+   },
+   {
+    "language": "en",
+    "value": "economics term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +67,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q64513524",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح اقتصادي"
+  },
   "en": {
    "language": "en",
    "value": "economic term"

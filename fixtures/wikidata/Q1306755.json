@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "administrative center"
+   },
+   {
+    "language": "en",
+    "value": "admin centre"
+   },
+   {
+    "language": "en",
+    "value": "admin center"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1306755",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مركز إداري"
+  },
   "en": {
    "language": "en",
    "value": "administrative centre"

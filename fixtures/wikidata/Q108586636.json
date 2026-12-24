@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "occurrence entity"
+   },
+   {
+    "language": "en",
+    "value": "event type"
+   },
+   {
+    "language": "en",
+    "value": "form of event"
+   },
+   {
+    "language": "en",
+    "value": "anti-cumulative perdurant class"
+   },
+   {
+    "language": "en",
+    "value": "type of anti-cumulative perdurant"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "glo:OccurrenceEntity"
+   },
+   {
+    "language": "mul",
+    "value": "sem:EventType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108586636",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شكل حدث"
+  },
   "en": {
    "language": "en",
    "value": "type of event"

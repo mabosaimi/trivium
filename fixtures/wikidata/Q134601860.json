@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "tipo de persona"
+   },
+   {
+    "language": "en",
+    "value": "clase de persona"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +85,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134601860",
  "labels": {
   "en": {

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "temporal parts"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "4d:TemporalPart"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +34,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7698931",
  "labels": {
   "en": {

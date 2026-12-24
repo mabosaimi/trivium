@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "إقليم متنزاع عليه"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +60,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15239622",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة متنازع عليها"
+  },
   "en": {
    "language": "en",
    "value": "disputed territory"

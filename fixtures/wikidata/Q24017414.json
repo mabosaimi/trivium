@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "2nd-order class"
+   },
+   {
+    "language": "en",
+    "value": "class of the second order"
+   },
+   {
+    "language": "en",
+    "value": "class of the 2nd order"
+   },
+   {
+    "language": "en",
+    "value": "metaclass of the first order"
+   },
+   {
+    "language": "en",
+    "value": "metaclass of the 1st order"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24017414",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الثاني"
+  },
   "en": {
    "language": "en",
    "value": "second-order class"

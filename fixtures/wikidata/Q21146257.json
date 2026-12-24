@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kind"
+   },
+   {
+    "language": "en",
+    "value": "form"
+   },
+   {
+    "language": "en",
+    "value": "variety"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,8 +123,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q21146257",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع"
+  },
   "en": {
    "language": "en",
    "value": "type"

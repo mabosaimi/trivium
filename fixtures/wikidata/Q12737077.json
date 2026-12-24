@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حرفة"
+   },
+   {
+    "language": "ar",
+    "value": "وظيفة"
+   },
+   {
+    "language": "ar",
+    "value": "مهنة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "occupations"
+   },
+   {
+    "language": "en",
+    "value": "non-professional work activities"
+   },
+   {
+    "language": "en",
+    "value": "non-professional work activity"
+   },
+   {
+    "language": "en",
+    "value": "job"
+   },
+   {
+    "language": "en",
+    "value": "profession"
+   },
+   {
+    "language": "en",
+    "value": "work"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +147,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12737077",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اشتغال"
+  },
   "en": {
    "language": "en",
    "value": "occupation"

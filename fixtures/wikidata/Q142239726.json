@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cdns:SchematicEntity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +47,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142239726",
  "labels": {
   "en": {

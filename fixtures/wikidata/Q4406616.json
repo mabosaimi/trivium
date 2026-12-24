@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concretum"
+   },
+   {
+    "language": "en",
+    "value": "particular object"
+   },
+   {
+    "language": "en",
+    "value": "existent object"
+   },
+   {
+    "language": "en",
+    "value": "object"
+   },
+   {
+    "language": "en",
+    "value": "thing"
+   },
+   {
+    "language": "en",
+    "value": "something"
+   },
+   {
+    "language": "en",
+    "value": "item"
+   },
+   {
+    "language": "en",
+    "value": "element"
+   },
+   {
+    "language": "en",
+    "value": "substantial object"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:Object"
+   },
+   {
+    "language": "mul",
+    "value": "logic:Object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,8 +157,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4406616",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شيء مادي"
+  },
   "en": {
    "language": "en",
    "value": "concrete object"

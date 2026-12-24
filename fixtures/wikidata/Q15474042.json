@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صفحة ميدياويكى"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15474042",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة ميدياويكي"
+  },
   "en": {
    "language": "en",
    "value": "MediaWiki page"

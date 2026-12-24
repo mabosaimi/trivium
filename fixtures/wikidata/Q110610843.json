@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form of events by recurrence"
+   },
+   {
+    "language": "en",
+    "value": "type of recurring event"
+   },
+   {
+    "language": "en",
+    "value": "recurring event type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110610843",
  "labels": {
   "en": {

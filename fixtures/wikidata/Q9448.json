@@ -1,5 +1,92 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دوري الانكليزي الممتاز"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الإنجليزي"
+   },
+   {
+    "language": "ar",
+    "value": "دوري إنجليزي"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الانجليزي"
+   },
+   {
+    "language": "ar",
+    "value": "دوري إنجليزي ممتاز"
+   },
+   {
+    "language": "ar",
+    "value": "بريمرليغ"
+   },
+   {
+    "language": "ar",
+    "value": "البريمر"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الإنكليزي الممتاز"
+   },
+   {
+    "language": "ar",
+    "value": "بريميرليغ"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الإنكليزي"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الإنجليزي الممتاز لكرة القدم"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري الانجليزي الممتاز لكرة القدم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "English Premier League"
+   },
+   {
+    "language": "en",
+    "value": "Premiership"
+   },
+   {
+    "language": "en",
+    "value": "English Premiership"
+   },
+   {
+    "language": "en",
+    "value": "England Premier League"
+   },
+   {
+    "language": "en",
+    "value": "Premier League of England"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "The Premier League"
+   },
+   {
+    "language": "mul",
+    "value": "EPL"
+   },
+   {
+    "language": "mul",
+    "value": "PL"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -141,8 +228,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q9448",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الإنجليزي الممتاز"
+  },
   "en": {
    "language": "en",
    "value": "Premier League"

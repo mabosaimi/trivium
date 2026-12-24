@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sitter"
+   },
+   {
+    "language": "en",
+    "value": "poser"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +21,24 @@
       "value": "Model Posing On Typical Studio Set.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عارضة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -53,10 +82,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q4610556",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عارض"
+  },
   "en": {
    "language": "en",
    "value": "model"

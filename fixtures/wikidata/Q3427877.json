@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "online resource"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +28,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3427877",
  "labels": {
   "en": {

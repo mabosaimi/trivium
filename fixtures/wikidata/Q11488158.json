@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مسمى شركة"
+   },
+   {
+    "language": "ar",
+    "value": "منصب رسمي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "business title"
+   },
+   {
+    "language": "en",
+    "value": "official position"
+   },
+   {
+    "language": "en",
+    "value": "position"
+   },
+   {
+    "language": "en",
+    "value": "corporate officer"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11488158",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مسمى شركات"
+  },
   "en": {
    "language": "en",
    "value": "corporate title"

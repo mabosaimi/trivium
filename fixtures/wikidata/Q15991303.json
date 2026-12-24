@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "soccer league"
+   },
+   {
+    "language": "en",
+    "value": "football league"
+   },
+   {
+    "language": "en",
+    "value": "association football series"
+   },
+   {
+    "language": "en",
+    "value": "soccer series"
+   },
+   {
+    "language": "en",
+    "value": "football series"
+   },
+   {
+    "language": "en",
+    "value": "association soccer series"
+   },
+   {
+    "language": "en",
+    "value": "association soccer league"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15991303",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دوري كرة قدم"
+  },
   "en": {
    "language": "en",
    "value": "association football league"

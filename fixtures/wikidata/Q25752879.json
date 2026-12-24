@@ -166,6 +166,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "سياسي وعالم أوبئة أمريكي من أصل مصري"
+  },
+  "en": {
+   "language": "en",
+   "value": "American politician and epidemiologist (born 1984)"
+  }
+ },
  "id": "Q25752879",
  "labels": {
   "ar": {

@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "token-class"
+   },
+   {
+    "language": "en",
+    "value": "class of individuals"
+   },
+   {
+    "language": "en",
+    "value": "first-order type"
+   },
+   {
+    "language": "en",
+    "value": "Wikidata instance class"
+   },
+   {
+    "language": "en",
+    "value": "Wikidata simple class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q104086571",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الأول"
+  },
   "en": {
    "language": "en",
    "value": "first-order class"

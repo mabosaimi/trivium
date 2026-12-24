@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "blue collar worker"
+   },
+   {
+    "language": "en",
+    "value": "manual worker"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -16,6 +27,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -34,10 +46,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q1191714",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمال الياقات الزرقاء"
+  },
   "en": {
    "language": "en",
    "value": "blue-collar worker"

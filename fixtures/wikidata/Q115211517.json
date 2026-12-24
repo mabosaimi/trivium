@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115211517",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مفهوم موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "musical concept"

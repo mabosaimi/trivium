@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "اصنوفة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "taxa"
+   },
+   {
+    "language": "en",
+    "value": "taxonomic unit"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +89,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16521",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أصنوفة"
+  },
   "en": {
    "language": "en",
    "value": "taxon"

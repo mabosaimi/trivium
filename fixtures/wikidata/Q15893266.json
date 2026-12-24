@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "defunct entity"
+   },
+   {
+    "language": "en",
+    "value": "no longer existent subject"
+   },
+   {
+    "language": "en",
+    "value": "no longer existent entity"
+   },
+   {
+    "language": "en",
+    "value": "discontinued"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15893266",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان سابق"
+  },
   "en": {
    "language": "en",
    "value": "former entity"

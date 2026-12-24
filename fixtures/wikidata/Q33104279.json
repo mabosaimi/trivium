@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مفاهيم فلسفية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "philosophical concepts"
+   },
+   {
+    "language": "en",
+    "value": "concept in philosophy"
+   },
+   {
+    "language": "en",
+    "value": "concept (philosophy)"
+   },
+   {
+    "language": "en",
+    "value": "term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +65,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q33104279",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مفهوم فلسفي"
+  },
   "en": {
    "language": "en",
    "value": "philosophical concept"

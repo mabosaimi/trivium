@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كوميدي"
+   },
+   {
+    "language": "ar",
+    "value": "ممثل هزلي"
+   },
+   {
+    "language": "ar",
+    "value": "ممثل كوميدي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "comedienne"
+   },
+   {
+    "language": "en",
+    "value": "comic"
+   },
+   {
+    "language": "en",
+    "value": "comic actor"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +39,24 @@
       "value": "Jerry Seinfeld 1992.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "فنانة كوميدية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -121,10 +168,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q245068",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فنان كوميدي"
+  },
   "en": {
    "language": "en",
    "value": "comedian"

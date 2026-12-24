@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "dramatic fiction"
+   },
+   {
+    "language": "en",
+    "value": "drama"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +66,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q21010853",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دراما خيالية"
+  },
   "en": {
    "language": "en",
    "value": "drama fiction"

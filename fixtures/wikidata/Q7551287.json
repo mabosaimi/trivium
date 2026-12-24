@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "societal object"
+   },
+   {
+    "language": "en",
+    "value": "social entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dul:SocialObject"
+   },
+   {
+    "language": "mul",
+    "value": "mikro:SOCIAL-OBJECT"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:SocialObject"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +116,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7551287",
  "labels": {
   "en": {

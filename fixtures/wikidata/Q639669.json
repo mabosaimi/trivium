@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "موسيقية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "musical artist"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +23,24 @@
       "value": "Quito Accordion player.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "موسيقية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +118,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q639669",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "musician"

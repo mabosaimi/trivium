@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form of management"
+   },
+   {
+    "language": "en",
+    "value": "management type"
+   },
+   {
+    "language": "en",
+    "value": "management form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q96247293",
  "labels": {
   "en": {

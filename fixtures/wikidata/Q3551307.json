@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "metaphysical universal"
+   },
+   {
+    "language": "en",
+    "value": "universals"
+   },
+   {
+    "language": "en",
+    "value": "immanent category"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Universal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -66,8 +87,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3551307",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مسلمات"
+  },
   "en": {
    "language": "en",
    "value": "universal"

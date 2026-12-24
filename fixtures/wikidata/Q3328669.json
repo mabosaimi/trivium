@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "music in the Americas"
+   },
+   {
+    "language": "en",
+    "value": "music of the American continent"
+   },
+   {
+    "language": "en",
+    "value": "new world music"
+   },
+   {
+    "language": "en",
+    "value": "North & South American music"
+   },
+   {
+    "language": "en",
+    "value": "the Americas music"
+   },
+   {
+    "language": "en",
+    "value": "western hemisphere music"
+   },
+   {
+    "language": "en",
+    "value": "American music"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +88,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3328669",
  "labels": {
   "en": {

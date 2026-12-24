@@ -72,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q567521",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة تجارية"
+  },
   "en": {
    "language": "en",
    "value": "commercial company"

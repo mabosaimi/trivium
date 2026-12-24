@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "human being"
+   },
+   {
+    "language": "en",
+    "value": "human"
+   },
+   {
+    "language": "en",
+    "value": "man"
+   },
+   {
+    "language": "en",
+    "value": "men"
+   },
+   {
+    "language": "en",
+    "value": "human beings"
+   },
+   {
+    "language": "en",
+    "value": "humans"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +82,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15978631",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إنسان عاقل"
+  },
   "mul": {
    "language": "mul",
    "value": "Homo sapiens"

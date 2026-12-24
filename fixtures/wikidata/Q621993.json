@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "literary class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +45,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q621993",
  "labels": {
   "en": {

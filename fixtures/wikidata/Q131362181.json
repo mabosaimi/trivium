@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "social science idea"
+   },
+   {
+    "language": "en",
+    "value": "concept in social sciences"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q131362181",
  "labels": {
   "en": {

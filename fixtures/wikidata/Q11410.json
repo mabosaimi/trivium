@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "games"
+   },
+   {
+    "language": "en",
+    "value": "recreational game"
+   },
+   {
+    "language": "en",
+    "value": "recreational games"
+   },
+   {
+    "language": "en",
+    "value": "plays and games"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +108,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11410",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لعب"
+  },
   "en": {
    "language": "en",
    "value": "game"

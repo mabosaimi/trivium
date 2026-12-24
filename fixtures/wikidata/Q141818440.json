@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "pbschema:RoleType"
+   },
+   {
+    "language": "en",
+    "value": "fschema:RoleType"
+   },
+   {
+    "language": "en",
+    "value": "role type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +36,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141818440",
  "labels": {
   "en": {

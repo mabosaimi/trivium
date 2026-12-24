@@ -15,6 +15,7 @@ ENTITIES = {
     "modified": "VARCHAR",
     "labels": "VARCHAR",
     "aliases": "VARCHAR",
+    "descriptions": "VARCHAR",
     "languages": "VARCHAR[]",
     "fetched_on": "DATE",
     "checked_on": "DATE",
@@ -37,13 +38,18 @@ REFS = {
     "p279": "VARCHAR[]",
     "p17": "VARCHAR[]",
     "iso2": "VARCHAR",
+    # What the item is called in each language held: its label, its aliases, the female and male forms of the label.
+    "names": "VARCHAR",
+    "languages": "VARCHAR[]",
     "fetched_on": "DATE",
 }
 BATCH = 50
 SAVE_REFS_EVERY = 1000
 # The datatypes later steps read, and the value type each is stored as.
 KEPT = {"wikibase-item": "item", "quantity": "quantity", "time": "time"}
-DETAILS = ["lastrevid", "modified", "labels", "aliases", "languages"]
+DETAILS = ["lastrevid", "modified", "labels", "aliases", "descriptions", "languages"]
+# Female form of label, male form of label.
+FORMS = ("P2521", "P3321")
 INCOMING = {name: kind for name, kind in CLAIMS.items() if kind != "DATE"}
 TOUCHED = {"qid": "VARCHAR", **{name: ENTITIES[name] for name in DETAILS}, "fetched": "BOOLEAN"}
 
@@ -99,7 +105,7 @@ def revisions(http: Http, qids: Sequence[str]) -> dict[str, int]:
 
 def fetch_entities(http: Http, qids: Sequence[str], languages: Sequence[str]) -> Iterator[dict]:
     """Yields each item that exists, in full."""
-    for _, found in _batches(http, qids, "info|labels|aliases|claims", _with_shared(languages)):
+    for _, found in _batches(http, qids, "info|labels|aliases|descriptions|claims", _with_shared(languages)):
         for qid, entity in found.items():
             # A merged item comes back with its new ID inside. It is kept under the ID asked.
             yield {**entity, "id": qid}
@@ -131,12 +137,14 @@ def compact(entity: dict) -> tuple[dict, list[dict]]:
     qid = entity["id"]
     labels = {lang: label["value"] for lang, label in entity.get("labels", {}).items()}
     aliases = {lang: [alias["value"] for alias in group] for lang, group in entity.get("aliases", {}).items()}
+    descriptions = {lang: found["value"] for lang, found in entity.get("descriptions", {}).items()}
     row = {
         "qid": qid,
         "lastrevid": entity["lastrevid"],
         "modified": entity.get("modified"),
         "labels": _text(labels),
         "aliases": _text(aliases),
+        "descriptions": _text(descriptions),
     }
     claims: dict[str, dict] = {}
     for statement in (statement for group in entity.get("claims", {}).values() for statement in group):
@@ -272,7 +280,25 @@ def _best(statements: list[dict]) -> list[dict]:
     return preferred or [statement for statement in statements if statement["rank"] == "normal"]
 
 
-def _ref(qid: str, entity: dict, today: date) -> dict:
+def _names(entity: dict, languages: Sequence[str]) -> dict[str, list[str]]:
+    """What an item is called in each language: its label, its aliases, then the forms of the label, each once."""
+    statements = [statement for prop in FORMS for statement in entity.get("claims", {}).get(prop, [])]
+    forms = [
+        statement["mainsnak"]["datavalue"]["value"]
+        for statement in statements
+        if statement["rank"] != "deprecated" and statement["mainsnak"]["snaktype"] == "value"
+    ]
+    names = {}
+    for lang in languages:
+        found = [entity.get("labels", {}).get(lang, {}).get("value")]
+        found += [alias["value"] for alias in entity.get("aliases", {}).get(lang, [])]
+        found += [form["text"] for form in forms if form["language"] == lang]
+        if kept := [name for name in dict.fromkeys(found) if name]:
+            names[lang] = kept
+    return names
+
+
+def _ref(qid: str, entity: dict, languages: Sequence[str], today: date) -> dict:
     """A refs row. An item that did not come back gets an empty one, or every run would ask for it again."""
 
     def values(prop: str) -> list:
@@ -287,6 +313,8 @@ def _ref(qid: str, entity: dict, today: date) -> dict:
         "p279": [value["id"] for value in values("P279")],
         "p17": [value["id"] for value in values("P17")],
         "iso2": next(iter(values("P297")), None),
+        "names": _text(_names(entity, languages)),
+        "languages": list(languages),
         "fetched_on": today,
     }
 
@@ -296,10 +324,14 @@ def sync_refs(
     state: State,
     today: date,
     extra_properties: Collection[str] = (),
+    languages: Sequence[str] = (),
     max_age_days: int = 30,
     depth: int = 4,
 ) -> None:
-    """Stores what later steps read of each item the current claims point at, and of the classes above it."""
+    """Stores what later steps read of each item the current claims point at, and of the classes above it.
+
+    Labels are read in English, and names in the languages given as well.
+    """
     if not (state.exists("claims") and state.exists("entities")):
         return
     properties = ", ".join(quote(prop) for prop in sorted({*REF_PROPERTIES, *extra_properties}))
@@ -309,22 +341,32 @@ def sync_refs(
         f"where c.value_type = 'item' and c.property in ({properties}) order by 1"
     ).fetchall()
     level = [qid for (qid,) in pointed]
-    known: dict[str, tuple[date, list[str]]] = {}
+    known: dict[str, tuple[date, list[str], set[str]]] = {}
     if state.exists("refs"):
-        stored = state.con.sql(f"select qid, fetched_on, p31, p279 from {state.table('refs')}").fetchall()
-        known = {qid: (fetched, [*(p31 or []), *(p279 or [])]) for qid, fetched, p31, p279 in stored}
+        stored = state.con.sql(
+            f"select qid, fetched_on, p31, p279, languages from {state.table('refs')}"
+        ).fetchall()
+        known = {
+            qid: (fetched, [*(p31 or []), *(p279 or [])], set(held or []))
+            for qid, fetched, p31, p279, held in stored
+        }
+    needed = set(_with_shared(["en", *languages]))
+    # A fetch replaces the stored names, so it asks for every language the state holds as well.
+    asked = sorted(needed.union(*(held for _, _, held in known.values())))
     oldest = today - timedelta(days=max_age_days)
     for height in range(depth + 1):
-        stale = [qid for qid in level if qid not in known or known[qid][0] < oldest]
+        stale = [
+            qid for qid in level if qid not in known or known[qid][0] < oldest or not needed <= known[qid][2]
+        ]
         for start in range(0, len(stale), SAVE_REFS_EVERY):
             group = stale[start : start + SAVE_REFS_EVERY]
             rows = [
-                _ref(qid, found.get(qid, {}), today)
-                for batch, found in _batches(http, group, "labels|claims", ["en", "mul"])
+                _ref(qid, found.get(qid, {}), asked, today)
+                for batch, found in _batches(http, group, "labels|aliases|claims", asked)
                 for qid in batch
             ]
             state.merge("refs", rows, REFS, ["qid"])
-            known.update((row["qid"], (today, row["p31"] + row["p279"])) for row in rows)
+            known.update((row["qid"], (today, row["p31"] + row["p279"], set(asked))) for row in rows)
             done = f"{start + len(group):,}"
             log.info("Wikidata references, level %s: %s of %s", height, done, f"{len(stale):,}")
         level = sorted({parent for qid in level for parent in known[qid][1]})

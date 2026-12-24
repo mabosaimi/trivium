@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1807498",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حالة اجتماعية"
+  },
   "en": {
    "language": "en",
    "value": "social position"

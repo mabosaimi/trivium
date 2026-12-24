@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "subject area"
+   },
+   {
+    "language": "en",
+    "value": "domain"
+   },
+   {
+    "language": "en",
+    "value": "special field"
+   },
+   {
+    "language": "en",
+    "value": "specialism"
+   },
+   {
+    "language": "en",
+    "value": "subdiscipline"
+   },
+   {
+    "language": "en",
+    "value": "sub-discipline"
+   },
+   {
+    "language": "en",
+    "value": "specialized field of study"
+   },
+   {
+    "language": "en",
+    "value": "specialty"
+   },
+   {
+    "language": "en",
+    "value": "special branches"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +113,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1047113",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تخصص"
+  },
   "en": {
    "language": "en",
    "value": "field of study"

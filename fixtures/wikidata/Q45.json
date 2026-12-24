@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الجمهورية البرتغالية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Portuguese Republic"
+   },
+   {
+    "language": "en",
+    "value": "POR"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "PT"
+   },
+   {
+    "language": "mul",
+    "value": "PRT"
+   },
+   {
+    "language": "mul",
+    "value": "🇵🇹"
+   },
+   {
+    "language": "mul",
+    "value": "República Portuguesa"
+   },
+   {
+    "language": "mul",
+    "value": "Portugal"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -1019,8 +1058,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q45",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "البرتغال"
+  },
   "en": {
    "language": "en",
    "value": "Portugal"

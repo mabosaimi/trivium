@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حالة اجتماعية واقتصادية"
+   },
+   {
+    "language": "ar",
+    "value": "الحالة الاجتماعية الاقتصادية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "socio-economic status"
+   },
+   {
+    "language": "en",
+    "value": "socioeconomic factor"
+   },
+   {
+    "language": "en",
+    "value": "socioeconomic factors"
+   },
+   {
+    "language": "en",
+    "value": "socio-economic factor"
+   },
+   {
+    "language": "en",
+    "value": "socio-economic factors"
+   },
+   {
+    "language": "en",
+    "value": "SES"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +75,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1515895",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حالة اجتماعية اقتصادية"
+  },
   "en": {
    "language": "en",
    "value": "socioeconomic status"

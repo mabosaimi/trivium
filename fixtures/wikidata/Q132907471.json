@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-class item"
+   },
+   {
+    "language": "en",
+    "value": "non-class individual item"
+   },
+   {
+    "language": "en",
+    "value": "individual"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cyc:Individual"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q132907471",
  "labels": {
   "en": {

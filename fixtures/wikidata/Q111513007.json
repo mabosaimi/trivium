@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q111513007",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان ويكيبيس"
+  },
   "en": {
    "language": "en",
    "value": "Wikibase entity"

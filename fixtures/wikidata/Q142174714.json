@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "abstract"
+   },
+   {
+    "language": "en",
+    "value": "pure information"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sowa:Abstract"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +38,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142174714",
  "labels": {
   "en": {

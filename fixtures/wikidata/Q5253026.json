@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "syntactic unit"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5253026",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "التصنيف النحوي"
+  },
   "en": {
    "language": "en",
    "value": "syntactic category"

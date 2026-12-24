@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سلطه تنفيذيه"
+   },
+   {
+    "language": "ar",
+    "value": "السلطة التنفيذية"
+   },
+   {
+    "language": "ar",
+    "value": "تنفيذية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "executive"
+   },
+   {
+    "language": "en",
+    "value": "administrative organ"
+   },
+   {
+    "language": "en",
+    "value": "executive power"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +99,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q35798",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سلطة تنفيذية"
+  },
   "en": {
    "language": "en",
    "value": "executive branch"

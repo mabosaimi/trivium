@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سبب انتقاص"
+   },
+   {
+    "language": "ar",
+    "value": "سبب الإهمال في ويكي بيانات"
+   },
+   {
+    "language": "ar",
+    "value": "سبب الترتيب القديم في ويكي بيانات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "reason for deprecation (Wikidata)"
+   },
+   {
+    "language": "en",
+    "value": "Wikidata deprecation reason"
+   },
+   {
+    "language": "en",
+    "value": "deprecation reason (Wikidata)"
+   },
+   {
+    "language": "en",
+    "value": "Wikidata reason for deprecation"
+   },
+   {
+    "language": "en",
+    "value": "reason for deprecated rank (Wikidata)"
+   },
+   {
+    "language": "en",
+    "value": "Wikibase reason for deprecated rank"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +96,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q27949697",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سبب الترتيب المفضول في ويكي بيانات"
+  },
   "en": {
    "language": "en",
    "value": "Wikidata reason for deprecated rank"

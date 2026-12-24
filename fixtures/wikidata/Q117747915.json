@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "role"
+   },
+   {
+    "language": "en",
+    "value": "olia:SemanticRole"
+   },
+   {
+    "language": "en",
+    "value": "fschema:SemanticRole"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +53,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q117747915",
  "labels": {
   "en": {

@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "world city"
+   },
+   {
+    "language": "en",
+    "value": "alpha city"
+   },
+   {
+    "language": "en",
+    "value": "world center"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q208511",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مدينة عالمية"
+  },
   "en": {
    "language": "en",
    "value": "global city"

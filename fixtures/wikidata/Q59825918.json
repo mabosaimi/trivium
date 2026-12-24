@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "cinema theme"
+   },
+   {
+    "language": "en",
+    "value": "movie theme"
+   },
+   {
+    "language": "en",
+    "value": "film about topic"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q59825918",
  "labels": {
   "en": {

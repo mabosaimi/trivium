@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شركه محدوده"
+   },
+   {
+    "language": "ar",
+    "value": "شركة ذات مسؤولية محدودة"
+   },
+   {
+    "language": "ar",
+    "value": "ش.ذ.م"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "private limited company"
+   },
+   {
+    "language": "en",
+    "value": "ltd company"
+   },
+   {
+    "language": "en",
+    "value": "limted company"
+   },
+   {
+    "language": "en",
+    "value": "company limited"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +90,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q33685",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة محدودة"
+  },
   "en": {
    "language": "en",
    "value": "limited company"

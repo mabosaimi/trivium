@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صنف ما ورائي"
+   },
+   {
+    "language": "ar",
+    "value": "صنف ميتا ويكي بيانات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Wikidata metaclass"
+   },
+   {
+    "language": "en",
+    "value": "Wikidata metaclasses"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +112,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q19478619",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف رئيس"
+  },
   "en": {
    "language": "en",
    "value": "metaclass"

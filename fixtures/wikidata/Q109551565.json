@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "subset of literature"
+   },
+   {
+    "language": "en",
+    "value": "part of literature"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q109551565",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة فرعية من الأدبيات"
+  },
   "en": {
    "language": "en",
    "value": "sub-set of literature"

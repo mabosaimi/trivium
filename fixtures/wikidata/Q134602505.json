@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "multiple agents"
+   },
+   {
+    "language": "en",
+    "value": "agent group"
+   },
+   {
+    "language": "en",
+    "value": "agents"
+   },
+   {
+    "language": "en",
+    "value": "multiple beings"
+   },
+   {
+    "language": "en",
+    "value": "being group"
+   },
+   {
+    "language": "en",
+    "value": "beings"
+   },
+   {
+    "language": "en",
+    "value": "group of agents"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +88,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134602505",
  "labels": {
   "en": {

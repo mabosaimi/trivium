@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "group type"
+   },
+   {
+    "language": "en",
+    "value": "class of group"
+   },
+   {
+    "language": "en",
+    "value": "group class"
+   },
+   {
+    "language": "en",
+    "value": "class of collectives"
+   },
+   {
+    "language": "en",
+    "value": "type of collective"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +63,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141131708",
  "labels": {
   "en": {

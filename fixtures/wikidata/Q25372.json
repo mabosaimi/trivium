@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "poetic drama"
+   },
+   {
+    "language": "en",
+    "value": "drama after Aristotele"
+   },
+   {
+    "language": "en",
+    "value": "dramatic form"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -119,8 +134,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q25372",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دراما"
+  },
   "en": {
    "language": "en",
    "value": "drama"

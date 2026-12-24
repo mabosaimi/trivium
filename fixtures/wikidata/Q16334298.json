@@ -1,5 +1,84 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "organism group"
+   },
+   {
+    "language": "en",
+    "value": "living thing group"
+   },
+   {
+    "language": "en",
+    "value": "set of living things"
+   },
+   {
+    "language": "en",
+    "value": "set of organisms"
+   },
+   {
+    "language": "en",
+    "value": "set of live physical entities"
+   },
+   {
+    "language": "en",
+    "value": "organism set"
+   },
+   {
+    "language": "en",
+    "value": "living thing set"
+   },
+   {
+    "language": "en",
+    "value": "live physical entity set"
+   },
+   {
+    "language": "en",
+    "value": "live physical entity group"
+   },
+   {
+    "language": "en",
+    "value": "group of animals"
+   },
+   {
+    "language": "en",
+    "value": "set of animals"
+   },
+   {
+    "language": "en",
+    "value": "group of plants"
+   },
+   {
+    "language": "en",
+    "value": "set of plants"
+   },
+   {
+    "language": "en",
+    "value": "animal set"
+   },
+   {
+    "language": "en",
+    "value": "animal group"
+   },
+   {
+    "language": "en",
+    "value": "plant set"
+   },
+   {
+    "language": "en",
+    "value": "plant group"
+   },
+   {
+    "language": "en",
+    "value": "group of organisms"
+   },
+   {
+    "language": "en",
+    "value": "group of individual living things"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +168,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16334298",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة من الكائنات الحية"
+  },
   "en": {
    "language": "en",
    "value": "group of living things"

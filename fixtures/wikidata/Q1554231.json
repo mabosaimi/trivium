@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "resources"
+   },
+   {
+    "language": "en",
+    "value": "ressource"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +102,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1554231",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مورد"
+  },
   "en": {
    "language": "en",
    "value": "resource"

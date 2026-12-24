@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "السياسي"
+   },
+   {
+    "language": "ar",
+    "value": "رجل سياسة"
+   },
+   {
+    "language": "ar",
+    "value": "سياسية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "political leader"
+   },
+   {
+    "language": "en",
+    "value": "political figure"
+   },
+   {
+    "language": "en",
+    "value": "polit."
+   },
+   {
+    "language": "en",
+    "value": "pol"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +43,24 @@
       "value": "Lietuvas parlamenta priekšsēdētāja vizīte Latvijā.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "سياسية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -53,10 +104,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "سياسي"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q82955",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سياسي"
+  },
   "en": {
    "language": "en",
    "value": "politician"

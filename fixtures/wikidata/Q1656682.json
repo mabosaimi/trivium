@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "happening"
+   },
+   {
+    "language": "en",
+    "value": "activity"
+   },
+   {
+    "language": "en",
+    "value": "scheduled event"
+   },
+   {
+    "language": "en",
+    "value": "event"
+   },
+   {
+    "language": "en",
+    "value": "organized event"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +78,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1656682",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث"
+  },
   "en": {
    "language": "en",
    "value": "planned event"

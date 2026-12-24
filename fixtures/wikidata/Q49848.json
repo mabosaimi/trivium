@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مستند"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "doc"
+   },
+   {
+    "language": "en",
+    "value": "record"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cmns-doc:Document"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -128,8 +151,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q49848",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وثيقة"
+  },
   "en": {
    "language": "en",
    "value": "document"

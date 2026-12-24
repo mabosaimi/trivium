@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "role or disposition"
+   },
+   {
+    "language": "en",
+    "value": "disposition or role"
+   },
+   {
+    "language": "en",
+    "value": "ido:Potential"
+   },
+   {
+    "language": "en",
+    "value": "bfo:RealizableEntity"
+   },
+   {
+    "language": "en",
+    "value": "realizable_entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +114,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q123241435",
  "labels": {
   "en": {

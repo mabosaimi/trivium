@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "platform"
+   },
+   {
+    "language": "en",
+    "value": "digital platform"
+   },
+   {
+    "language": "en",
+    "value": "computing environment"
+   },
+   {
+    "language": "en",
+    "value": "app layer"
+   },
+   {
+    "language": "en",
+    "value": "execution environment"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q241317",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصة حاسوب"
+  },
   "en": {
    "language": "en",
    "value": "computing platform"

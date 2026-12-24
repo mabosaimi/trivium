@@ -16,6 +16,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -34,8 +35,10 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q117321337",
  "labels": {
   "en": {

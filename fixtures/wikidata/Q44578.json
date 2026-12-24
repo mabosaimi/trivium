@@ -176,6 +176,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "فيلم أُصدر سنة 1997، من إخراج جيمس كاميرون"
+  },
+  "en": {
+   "language": "en",
+   "value": "1997 film directed by James Cameron"
+  }
+ },
  "id": "Q44578",
  "labels": {
   "ar": {

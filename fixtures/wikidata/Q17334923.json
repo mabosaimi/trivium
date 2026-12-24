@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مكان, موضع, موقع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "place"
+   },
+   {
+    "language": "en",
+    "value": "site"
+   },
+   {
+    "language": "en",
+    "value": "location"
+   },
+   {
+    "language": "en",
+    "value": "position"
+   },
+   {
+    "language": "en",
+    "value": "spatial location"
+   },
+   {
+    "language": "en",
+    "value": "gsoc:Spatial_Location"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +124,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17334923",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موقع فعلي"
+  },
   "en": {
    "language": "en",
    "value": "physical location"

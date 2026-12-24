@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kingdom of the East Saxons"
+   },
+   {
+    "language": "en",
+    "value": "Essex"
+   }
+  ]
+ },
  "claims": {
   "P31": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110888",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة إسكس"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of Essex"

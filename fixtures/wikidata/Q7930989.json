@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "town or city"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7930989",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مدينة أو بلدة"
+  },
   "en": {
    "language": "en",
    "value": "city or town"

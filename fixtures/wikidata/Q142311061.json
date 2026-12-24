@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "notion"
+   },
+   {
+    "language": "en",
+    "value": "idea or concept"
+   },
+   {
+    "language": "en",
+    "value": "concept or idea"
+   },
+   {
+    "language": "en",
+    "value": "concept"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sty:T078"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142311061",
  "labels": {
   "en": {

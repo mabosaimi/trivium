@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "MLS"
+   },
+   {
+    "language": "en",
+    "value": "Major League Professional Soccer"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "MLS"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -106,8 +123,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q18543",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الأمريكي لكرة القدم"
+  },
   "en": {
    "language": "en",
    "value": "Major League Soccer"

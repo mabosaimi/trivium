@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1474521",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وظيفة عملية"
+  },
   "en": {
    "language": "en",
    "value": "function"

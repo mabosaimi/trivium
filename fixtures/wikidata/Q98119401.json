@@ -91,8 +91,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q98119401",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة أو فئة من الأغراض المادية"
+  },
   "en": {
    "language": "en",
    "value": "group or class of physical objects"

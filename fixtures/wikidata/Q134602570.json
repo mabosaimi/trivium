@@ -1,5 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kind of agent"
+   },
+   {
+    "language": "en",
+    "value": "agent class"
+   },
+   {
+    "language": "en",
+    "value": "agent kind"
+   },
+   {
+    "language": "en",
+    "value": "agent type"
+   },
+   {
+    "language": "en",
+    "value": "kind of being"
+   },
+   {
+    "language": "en",
+    "value": "type of being"
+   },
+   {
+    "language": "en",
+    "value": "being class"
+   },
+   {
+    "language": "en",
+    "value": "being kind"
+   },
+   {
+    "language": "en",
+    "value": "being type"
+   },
+   {
+    "language": "en",
+    "value": "class of agent"
+   },
+   {
+    "language": "en",
+    "value": "class of being"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +138,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134602570",
  "labels": {
   "en": {

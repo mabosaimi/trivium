@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شبه جملة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "phrases"
+   },
+   {
+    "language": "en",
+    "value": "expression"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -89,8 +106,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q187931",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عبارة"
+  },
   "en": {
    "language": "en",
    "value": "phrase"

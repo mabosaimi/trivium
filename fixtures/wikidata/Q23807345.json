@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "fight"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q23807345",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منافسة"
+  },
   "en": {
    "language": "en",
    "value": "competition"

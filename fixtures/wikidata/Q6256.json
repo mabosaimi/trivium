@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دولة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "countries"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6256",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلد"
+  },
   "en": {
    "language": "en",
    "value": "country"

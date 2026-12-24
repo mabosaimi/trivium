@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "type of territory"
+   },
+   {
+    "language": "en",
+    "value": "territory type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +72,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q104098715",
  "labels": {
   "en": {

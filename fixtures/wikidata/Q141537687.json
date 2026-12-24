@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "yamato:Representation_form"
+   },
+   {
+    "language": "en",
+    "value": "form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141537687",
  "labels": {
   "en": {

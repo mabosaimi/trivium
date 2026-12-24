@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عالِم حاسوب"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -52,6 +59,24 @@
      "snaktype": "value"
     },
     "rank": "preferred",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عَالِمَة حاسوب"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
     "type": "statement"
    }
   ],
@@ -143,10 +168,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عالم حاسوب"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q82594",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عالم حاسوب"
+  },
   "en": {
    "language": "en",
    "value": "computer scientist"

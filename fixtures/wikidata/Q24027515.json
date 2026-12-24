@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "5th-order class"
+   },
+   {
+    "language": "en",
+    "value": "class of the 5th order"
+   },
+   {
+    "language": "en",
+    "value": "metaclass of the fourth order"
+   },
+   {
+    "language": "en",
+    "value": "metaclass of the 4th order"
+   },
+   {
+    "language": "en",
+    "value": "fourh-order metaclass"
+   },
+   {
+    "language": "en",
+    "value": "4th-order metaclass"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24027515",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الخامس"
+  },
   "en": {
    "language": "en",
    "value": "fifth-order class"

@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "United Kingdom of Great Britain"
+   },
+   {
+    "language": "en",
+    "value": "UKGB"
+   },
+   {
+    "language": "en",
+    "value": "UK"
+   },
+   {
+    "language": "en",
+    "value": "GB"
+   },
+   {
+    "language": "en",
+    "value": "Great Britain"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -108,8 +131,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q161885",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة بريطانيا العظمى"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of Great Britain"

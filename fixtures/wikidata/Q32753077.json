@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "entity"
+   },
+   {
+    "language": "en",
+    "value": "WD entity"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,6 +66,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q32753077",
  "labels": {
   "en": {

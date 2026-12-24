@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "types of sports"
+   },
+   {
+    "language": "en",
+    "value": "sport type"
+   },
+   {
+    "language": "en",
+    "value": "sports type"
+   },
+   {
+    "language": "en",
+    "value": "sport types"
+   },
+   {
+    "language": "en",
+    "value": "sports types"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q31629",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من الرياضة"
+  },
   "en": {
    "language": "en",
    "value": "type of sport"

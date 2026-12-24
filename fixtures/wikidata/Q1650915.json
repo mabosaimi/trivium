@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "باحث علمي"
+   },
+   {
+    "language": "ar",
+    "value": "الباحث"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "researchers"
+   },
+   {
+    "language": "en",
+    "value": "research personnel"
+   },
+   {
+    "language": "en",
+    "value": "research person"
+   },
+   {
+    "language": "en",
+    "value": "research persons"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +39,24 @@
       "value": "Researcher looking through microscope.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "باحثة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -70,10 +117,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q1650915",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "باحث"
+  },
   "en": {
    "language": "en",
    "value": "researcher"

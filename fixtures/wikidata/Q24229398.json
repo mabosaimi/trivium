@@ -1,5 +1,64 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "وكيل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "actor"
+   },
+   {
+    "language": "en",
+    "value": "being"
+   },
+   {
+    "language": "en",
+    "value": "causal entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dul:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "edns:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "pm:CausalEntity"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "dbo:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "ebucore:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "l0:Agent"
+   },
+   {
+    "language": "mul",
+    "value": "dc:Agent"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +133,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24229398",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فاعل"
+  },
   "en": {
    "language": "en",
    "value": "agent"

@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صفحة مقالة لويكيبيديا"
+   },
+   {
+    "language": "ar",
+    "value": "مقالة ويكيميديا"
+   },
+   {
+    "language": "ar",
+    "value": "مقالة ويكيبيديا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Wikimedia article"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15138389",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة مقالة ويكيميديا"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia article page"

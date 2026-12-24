@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "visual style"
+   },
+   {
+    "language": "en",
+    "value": "style"
+   },
+   {
+    "language": "en",
+    "value": "style of art"
+   },
+   {
+    "language": "en",
+    "value": "style (art)"
+   },
+   {
+    "language": "en",
+    "value": "visual art style"
+   },
+   {
+    "language": "en",
+    "value": "style in visual art"
+   },
+   {
+    "language": "en",
+    "value": "artistic style"
+   },
+   {
+    "language": "en",
+    "value": "style in art"
+   },
+   {
+    "language": "en",
+    "value": "artstyle"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +111,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1792644",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أسلوب فني"
+  },
   "en": {
    "language": "en",
    "value": "art style"

@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "class or group of agents"
+   },
+   {
+    "language": "en",
+    "value": "class or group of beings"
+   },
+   {
+    "language": "en",
+    "value": "group or class of agents"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +89,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134602526",
  "labels": {
   "en": {

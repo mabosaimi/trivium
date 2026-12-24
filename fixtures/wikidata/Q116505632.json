@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "process type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q116505632",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من العمليات"
+  },
   "en": {
    "language": "en",
    "value": "type of process"

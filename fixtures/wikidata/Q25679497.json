@@ -1,5 +1,84 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "art by location"
+   },
+   {
+    "language": "en",
+    "value": "arts of area"
+   },
+   {
+    "language": "en",
+    "value": "art by area"
+   },
+   {
+    "language": "en",
+    "value": "art of area"
+   },
+   {
+    "language": "en",
+    "value": "arts by geographic location"
+   },
+   {
+    "language": "en",
+    "value": "arts by area"
+   },
+   {
+    "language": "en",
+    "value": "art by territory"
+   },
+   {
+    "language": "en",
+    "value": "arts by country"
+   },
+   {
+    "language": "en",
+    "value": "arts of an area"
+   },
+   {
+    "language": "en",
+    "value": "arts by territory"
+   },
+   {
+    "language": "en",
+    "value": "arts of geographic location"
+   },
+   {
+    "language": "en",
+    "value": "art by region"
+   },
+   {
+    "language": "en",
+    "value": "art by country"
+   },
+   {
+    "language": "en",
+    "value": "art of geographic location"
+   },
+   {
+    "language": "en",
+    "value": "arts by location"
+   },
+   {
+    "language": "en",
+    "value": "arts by region"
+   },
+   {
+    "language": "en",
+    "value": "art by geographic location"
+   },
+   {
+    "language": "en",
+    "value": "art of a region"
+   },
+   {
+    "language": "en",
+    "value": "art in an area"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +119,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q25679497",
  "labels": {
   "en": {

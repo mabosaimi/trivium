@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "information object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q37866906",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصدر معلومات"
+  },
   "en": {
    "language": "en",
    "value": "information resource"

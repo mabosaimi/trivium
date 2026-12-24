@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "businesses"
+   },
+   {
+    "language": "en",
+    "value": "enterprise"
+   },
+   {
+    "language": "en",
+    "value": "enterprises"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +121,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4830453",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل تجاري"
+  },
   "en": {
    "language": "en",
    "value": "business"

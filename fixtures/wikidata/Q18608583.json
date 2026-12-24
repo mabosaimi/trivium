@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "recurring sport event"
+   },
+   {
+    "language": "en",
+    "value": "recurring sport competition"
+   },
+   {
+    "language": "en",
+    "value": "recurring sports competition"
+   },
+   {
+    "language": "en",
+    "value": "sporting event"
+   },
+   {
+    "language": "en",
+    "value": "sporting event series"
+   },
+   {
+    "language": "en",
+    "value": "recurring sports event"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q18608583",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث رياضي متكرر"
+  },
   "en": {
    "language": "en",
    "value": "recurring sporting event"

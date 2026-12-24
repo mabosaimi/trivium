@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "governed geo-region"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gist:GovernedGeoRegion"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +70,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142294003",
  "labels": {
   "en": {

@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "knowledge classification system"
+   },
+   {
+    "language": "en",
+    "value": "classification system of knowledge"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110402867",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام تصنيف للمعرفة"
+  },
   "en": {
    "language": "en",
    "value": "knowledge classification"

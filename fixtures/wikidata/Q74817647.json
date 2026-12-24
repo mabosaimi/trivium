@@ -1,5 +1,68 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "item in a geographic region"
+   },
+   {
+    "language": "en",
+    "value": "aspect by country or region"
+   },
+   {
+    "language": "en",
+    "value": "aspect in geographic region"
+   },
+   {
+    "language": "en",
+    "value": "geographical aspect"
+   },
+   {
+    "language": "en",
+    "value": "topic in an area or region"
+   },
+   {
+    "language": "en",
+    "value": "topic in a region or area"
+   },
+   {
+    "language": "en",
+    "value": "topic in a geographic region"
+   },
+   {
+    "language": "en",
+    "value": "subject in an area or region"
+   },
+   {
+    "language": "en",
+    "value": "subject in a geographic region"
+   },
+   {
+    "language": "en",
+    "value": "geographic aspect"
+   },
+   {
+    "language": "en",
+    "value": "aspect by geographic region"
+   },
+   {
+    "language": "en",
+    "value": "aspect by region"
+   },
+   {
+    "language": "en",
+    "value": "aspect of a geographic region"
+   },
+   {
+    "language": "en",
+    "value": "facet in a geographic region"
+   },
+   {
+    "language": "en",
+    "value": "aspect for a geographic region"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +103,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q74817647",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عنصر موضوع في منطقة جغرافية"
+  },
   "en": {
    "language": "en",
    "value": "aspect in a geographic region"

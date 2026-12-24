@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "animal sentinels"
+   },
+   {
+    "language": "en",
+    "value": "sentinel animal"
+   },
+   {
+    "language": "en",
+    "value": "sentinel animals"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4764975",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حيوان استشعار"
+  },
   "en": {
    "language": "en",
    "value": "sentinel species"

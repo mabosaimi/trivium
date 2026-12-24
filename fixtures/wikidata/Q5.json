@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "بشر"
+   },
+   {
+    "language": "ar",
+    "value": "شخص بشري"
+   },
+   {
+    "language": "ar",
+    "value": "الإنسان"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "human being"
+   },
+   {
+    "language": "en",
+    "value": "people"
+   },
+   {
+    "language": "en",
+    "value": "nonfictional human"
+   },
+   {
+    "language": "en",
+    "value": "non-fictional human"
+   },
+   {
+    "language": "en",
+    "value": "individual Homo sapiens"
+   },
+   {
+    "language": "en",
+    "value": "modern human"
+   },
+   {
+    "language": "en",
+    "value": "person"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Homo sapiens"
+   },
+   {
+    "language": "mul",
+    "value": "Homo sapiens sapiens"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -16,6 +71,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -104,10 +160,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q5",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إنسان"
+  },
   "en": {
    "language": "en",
    "value": "human"

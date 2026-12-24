@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فقاريات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "vertebrate animal"
+   },
+   {
+    "language": "en",
+    "value": "vertebrates"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12898224",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الفقاريات"
+  },
   "en": {
    "language": "en",
    "value": "vertebrate"

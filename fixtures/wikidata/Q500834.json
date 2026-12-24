@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sports tournament"
+   },
+   {
+    "language": "en",
+    "value": "tournaments"
+   },
+   {
+    "language": "en",
+    "value": "sport tournament"
+   },
+   {
+    "language": "en",
+    "value": "sports tournaments"
+   },
+   {
+    "language": "en",
+    "value": "sport tournaments"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +44,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q500834",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دورة رياضية"
+  },
   "en": {
    "language": "en",
    "value": "tournament"

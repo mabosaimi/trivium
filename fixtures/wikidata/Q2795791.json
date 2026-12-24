@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "rehab"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +81,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2795791",
  "labels": {
   "en": {

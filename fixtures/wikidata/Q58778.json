@@ -55,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q58778",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام"
+  },
   "en": {
    "language": "en",
    "value": "system"

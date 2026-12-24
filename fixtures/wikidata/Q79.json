@@ -1096,6 +1096,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة عربية تقع في شمال شرق إفريقيا وجنوب غرب آسيا"
+  },
+  "en": {
+   "language": "en",
+   "value": "country in Northeast Africa and Southwest Asia"
+  }
+ },
  "id": "Q79",
  "labels": {
   "ar": {

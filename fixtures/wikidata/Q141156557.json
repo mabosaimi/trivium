@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "feature (DOLCE)"
+   },
+   {
+    "language": "en",
+    "value": "negative object"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Feature"
+   },
+   {
+    "language": "mul",
+    "value": "db:Feature"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +95,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141156557",
  "labels": {
   "en": {

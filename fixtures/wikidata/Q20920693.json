@@ -1,6 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "leader"
+   },
+   {
+    "language": "en",
+    "value": "head"
+   },
+   {
+    "language": "en",
+    "value": "chief"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -55,10 +71,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q20920693",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رئيس المكتب السياسي"
+  },
   "en": {
    "language": "en",
    "value": "chief manager"

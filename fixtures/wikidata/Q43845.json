@@ -1,5 +1,74 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تاجر"
+   },
+   {
+    "language": "ar",
+    "value": "أعمال"
+   },
+   {
+    "language": "ar",
+    "value": "أعمال الأعمال"
+   },
+   {
+    "language": "ar",
+    "value": "رجل أعمال"
+   },
+   {
+    "language": "ar",
+    "value": "سيدة أعمال"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "business person"
+   },
+   {
+    "language": "en",
+    "value": "dealer"
+   },
+   {
+    "language": "en",
+    "value": "businesswoman"
+   },
+   {
+    "language": "en",
+    "value": "business man"
+   },
+   {
+    "language": "en",
+    "value": "business woman"
+   },
+   {
+    "language": "en",
+    "value": "businessman"
+   },
+   {
+    "language": "en",
+    "value": "businesspeople"
+   },
+   {
+    "language": "en",
+    "value": "business people"
+   },
+   {
+    "language": "en",
+    "value": "businessmen"
+   },
+   {
+    "language": "en",
+    "value": "businesswomen"
+   },
+   {
+    "language": "en",
+    "value": "business women"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +79,40 @@
       "value": "MoU signing in Australia (13253033934).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "سيدة أعمال"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "businesswoman"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -70,10 +173,49 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "businessman"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "رجل أعمال"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q43845",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صاحب أعمال"
+  },
   "en": {
    "language": "en",
    "value": "businessperson"

@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عمل فني بصري"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "art image"
+   },
+   {
+    "language": "en",
+    "value": "work of visual art"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4502142",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل فني مرئي"
+  },
   "en": {
    "language": "en",
    "value": "visual artwork"

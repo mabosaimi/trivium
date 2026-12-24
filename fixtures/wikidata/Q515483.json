@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "baladiyyat"
+   },
+   {
+    "language": "en",
+    "value": "baladiyah"
+   },
+   {
+    "language": "en",
+    "value": "belediye"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q515483",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بلدية"
+  },
   "en": {
    "language": "en",
    "value": "baladiyya"

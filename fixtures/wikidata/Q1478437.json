@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "بطولة كرة قدم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "soccer tournament"
+   },
+   {
+    "language": "en",
+    "value": "association football tournament"
+   },
+   {
+    "language": "en",
+    "value": "football competition"
+   },
+   {
+    "language": "en",
+    "value": "football tournament"
+   },
+   {
+    "language": "en",
+    "value": "football championship"
+   },
+   {
+    "language": "en",
+    "value": "soccer competition"
+   },
+   {
+    "language": "en",
+    "value": "association soccer competition"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +92,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1478437",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دورة كرة قدم"
+  },
   "en": {
    "language": "en",
    "value": "association football competition"

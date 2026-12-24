@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-relation"
+   },
+   {
+    "language": "en",
+    "value": "non-relational entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:Thing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +57,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141905635",
  "labels": {
   "en": {

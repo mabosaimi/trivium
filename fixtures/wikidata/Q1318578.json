@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1318578",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تعيين"
+  },
   "en": {
    "language": "en",
    "value": "appointment"

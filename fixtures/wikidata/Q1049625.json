@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "music improvisation"
+   },
+   {
+    "language": "en",
+    "value": "improvisation (music)"
+   },
+   {
+    "language": "en",
+    "value": "extemporisation"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -140,8 +155,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1049625",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ارتجال موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "musical improvisation"

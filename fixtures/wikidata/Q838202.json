@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sensory art therapy"
+   },
+   {
+    "language": "en",
+    "value": "arts therapy"
+   },
+   {
+    "language": "en",
+    "value": "creative arts therapy"
+   },
+   {
+    "language": "en",
+    "value": "sensory arts therapy"
+   },
+   {
+    "language": "en",
+    "value": "expressive arts therapy"
+   },
+   {
+    "language": "en",
+    "value": "expressive art therapy"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +67,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q838202",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "علاجات تعبيرية"
+  },
   "en": {
    "language": "en",
    "value": "expressive therapy"

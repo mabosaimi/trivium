@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115820013",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وحدة كلامية"
+  },
   "en": {
    "language": "en",
    "value": "unit of speech"

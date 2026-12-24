@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "متعضية"
+   },
+   {
+    "language": "ar",
+    "value": "كَائِنٌ حَيٌّ"
+   },
+   {
+    "language": "ar",
+    "value": "مُتَعَضٍّ"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "living thing"
+   },
+   {
+    "language": "en",
+    "value": "living organism"
+   },
+   {
+    "language": "en",
+    "value": "biological organism"
+   },
+   {
+    "language": "en",
+    "value": "life form"
+   },
+   {
+    "language": "en",
+    "value": "lifeform"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -123,8 +160,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7239",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كائن حي"
+  },
   "en": {
    "language": "en",
    "value": "organism"

@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صيغة فنية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "artistic form"
+   },
+   {
+    "language": "en",
+    "value": "art form"
+   },
+   {
+    "language": "en",
+    "value": "artform"
+   },
+   {
+    "language": "en",
+    "value": "form (art)"
+   },
+   {
+    "language": "en",
+    "value": "form/genre"
+   },
+   {
+    "language": "en",
+    "value": "genre/form"
+   },
+   {
+    "language": "en",
+    "value": "type of artwork"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +77,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1437361",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شكل فني"
+  },
   "en": {
    "language": "en",
    "value": "form of art"

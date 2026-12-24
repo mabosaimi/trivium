@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "collection"
+   },
+   {
+    "language": "en",
+    "value": "lineup"
+   },
+   {
+    "language": "en",
+    "value": "group"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +36,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28813620",
  "labels": {
   "en": {

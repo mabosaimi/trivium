@@ -1,6 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "involved"
+   },
+   {
+    "language": "en",
+    "value": "participant role"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -89,10 +101,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q56512863",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مشارك"
+  },
   "en": {
    "language": "en",
    "value": "participant"

@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شركة ذات أسهم"
+   },
+   {
+    "language": "ar",
+    "value": "شركة أموال مساهمة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "stock company"
+   },
+   {
+    "language": "en",
+    "value": "stock corporation"
+   },
+   {
+    "language": "en",
+    "value": "joint-stock corporation"
+   },
+   {
+    "language": "en",
+    "value": "JSC"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -51,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134161",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة مساهمة"
+  },
   "en": {
    "language": "en",
    "value": "joint-stock company"

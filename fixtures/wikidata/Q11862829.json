@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مجال دراسة أكاديمي"
+   },
+   {
+    "language": "ar",
+    "value": "مبحث أكاديمي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "branch (academic)"
+   },
+   {
+    "language": "en",
+    "value": "discipline"
+   },
+   {
+    "language": "en",
+    "value": "academic field"
+   },
+   {
+    "language": "en",
+    "value": "academic branch"
+   },
+   {
+    "language": "en",
+    "value": "academic specialty"
+   },
+   {
+    "language": "en",
+    "value": "academic specialism"
+   },
+   {
+    "language": "en",
+    "value": "research field"
+   },
+   {
+    "language": "en",
+    "value": "field of research"
+   },
+   {
+    "language": "en",
+    "value": "field of study"
+   },
+   {
+    "language": "en",
+    "value": "sub-discipline"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +108,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11862829",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تخصص أكاديمي"
+  },
   "en": {
    "language": "en",
    "value": "academic discipline"

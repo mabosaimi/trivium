@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "fschema:TropeRole"
+   },
+   {
+    "language": "en",
+    "value": "wn30:TropeRole"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +32,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141818506",
  "labels": {
   "en": {

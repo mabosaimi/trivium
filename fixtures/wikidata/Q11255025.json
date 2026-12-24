@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "social class"
+   },
+   {
+    "language": "en",
+    "value": "social cast"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +32,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11255025",
  "labels": {
   "en": {

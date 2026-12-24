@@ -1,6 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "medical provider"
+   },
+   {
+    "language": "en",
+    "value": "healthcare services provider"
+   },
+   {
+    "language": "en",
+    "value": "mental healthcare provider"
+   },
+   {
+    "language": "en",
+    "value": "mental health services provider"
+   },
+   {
+    "language": "en",
+    "value": "health services provider"
+   },
+   {
+    "language": "en",
+    "value": "health care provider"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -72,8 +100,10 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q23905463",
  "labels": {
   "en": {

@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "narrative element"
+   },
+   {
+    "language": "en",
+    "value": "element of literature"
+   },
+   {
+    "language": "en",
+    "value": "element in literature"
+   },
+   {
+    "language": "en",
+    "value": "element (literature)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6647660",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عنصر أدبي"
+  },
   "en": {
    "language": "en",
    "value": "literary element"

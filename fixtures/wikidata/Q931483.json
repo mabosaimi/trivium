@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "fiction"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "fictio iuris"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +34,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q931483",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خيال قانوني"
+  },
   "en": {
    "language": "en",
    "value": "legal fiction"

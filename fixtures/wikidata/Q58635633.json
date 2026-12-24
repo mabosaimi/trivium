@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "media professions"
+   },
+   {
+    "language": "en",
+    "value": "media occupations"
+   },
+   {
+    "language": "en",
+    "value": "media occupation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q58635633",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة الإعلام"
+  },
   "en": {
    "language": "en",
    "value": "media profession"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sociological factor/s"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +28,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q70014180",
  "labels": {
   "en": {

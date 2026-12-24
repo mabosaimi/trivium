@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "subject type"
+   },
+   {
+    "language": "en",
+    "value": "type of subject (PAIR)"
+   },
+   {
+    "language": "en",
+    "value": "subject type (PAIR)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pair:SubjectType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142282822",
  "labels": {
   "en": {

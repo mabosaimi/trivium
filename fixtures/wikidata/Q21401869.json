@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "flashback movie"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q21401869",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فيلم استرجاع"
+  },
   "en": {
    "language": "en",
    "value": "flashback film"

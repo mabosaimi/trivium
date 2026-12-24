@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "processual entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Perdurant"
+   },
+   {
+    "language": "mul",
+    "value": "db:Perdurant"
+   },
+   {
+    "language": "mul",
+    "value": "span#ProcessualEntity"
+   },
+   {
+    "language": "mul",
+    "value": "bfo11:ProcessualEntity"
+   },
+   {
+    "language": "mul",
+    "value": "gsoc:Perdurant"
+   },
+   {
+    "language": "mul",
+    "value": "gufo:Event"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,6 +141,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141257229",
  "labels": {
   "en": {

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "occupational classification system"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q828962",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام تصنيف مهن"
+  },
   "en": {
    "language": "en",
    "value": "job classification system"

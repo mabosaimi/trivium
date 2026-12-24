@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "object category"
+   },
+   {
+    "language": "en",
+    "value": "physical object genre"
+   },
+   {
+    "language": "en",
+    "value": "physical object category"
+   },
+   {
+    "language": "en",
+    "value": "class of physical object"
+   },
+   {
+    "language": "en",
+    "value": "object genre"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q111360549",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع غرض مادي"
+  },
   "en": {
    "language": "en",
    "value": "type of physical object"

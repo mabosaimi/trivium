@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "framework"
+   },
+   {
+    "language": "en",
+    "value": "composition"
+   },
+   {
+    "language": "en",
+    "value": "arrangement"
+   },
+   {
+    "language": "en",
+    "value": "organization"
+   },
+   {
+    "language": "en",
+    "value": "structure (object)"
+   },
+   {
+    "language": "en",
+    "value": "structure (system)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141594779",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بنية"
+  },
   "en": {
    "language": "en",
    "value": "structure"

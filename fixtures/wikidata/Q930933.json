@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صلة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "connection"
+   },
+   {
+    "language": "en",
+    "value": "link"
+   },
+   {
+    "language": "en",
+    "value": "linkage"
+   },
+   {
+    "language": "en",
+    "value": "relationship"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "xwkont-core:Relation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +52,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q930933",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "علاقة"
+  },
   "en": {
    "language": "en",
    "value": "relation"

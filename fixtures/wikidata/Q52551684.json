@@ -55,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q52551684",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موقع جغرافي تاريخي"
+  },
   "en": {
    "language": "en",
    "value": "historical geographic location"

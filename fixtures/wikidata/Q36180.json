@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كاتبة"
+   },
+   {
+    "language": "ar",
+    "value": "الكاتب"
+   },
+   {
+    "language": "ar",
+    "value": "أديب"
+   },
+   {
+    "language": "ar",
+    "value": "الأديب"
+   },
+   {
+    "language": "ar",
+    "value": "كَاتِبٌ"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "writers"
+   },
+   {
+    "language": "en",
+    "value": "author"
+   },
+   {
+    "language": "en",
+    "value": "authors"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +47,24 @@
       "value": "Leonid Pasternak - The Passion of creation (1).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "كاتبة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -104,10 +159,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "كاتب"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q36180",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كاتب"
+  },
   "en": {
    "language": "en",
    "value": "writer"

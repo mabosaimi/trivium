@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Basic Formal Ontology class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +64,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q124711104",
  "labels": {
   "en": {

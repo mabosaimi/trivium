@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "art concept"
+   },
+   {
+    "language": "en",
+    "value": "concept in art"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q63539947",
  "labels": {
   "en": {

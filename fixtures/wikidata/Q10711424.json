@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "partially-recognized state"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -72,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q10711424",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة ذات اعتراف محدود"
+  },
   "en": {
    "language": "en",
    "value": "state with limited recognition"

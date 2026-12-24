@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أداء فني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "artistic performance"
+   },
+   {
+    "language": "en",
+    "value": "performing (appearance)"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -140,8 +157,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q35140",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أداء"
+  },
   "en": {
    "language": "en",
    "value": "performance"

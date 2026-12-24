@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تناوب"
+   },
+   {
+    "language": "ar",
+    "value": "معاد"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "recurrence"
+   },
+   {
+    "language": "en",
+    "value": "recurrent"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +42,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28314507",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تكرار"
+  },
   "en": {
    "language": "en",
    "value": "recurring entity"

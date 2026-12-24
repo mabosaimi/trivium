@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "unitary entity"
+   },
+   {
+    "language": "en",
+    "value": "unitary"
+   },
+   {
+    "language": "en",
+    "value": "integral unity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "yamato:Unitary"
+   },
+   {
+    "language": "mul",
+    "value": "rfm:Integral_unity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +65,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141445716",
  "labels": {
   "en": {

@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "lis:thing"
+   },
+   {
+    "language": "mul",
+    "value": "lis#thing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +32,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142178239",
  "labels": {
   "en": {

@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منظمة رياضة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "sport organization"
+   },
+   {
+    "language": "en",
+    "value": "sports organisation"
+   },
+   {
+    "language": "en",
+    "value": "sport organisation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +42,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4438121",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منظمة رياضية"
+  },
   "en": {
    "language": "en",
    "value": "sports organization"

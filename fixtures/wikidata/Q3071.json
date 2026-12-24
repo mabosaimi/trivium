@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "punk"
+   },
+   {
+    "language": "en",
+    "value": "punk rock music"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -91,8 +102,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3071",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بانك"
+  },
   "mul": {
    "language": "mul",
    "value": "punk rock"

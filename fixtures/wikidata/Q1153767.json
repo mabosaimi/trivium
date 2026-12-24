@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منصة خدمية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "PaaS"
+   },
+   {
+    "language": "en",
+    "value": "application platform as a service"
+   },
+   {
+    "language": "en",
+    "value": "aPaaS"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "PaaS"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1153767",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصة كخدمة"
+  },
   "en": {
    "language": "en",
    "value": "platform as a service"

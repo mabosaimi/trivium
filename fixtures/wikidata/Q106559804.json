@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "person or organisation"
+   },
+   {
+    "language": "en",
+    "value": "organisation or person"
+   },
+   {
+    "language": "en",
+    "value": "organization or person"
+   },
+   {
+    "language": "en",
+    "value": "human or organization"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q106559804",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخص أو منظمة"
+  },
   "en": {
    "language": "en",
    "value": "person or organization"

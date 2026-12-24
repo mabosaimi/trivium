@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289030",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الاختصاصيون في القانون والاجتماع والثقافة"
+  },
   "en": {
    "language": "en",
    "value": "legal, social and cultural professionals"

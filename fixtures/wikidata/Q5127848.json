@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نوع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "collection"
+   },
+   {
+    "language": "en",
+    "value": "non-spatial collection"
+   },
+   {
+    "language": "en",
+    "value": "true collection"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:Collection"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5127848",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف"
+  },
   "en": {
    "language": "en",
    "value": "class"

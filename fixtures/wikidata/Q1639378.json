@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "social fabric"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1639378",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام اجتماعي"
+  },
   "en": {
    "language": "en",
    "value": "social system"

@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "persistent item"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sowa:Continuant"
+   },
+   {
+    "language": "mul",
+    "value": "crm:E77_Persistent_Item"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E77_Persistent_Item"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142645346",
  "labels": {
   "en": {

@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "dependent_continuant"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "snap#DependentContinuant"
+   },
+   {
+    "language": "mul",
+    "value": "obo:BFO_0000005"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +91,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141195507",
  "labels": {
   "en": {

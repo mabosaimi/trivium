@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سلسلة كوميدية"
+   },
+   {
+    "language": "ar",
+    "value": "كوميدية"
+   },
+   {
+    "language": "ar",
+    "value": "الملهاة"
+   },
+   {
+    "language": "ar",
+    "value": "كوميدي"
+   },
+   {
+    "language": "ar",
+    "value": "الكوميديا"
+   },
+   {
+    "language": "ar",
+    "value": "كوميدى"
+   },
+   {
+    "language": "ar",
+    "value": "ملهاة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "humor"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +126,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q40831",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كوميديا"
+  },
   "en": {
    "language": "en",
    "value": "comedy"

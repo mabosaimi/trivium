@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "error type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110314665",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من الأخطاء"
+  },
   "en": {
    "language": "en",
    "value": "type of error"

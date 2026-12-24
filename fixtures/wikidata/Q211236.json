@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نجومية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "famous person"
+   },
+   {
+    "language": "en",
+    "value": "prominent person"
+   },
+   {
+    "language": "en",
+    "value": "famous persons"
+   },
+   {
+    "language": "en",
+    "value": "celebrities"
+   },
+   {
+    "language": "en",
+    "value": "public figures"
+   },
+   {
+    "language": "en",
+    "value": "star"
+   },
+   {
+    "language": "en",
+    "value": "icon"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +47,24 @@
       "value": "Brad Pitt, Margot Robbie, and Leonardo DiCaprio 2019 by Glenn Francis.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مشهورة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -70,10 +125,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مشاهير"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q211236",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مشاهير"
+  },
   "en": {
    "language": "en",
    "value": "celebrity"

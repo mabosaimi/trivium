@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289400",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصممو (مطورو) ومحللو النظم البرمجيات والتطبيقات الحاسوبية"
+  },
   "en": {
    "language": "en",
    "value": "software and applications developers and analysts"

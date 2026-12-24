@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "publication formats"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q58901077",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نسق المنشور"
+  },
   "en": {
    "language": "en",
    "value": "publication format"

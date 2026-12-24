@@ -20,7 +20,7 @@ import yaml
 from trivium.http import Http
 from trivium.profile import load_profile
 from trivium.sources.wiki import api_url
-from trivium.sources.wikidata import WIKIDATA_API, sync_entities, sync_refs
+from trivium.sources.wikidata import FORMS, WIKIDATA_API, sync_entities, sync_refs
 from trivium.state import State
 from trivium.things.screening import load_rules, rule_properties
 
@@ -29,6 +29,7 @@ LANGUAGES = ["ar", "en", "mul"]
 CLAIMS = [
     *("P31", "P279", "P106", "P136", "P39", "P53", "P97", "P17", "P27", "P495", "P118", "P297"),
     *("P569", "P570", "P18", "P1082"),
+    *FORMS,
 ]
 # Rows of other wikis around the ones read, as the real file has them.
 NEIGHBOURS = [
@@ -64,6 +65,7 @@ def invented_item(qid: str, item: dict) -> dict:
         "modified": "2026-12-24T00:00:00Z",
         "labels": {lang: {"language": lang, "value": text} for lang, text in item["labels"].items()},
         "aliases": {},
+        "descriptions": {},
         "claims": {
             prop: [statement(prop, value) for value in values] for prop, values in item["claims"].items()
         },
@@ -73,7 +75,7 @@ def invented_item(qid: str, item: dict) -> dict:
 def trimmed(entity: dict) -> dict:
     """What the fixtures keep of an item: enough for every command, and small."""
     kept = {name: entity[name] for name in ("id", "lastrevid", "modified") if name in entity}
-    for part in ("labels", "aliases"):
+    for part in ("labels", "aliases", "descriptions"):
         kept[part] = {lang: found for lang, found in entity.get(part, {}).items() if lang in LANGUAGES}
     kept["claims"] = {
         prop: [
@@ -83,6 +85,7 @@ def trimmed(entity: dict) -> dict:
                 "rank": found["rank"],
             }
             for found in entity["claims"][prop]
+            if prop not in FORMS or _language(found) in LANGUAGES
         ]
         for prop in CLAIMS
         if prop in entity.get("claims", {})
@@ -90,10 +93,15 @@ def trimmed(entity: dict) -> dict:
     return kept
 
 
+def _language(found: dict) -> str | None:
+    """The language of a form of a label: an item has one in every language, and the fixtures read three."""
+    return found["mainsnak"].get("datavalue", {}).get("value", {}).get("language")
+
+
 def merged(old: dict, new: dict) -> dict:
     """Both replies about one item. A reply in fewer languages must not lose the labels of a fuller one."""
     both = {**old, **new}
-    for part in ("labels", "aliases", "claims"):
+    for part in ("labels", "aliases", "descriptions", "claims"):
         if part in old or part in new:
             both[part] = {**old.get(part, {}), **new.get(part, {})}
     return both
@@ -238,7 +246,7 @@ def main() -> None:
         state = State(Path(scratch))
         sync_entities(http, state, [item["qid"] for item in items], LANGUAGES[:2], today)
         sync_entities(Http(transport=answer, per_minute=6000), state, list(made_up), LANGUAGES[:2], today)
-        sync_refs(http, state, today, extra)
+        sync_refs(http, state, today, extra, LANGUAGES[:2])
     for qid, entity in {**recorder.seen, **made_up}.items():
         dump_json(ROOT / "wikidata" / f"{qid}.json", trimmed(entity))
     size = sum(path.stat().st_size for path in ROOT.rglob("*") if path.is_file())

@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مهنه"
+   },
+   {
+    "language": "ar",
+    "value": "مهن"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "craft"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28640",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة"
+  },
   "en": {
    "language": "en",
    "value": "profession"

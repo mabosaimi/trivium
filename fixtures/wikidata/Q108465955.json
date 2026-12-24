@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صنف رئيس للخيال"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "main class of fiction"
+   },
+   {
+    "language": "en",
+    "value": "fiction metaclass"
+   },
+   {
+    "language": "en",
+    "value": "genre of fiction"
+   },
+   {
+    "language": "en",
+    "value": "art genre of fiction"
+   },
+   {
+    "language": "en",
+    "value": "genre of narrative fiction"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +69,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108465955",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع خيالي"
+  },
   "en": {
    "language": "en",
    "value": "fiction genre"

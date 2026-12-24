@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "league"
+   },
+   {
+    "language": "en",
+    "value": "sport league"
+   },
+   {
+    "language": "en",
+    "value": "Sports league"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +36,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q623109",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دوري رياضي"
+  },
   "en": {
    "language": "en",
    "value": "sports league"

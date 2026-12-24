@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q23959932",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الثابت"
+  },
   "en": {
    "language": "en",
    "value": "fixed-order class"

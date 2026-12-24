@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "realm"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q417175",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة"
+  },
   "en": {
    "language": "en",
    "value": "kingdom"

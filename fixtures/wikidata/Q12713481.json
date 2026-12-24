@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عامل حرفي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "manual worker"
+   },
+   {
+    "language": "en",
+    "value": "unskilled labor"
+   },
+   {
+    "language": "en",
+    "value": "low-skilled labor"
+   },
+   {
+    "language": "en",
+    "value": "low-skilled workers"
+   },
+   {
+    "language": "en",
+    "value": "labourer"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -23,6 +52,24 @@
       "value": "Lone Driller’s Water Break (Kilgore, Texas).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عاملة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -83,10 +130,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q12713481",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل"
+  },
   "en": {
    "language": "en",
    "value": "laborer"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حالة اجزاء"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q109542218",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف أجزاء"
+  },
   "en": {
    "language": "en",
    "value": "class of parts"

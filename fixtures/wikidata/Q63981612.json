@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "category of product"
+   },
+   {
+    "language": "en",
+    "value": "type of product (group)"
+   },
+   {
+    "language": "en",
+    "value": "group of type of product"
+   },
+   {
+    "language": "en",
+    "value": "product type group"
+   },
+   {
+    "language": "en",
+    "value": "kind of product (group)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +114,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q63981612",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فئة منتجات"
+  },
   "en": {
    "language": "en",
    "value": "product category"

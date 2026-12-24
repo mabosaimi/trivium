@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "feature"
+   },
+   {
+    "language": "en",
+    "value": "feature (SULO)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sulo:Feature"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +38,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142401674",
  "labels": {
   "en": {

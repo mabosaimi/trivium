@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ليغا برتغال"
+   },
+   {
+    "language": "ar",
+    "value": "دوري البرتغال"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري البرتغالي لكرة القدم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Liga Portugal"
+   },
+   {
+    "language": "en",
+    "value": "Portuguese football league"
+   },
+   {
+    "language": "en",
+    "value": "Liga Portugal Betclic"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -59,8 +88,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q182994",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري البرتغالي الممتاز"
+  },
   "en": {
    "language": "en",
    "value": "Primeira Liga"

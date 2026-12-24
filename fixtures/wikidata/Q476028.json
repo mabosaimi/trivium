@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "فرقة كرة قدم"
+   },
+   {
+    "language": "ar",
+    "value": "نادي فوتبول"
+   },
+   {
+    "language": "ar",
+    "value": "فرقة فوتبول"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "football club"
+   },
+   {
+    "language": "en",
+    "value": "soccer club"
+   },
+   {
+    "language": "en",
+    "value": "association soccer club"
+   },
+   {
+    "language": "en",
+    "value": "FC"
+   },
+   {
+    "language": "en",
+    "value": "F.C."
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +75,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q476028",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نادي كرة قدم"
+  },
   "en": {
    "language": "en",
    "value": "association football club"

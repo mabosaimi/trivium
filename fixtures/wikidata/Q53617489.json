@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "substantial entity"
+   },
+   {
+    "language": "en",
+    "value": "object"
+   },
+   {
+    "language": "en",
+    "value": "independent_continuant"
+   },
+   {
+    "language": "en",
+    "value": "ao:Object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +110,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q53617489",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان مستمر مستقل"
+  },
   "en": {
    "language": "en",
    "value": "independent continuant"

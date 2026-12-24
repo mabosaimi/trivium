@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "intrinsic and extrinsic properties"
+   },
+   {
+    "language": "en",
+    "value": "gufo:Aspect"
+   },
+   {
+    "language": "en",
+    "value": "ufo:Moment"
+   },
+   {
+    "language": "en",
+    "value": "trope"
+   },
+   {
+    "language": "en",
+    "value": "moment"
+   },
+   {
+    "language": "en",
+    "value": "ufo:Trope"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +67,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6058693",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خواص جوهرية وغير جوهرية"
+  },
   "en": {
    "language": "en",
    "value": "aspect"

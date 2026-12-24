@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "endophytes"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +43,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q260335",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نابوت داخلي"
+  },
   "en": {
    "language": "en",
    "value": "endophyte"

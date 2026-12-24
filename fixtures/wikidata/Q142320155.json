@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of intrinsic moment"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic moment type"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic aspect type"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic trope type"
+   },
+   {
+    "language": "en",
+    "value": "type of intrinsic trope"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:IntrinsicTropeType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +69,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142320155",
  "labels": {
   "en": {

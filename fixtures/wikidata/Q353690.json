@@ -230,6 +230,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "ممثل مصري"
+  },
+  "en": {
+   "language": "en",
+   "value": "Egyptian actor (born 1940)"
+  }
+ },
  "id": "Q353690",
  "labels": {
   "ar": {

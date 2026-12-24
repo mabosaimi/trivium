@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "North American music"
+   },
+   {
+    "language": "en",
+    "value": "Northern American music"
+   },
+   {
+    "language": "en",
+    "value": "American music"
+   },
+   {
+    "language": "en",
+    "value": "North America music"
+   },
+   {
+    "language": "en",
+    "value": "music in North America"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +80,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q107718737",
  "labels": {
   "en": {

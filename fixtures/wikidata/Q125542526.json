@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "activity type"
+   },
+   {
+    "language": "en",
+    "value": "kind of activity"
+   },
+   {
+    "language": "en",
+    "value": "human activity type"
+   },
+   {
+    "language": "en",
+    "value": "type of human activity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +76,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q125542526",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من النشاط"
+  },
   "en": {
    "language": "en",
    "value": "type of activity"

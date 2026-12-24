@@ -1,6 +1,47 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "business owner"
+   },
+   {
+    "language": "en",
+    "value": "head of a company"
+   },
+   {
+    "language": "en",
+    "value": "company head"
+   },
+   {
+    "language": "en",
+    "value": "company director"
+   },
+   {
+    "language": "en",
+    "value": "corporate executive"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مسيرة أعمال"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
   "P279": [
    {
     "mainsnak": {
@@ -89,10 +130,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q2961975",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مسير أعمال"
+  },
   "en": {
    "language": "en",
    "value": "business executive"

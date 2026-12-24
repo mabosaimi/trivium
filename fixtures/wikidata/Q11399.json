@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "روك أند رول"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "rock"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -182,8 +195,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11399",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موسيقى الروك"
+  },
   "en": {
    "language": "en",
    "value": "rock music"

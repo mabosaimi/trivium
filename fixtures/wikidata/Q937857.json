@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "لاعب كرة القدم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "football player"
+   },
+   {
+    "language": "en",
+    "value": "association footballer"
+   },
+   {
+    "language": "en",
+    "value": "footballer"
+   },
+   {
+    "language": "en",
+    "value": "soccer player"
+   },
+   {
+    "language": "en",
+    "value": "player"
+   },
+   {
+    "language": "en",
+    "value": "association soccer player"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +43,24 @@
       "value": "Football in Bloomington, Indiana, 1995.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "لاعبة كرة قدم"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -104,10 +155,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q937857",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "لاعب كرة قدم"
+  },
   "en": {
    "language": "en",
    "value": "association football player"

@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عديد الخلايا"
+   },
+   {
+    "language": "ar",
+    "value": "متعضية متعددة الخلايا"
+   },
+   {
+    "language": "ar",
+    "value": "متعدده الخلايا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "multicellular form"
+   },
+   {
+    "language": "en",
+    "value": "multicellular"
+   },
+   {
+    "language": "en",
+    "value": "complex life"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +118,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q36458",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كائن حي متعدد الخلايا"
+  },
   "en": {
    "language": "en",
    "value": "multicellular organism"

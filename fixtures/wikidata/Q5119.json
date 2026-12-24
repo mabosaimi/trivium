@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عاصمه"
+   },
+   {
+    "language": "ar",
+    "value": "العاصمة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "capital"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5119",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عاصمة"
+  },
   "en": {
    "language": "en",
    "value": "capital city"

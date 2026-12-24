@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "fiat region"
+   },
+   {
+    "language": "en",
+    "value": "fiat_object_part"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,6 +119,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115385481",
  "labels": {
   "en": {

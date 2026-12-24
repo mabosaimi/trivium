@@ -48,10 +48,11 @@ def test_things_builds_the_table_from_what_the_sources_say(tmp_path, monkeypatch
     assert built == [("wd:Q11", "city", ["SA"], "الرياض")]
     counted = "things: candidates 3, resolved 3, checked 1, fetched 1, gone 0, kept 1, missing-page 1, not-article 1"
     assert counted in result.output.splitlines()
-    items = [
-        r.url.params for r in sent if r.url.host == "www.wikidata.org" and "aliases" in r.url.params["props"]
-    ]
-    assert [(asked["ids"], asked["languages"]) for asked in items] == [("Q11", "ar|mul")]
+    asked = [r.url.params for r in sent if r.url.host == "www.wikidata.org"]
+    items = [(params["ids"], params["languages"]) for params in asked if "info" in params["props"]]
+    assert items == [("Q11", "ar|mul")]
+    # What the items point at is named in the profile's languages too.
+    assert {params["languages"] for params in asked if "info" not in params["props"]} == {"ar|en|mul"}
 
 
 def test_the_run_is_logged_with_its_counts(tmp_path, monkeypatch):

@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "work"
+   },
+   {
+    "language": "en",
+    "value": "activity"
+   },
+   {
+    "language": "en",
+    "value": "job"
+   },
+   {
+    "language": "en",
+    "value": "work activity"
+   },
+   {
+    "language": "en",
+    "value": "occupation"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q192581",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شغل"
+  },
   "en": {
    "language": "en",
    "value": "job activity"

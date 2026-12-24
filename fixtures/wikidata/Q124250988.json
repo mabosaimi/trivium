@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q124250988",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مستوطنة حضرية"
+  },
   "en": {
    "language": "en",
    "value": "urban settlement"

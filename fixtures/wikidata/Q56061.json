@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "وحدة إدارية"
+   },
+   {
+    "language": "ar",
+    "value": "منطقة إدارية"
+   },
+   {
+    "language": "ar",
+    "value": "تقسيمات إدارية"
+   },
+   {
+    "language": "ar",
+    "value": "وحدة مكونة"
+   },
+   {
+    "language": "ar",
+    "value": "تقسيم إداري"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "administrative unit"
+   },
+   {
+    "language": "en",
+    "value": "administrative region"
+   },
+   {
+    "language": "en",
+    "value": "administrative divisions"
+   },
+   {
+    "language": "en",
+    "value": "constituent unit"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +111,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q56061",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان إقليمي إداري"
+  },
   "en": {
    "language": "en",
    "value": "administrative territorial entity"

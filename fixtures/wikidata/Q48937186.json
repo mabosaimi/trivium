@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كلمة أو جملة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "phrase"
+   },
+   {
+    "language": "en",
+    "value": "word and phrase"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q48937186",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كلمة أو عبارة"
+  },
   "en": {
    "language": "en",
    "value": "word or phrase"

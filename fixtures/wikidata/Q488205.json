@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مغني وكاتب أغاني"
+   },
+   {
+    "language": "ar",
+    "value": "مغن وكاتب أغان"
+   },
+   {
+    "language": "ar",
+    "value": "مغنية مؤلفة"
+   },
+   {
+    "language": "ar",
+    "value": "مغن-مؤلف"
+   },
+   {
+    "language": "ar",
+    "value": "مغنية-مؤلفة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "singer songwriter"
+   },
+   {
+    "language": "en",
+    "value": "singer/songwriter"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +43,24 @@
       "value": "Joan Baez Bob Dylan crop.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مغنية مؤلفة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +138,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q488205",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مغن مؤلف"
+  },
   "en": {
    "language": "en",
    "value": "singer-songwriter"

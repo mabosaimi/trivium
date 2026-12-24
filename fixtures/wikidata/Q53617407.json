@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شيء مادي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "material_entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -108,8 +121,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q53617407",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان مادي"
+  },
   "en": {
    "language": "en",
    "value": "material entity"

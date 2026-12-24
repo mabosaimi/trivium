@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "region type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +64,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q137022846",
  "labels": {
   "en": {

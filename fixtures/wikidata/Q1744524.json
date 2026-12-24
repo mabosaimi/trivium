@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "class"
+   },
+   {
+    "language": "en",
+    "value": "class (UML)"
+   },
+   {
+    "language": "en",
+    "value": "UML class"
+   },
+   {
+    "language": "en",
+    "value": "monadic universal"
+   },
+   {
+    "language": "en",
+    "value": "type of object"
+   },
+   {
+    "language": "en",
+    "value": "object type"
+   },
+   {
+    "language": "en",
+    "value": "class (OntoUML)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:MonadicType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:MonadicUniversal"
+   },
+   {
+    "language": "mul",
+    "value": "ontouml:Class"
+   },
+   {
+    "language": "mul",
+    "value": "cyc:ObjectType"
+   },
+   {
+    "language": "mul",
+    "value": "uml:Class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +127,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1744524",
  "labels": {
   "en": {

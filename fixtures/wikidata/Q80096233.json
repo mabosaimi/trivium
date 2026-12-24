@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "توضيح موضوعي"
+   },
+   {
+    "language": "ar",
+    "value": "فهرس"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "topical disambig"
+   },
+   {
+    "language": "en",
+    "value": "set index"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +42,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q80096233",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "قائمة معلومات"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia information list"

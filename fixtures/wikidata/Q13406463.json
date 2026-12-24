@@ -1,5 +1,98 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "قائمة ويكيميديا"
+   },
+   {
+    "language": "ar",
+    "value": "قائمة ويكي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "list"
+   },
+   {
+    "language": "en",
+    "value": "list article"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia list article"
+   },
+   {
+    "language": "en",
+    "value": "WMF list article"
+   },
+   {
+    "language": "en",
+    "value": "article with list"
+   },
+   {
+    "language": "en",
+    "value": "Wikimedia list"
+   },
+   {
+    "language": "en",
+    "value": "Wikimedia list page"
+   },
+   {
+    "language": "en",
+    "value": "lists"
+   },
+   {
+    "language": "en",
+    "value": "list (Wikimedia)"
+   },
+   {
+    "language": "en",
+    "value": "list (Wikipedia)"
+   },
+   {
+    "language": "en",
+    "value": "WM list article"
+   },
+   {
+    "language": "en",
+    "value": "list (WM)"
+   },
+   {
+    "language": "en",
+    "value": "list (WP)"
+   },
+   {
+    "language": "en",
+    "value": "WM list"
+   },
+   {
+    "language": "en",
+    "value": "WP list article"
+   },
+   {
+    "language": "en",
+    "value": "WP list"
+   },
+   {
+    "language": "en",
+    "value": "WMF list"
+   },
+   {
+    "language": "en",
+    "value": "wikilist"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia list"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia list page"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +148,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q13406463",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مقالة في شكل قائمة من ويكيميديا"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia list article"

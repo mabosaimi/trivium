@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "modern human"
+   },
+   {
+    "language": "en",
+    "value": "modern Homo sapiens"
+   },
+   {
+    "language": "en",
+    "value": "anatomically modern humans"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5891007",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "انسان عاقل حديث تشريحيا"
+  },
   "en": {
    "language": "en",
    "value": "anatomically modern human"

@@ -81,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q303479",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خنثى"
+  },
   "en": {
    "language": "en",
    "value": "hermaphrodite"

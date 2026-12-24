@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "النظام السياسي"
+   },
+   {
+    "language": "ar",
+    "value": "النظم السياسية"
+   },
+   {
+    "language": "ar",
+    "value": "علم الإنسان السياسي"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28108",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام سياسي"
+  },
   "en": {
    "language": "en",
    "value": "political system"

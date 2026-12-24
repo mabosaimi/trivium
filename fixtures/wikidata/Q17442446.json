@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عنصر داخلي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "internal item"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +34,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17442446",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مادة داخلية لويكيميديا"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia internal item"

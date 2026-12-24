@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "rdac:C10011"
+   },
+   {
+    "language": "mul",
+    "value": "lrmer:E8"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q131085629",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وكيل جماعي"
+  },
   "en": {
    "language": "en",
    "value": "collective agent"

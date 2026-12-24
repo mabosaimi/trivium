@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "musical performing technique"
+   },
+   {
+    "language": "en",
+    "value": "musical performance technique"
+   },
+   {
+    "language": "en",
+    "value": "music performing technique"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +36,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6942574",
  "labels": {
   "en": {

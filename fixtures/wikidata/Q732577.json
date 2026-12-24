@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "publications"
+   },
+   {
+    "language": "en",
+    "value": "published material"
+   },
+   {
+    "language": "en",
+    "value": "published work"
+   },
+   {
+    "language": "en",
+    "value": "printed release"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +125,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q732577",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منشور"
+  },
   "en": {
    "language": "en",
    "value": "publication"

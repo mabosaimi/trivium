@@ -1,5 +1,66 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سياسات ويكيميديا"
+   },
+   {
+    "language": "ar",
+    "value": "سياسات وتعليمات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "WP:PG"
+   },
+   {
+    "language": "en",
+    "value": "WP:P&G"
+   },
+   {
+    "language": "en",
+    "value": "WP:RULES"
+   },
+   {
+    "language": "en",
+    "value": "WP:POLICY"
+   },
+   {
+    "language": "en",
+    "value": "WP:GUIDELINE"
+   },
+   {
+    "language": "en",
+    "value": "Wikimedia policies"
+   },
+   {
+    "language": "en",
+    "value": "Wikimedia guidelines"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia project policies and guidelines"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia policies"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia guidelines"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia:Policies and guidelines"
+   },
+   {
+    "language": "en",
+    "value": "WP:Policies and guidelines"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +152,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4656150",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ويكيبيديا:سياسات وإرشادات"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia project policies and guidelines page"

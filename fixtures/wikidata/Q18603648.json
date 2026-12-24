@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تأثير"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "influence"
+   },
+   {
+    "language": "en",
+    "value": "factor"
+   },
+   {
+    "language": "en",
+    "value": "factor determinant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +42,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q18603648",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل مساهمة"
+  },
   "en": {
    "language": "en",
    "value": "contributing factor"

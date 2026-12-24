@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "health professions"
+   },
+   {
+    "language": "en",
+    "value": "health occupation"
+   },
+   {
+    "language": "en",
+    "value": "health occupations"
+   },
+   {
+    "language": "en",
+    "value": "health care profession"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3922583",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة في مجال الصحة"
+  },
   "en": {
    "language": "en",
    "value": "health profession"

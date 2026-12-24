@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "organisms known by a particular vernacular name"
+   },
+   {
+    "language": "en",
+    "value": "taxon known by a particular common name"
+   },
+   {
+    "language": "en",
+    "value": "organism known by a particular common name"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q55983715",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كائنات حية معروفة باسم شائع"
+  },
   "en": {
    "language": "en",
    "value": "organisms known by a particular common name"

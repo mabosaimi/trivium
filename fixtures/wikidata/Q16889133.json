@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concept"
+   },
+   {
+    "language": "en",
+    "value": "class or metaclass of Wikidata ontology"
+   },
+   {
+    "language": "en",
+    "value": "(meta)class"
+   },
+   {
+    "language": "en",
+    "value": "collection"
+   },
+   {
+    "language": "en",
+    "value": "type of item/s"
+   },
+   {
+    "language": "en",
+    "value": "category"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "rdfs:Class"
+   },
+   {
+    "language": "mul",
+    "value": "owl:Class"
+   },
+   {
+    "language": "mul",
+    "value": "daml:Class"
+   },
+   {
+    "language": "mul",
+    "value": "schema:Class"
+   },
+   {
+    "language": "mul",
+    "value": "tap:Class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +140,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16889133",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف"
+  },
   "en": {
    "language": "en",
    "value": "class"

@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q651943",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدال"
+  },
   "en": {
    "language": "en",
    "value": "signifier"

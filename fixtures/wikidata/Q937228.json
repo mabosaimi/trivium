@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "خاصة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "attribute"
+   },
+   {
+    "language": "en",
+    "value": "characteristic"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q937228",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خاصية"
+  },
   "en": {
    "language": "en",
    "value": "property"

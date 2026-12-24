@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concept"
+   },
+   {
+    "language": "en",
+    "value": "SKOS concept"
+   },
+   {
+    "language": "en",
+    "value": "concept (SKOS)"
+   },
+   {
+    "language": "en",
+    "value": "KOS concept"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "skos:Concept"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -45,8 +70,8 @@
       "type": "wikibase-entityid",
       "value": {
        "entity-type": "item",
-       "id": "Q121770302",
-       "numeric-id": 121770302
+       "id": "Q141445295",
+       "numeric-id": 141445295
       }
      },
      "property": "P31",
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141537565",
  "labels": {
   "en": {

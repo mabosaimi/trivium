@@ -1,6 +1,7 @@
 {
  "aliases": {},
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -89,10 +90,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مبدع"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q2500638",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مبدع"
+  },
   "en": {
    "language": "en",
    "value": "creator"

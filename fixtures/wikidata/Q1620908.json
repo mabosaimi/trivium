@@ -1,5 +1,40 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "historic region"
+   },
+   {
+    "language": "en",
+    "value": "historical area"
+   },
+   {
+    "language": "en",
+    "value": "historic area"
+   },
+   {
+    "language": "en",
+    "value": "historical territory"
+   },
+   {
+    "language": "en",
+    "value": "historic territory"
+   },
+   {
+    "language": "en",
+    "value": "former region"
+   },
+   {
+    "language": "en",
+    "value": "former area"
+   },
+   {
+    "language": "en",
+    "value": "former territory"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +126,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1620908",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة تاريخية"
+  },
   "en": {
    "language": "en",
    "value": "historical region"

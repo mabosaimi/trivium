@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q659390",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الموجود الذهني"
+  },
   "en": {
    "language": "en",
    "value": "construct"

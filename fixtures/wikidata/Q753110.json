@@ -1,6 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كاتبة أغاني"
+   },
+   {
+    "language": "ar",
+    "value": "مؤلف أغاني ملحن أغاني"
+   },
+   {
+    "language": "ar",
+    "value": "كاتب أغاني كاتبة أغاني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "song writer"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -72,10 +94,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q753110",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كاتب أغاني"
+  },
   "en": {
    "language": "en",
    "value": "songwriter"

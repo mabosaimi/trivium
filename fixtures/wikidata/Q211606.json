@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "البناء الاجتماعي"
+   },
+   {
+    "language": "ar",
+    "value": "البناء الإجتماعي"
+   },
+   {
+    "language": "ar",
+    "value": "نظم اجتماعية"
+   },
+   {
+    "language": "ar",
+    "value": "النظام الاجتماعي"
+   },
+   {
+    "language": "ar",
+    "value": "النظم الاجتماعية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "social organization"
+   },
+   {
+    "language": "en",
+    "value": "societal structure"
+   },
+   {
+    "language": "en",
+    "value": "structure"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +111,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q211606",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بناء اجتماعي"
+  },
   "en": {
    "language": "en",
    "value": "social structure"

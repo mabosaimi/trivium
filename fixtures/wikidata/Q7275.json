@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الدولة"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -123,8 +130,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7275",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة"
+  },
   "en": {
    "language": "en",
    "value": "state"

@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "title of office"
+   },
+   {
+    "language": "en",
+    "value": "title of command"
+   },
+   {
+    "language": "en",
+    "value": "position"
+   },
+   {
+    "language": "en",
+    "value": "office"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -93,8 +112,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q480319",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصب ذو سلطة"
+  },
   "en": {
    "language": "en",
    "value": "title of authority"

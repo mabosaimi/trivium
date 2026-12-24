@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "ISCO occupation group"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108300140",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة المهن حسب ISCO-08"
+  },
   "en": {
    "language": "en",
    "value": "occupation group according to ISCO-08"

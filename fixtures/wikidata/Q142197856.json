@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "attribute or measure"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:AttributeOrMeasure"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +68,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142197856",
  "labels": {
   "en": {

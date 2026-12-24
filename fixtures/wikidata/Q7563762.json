@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sortal type"
+   },
+   {
+    "language": "en",
+    "value": "sortal univesal"
+   },
+   {
+    "language": "en",
+    "value": "sortal class"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:Sortal"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:SortalUniversal"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:SortalType"
+   },
+   {
+    "language": "mul",
+    "value": "logic:Sortal"
+   },
+   {
+    "language": "mul",
+    "value": "ontoclean:SortalClass"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +94,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7563762",
  "labels": {
   "en": {

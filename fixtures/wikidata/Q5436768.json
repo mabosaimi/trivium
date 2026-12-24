@@ -1,6 +1,7 @@
 {
  "aliases": {},
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -55,10 +56,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q5436768",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رواد الأزياء"
+  },
   "en": {
    "language": "en",
    "value": "fashion entrepreneur"

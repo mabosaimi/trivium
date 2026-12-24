@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "ICE"
+   },
+   {
+    "language": "en",
+    "value": "iao:InformationContentEntity"
+   },
+   {
+    "language": "en",
+    "value": "xwkont:core:InformationArtifact"
+   },
+   {
+    "language": "en",
+    "value": "information artifact"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +76,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141152439",
  "labels": {
   "en": {

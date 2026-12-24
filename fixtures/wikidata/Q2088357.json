@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المجموعة الصوتية"
+   },
+   {
+    "language": "ar",
+    "value": "الفرق الإنشادية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "ensemble"
+   },
+   {
+    "language": "en",
+    "value": "music ensemble"
+   },
+   {
+    "language": "en",
+    "value": "music group"
+   },
+   {
+    "language": "en",
+    "value": "musical group"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2088357",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فرقة موسيقية"
+  },
   "en": {
    "language": "en",
    "value": "musical ensemble"

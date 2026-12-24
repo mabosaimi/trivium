@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type"
+   },
+   {
+    "language": "en",
+    "value": "item-half"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Category"
+   },
+   {
+    "language": "mul",
+    "value": "gufo:Type"
+   },
+   {
+    "language": "mul",
+    "value": "pm#type"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:Universal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +84,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141444735",
  "labels": {
   "en": {

@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2712963",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اسم مجرد"
+  },
   "en": {
    "language": "en",
    "value": "abstract noun"

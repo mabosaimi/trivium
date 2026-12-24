@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "conflated identities"
+   },
+   {
+    "language": "en",
+    "value": "name is not unique"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q14946528",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خلط"
+  },
   "en": {
    "language": "en",
    "value": "conflation"

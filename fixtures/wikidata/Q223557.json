@@ -1,5 +1,132 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جسم فيزيائي"
+   },
+   {
+    "language": "ar",
+    "value": "أجسام فيزيائية"
+   },
+   {
+    "language": "ar",
+    "value": "الجسم المادي"
+   },
+   {
+    "language": "ar",
+    "value": "الجسم الفيزيائي"
+   },
+   {
+    "language": "ar",
+    "value": "جسم فيزيائى"
+   },
+   {
+    "language": "ar",
+    "value": "جسم"
+   },
+   {
+    "language": "ar",
+    "value": "جسم مادي"
+   },
+   {
+    "language": "ar",
+    "value": "الغرض المادي"
+   },
+   {
+    "language": "ar",
+    "value": "أغراض مادية"
+   },
+   {
+    "language": "ar",
+    "value": "اغراض مادية"
+   },
+   {
+    "language": "ar",
+    "value": "الأغراض المادية"
+   },
+   {
+    "language": "ar",
+    "value": "الاغراض المادية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "cohesive object"
+   },
+   {
+    "language": "en",
+    "value": "tangible physical object"
+   },
+   {
+    "language": "en",
+    "value": "concrete physical object"
+   },
+   {
+    "language": "en",
+    "value": "object"
+   },
+   {
+    "language": "en",
+    "value": "physical entity"
+   },
+   {
+    "language": "en",
+    "value": "object (BFO)"
+   },
+   {
+    "language": "en",
+    "value": "substance"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "bfo:Object"
+   },
+   {
+    "language": "mul",
+    "value": "crm:E19_Physical_Object"
+   },
+   {
+    "language": "mul",
+    "value": "crm:Physical_Object"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E19_Physical_Object"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:Physical_Object"
+   },
+   {
+    "language": "mul",
+    "value": "snap#Object"
+   },
+   {
+    "language": "mul",
+    "value": "lis14:PhysicalObject"
+   },
+   {
+    "language": "mul",
+    "value": "kyoto:entity"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Object"
+   },
+   {
+    "language": "mul",
+    "value": "mikro:PHYSICAL-OBJECT"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:PhysicalObject"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -128,8 +255,8 @@
       "type": "wikibase-entityid",
       "value": {
        "entity-type": "item",
-       "id": "Q141444884",
-       "numeric-id": 141444884
+       "id": "Q141712882",
+       "numeric-id": 141712882
       }
      },
      "property": "P31",
@@ -157,8 +284,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q223557",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "غرض مادي"
+  },
   "en": {
    "language": "en",
    "value": "physical object"

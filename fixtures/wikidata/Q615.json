@@ -333,6 +333,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "لاعب كرة قدم أرجنتيني"
+  },
+  "en": {
+   "language": "en",
+   "value": "Argentine association football player (born 1987)"
+  }
+ },
  "id": "Q615",
  "labels": {
   "ar": {

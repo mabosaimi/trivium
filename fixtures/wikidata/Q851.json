@@ -1302,6 +1302,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة عربية تقع في شبه الجزيرة العربية غرب اسيا"
+  },
+  "en": {
+   "language": "en",
+   "value": "country in West Asia"
+  }
+ },
  "id": "Q851",
  "labels": {
   "ar": {

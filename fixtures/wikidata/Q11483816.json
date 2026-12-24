@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Annual events"
+   },
+   {
+    "language": "en",
+    "value": "Annual event"
+   },
+   {
+    "language": "en",
+    "value": "yearly event"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Annual events"
+   },
+   {
+    "language": "mul",
+    "value": "Annual event"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11483816",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حدث سنوي"
+  },
   "en": {
    "language": "en",
    "value": "annual event"

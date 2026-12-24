@@ -1,6 +1,14 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "service sector worker"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -57,8 +65,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q66715835",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل في صناعة الخدمات"
+  },
   "en": {
    "language": "en",
    "value": "service industry worker"

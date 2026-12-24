@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "holistic approach"
+   },
+   {
+    "language": "en",
+    "value": "integrated approach"
+   },
+   {
+    "language": "en",
+    "value": "holistic"
+   },
+   {
+    "language": "en",
+    "value": "emmo:Holistic"
+   },
+   {
+    "language": "en",
+    "value": "holistic perspective"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +44,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6062223",
  "labels": {
   "en": {

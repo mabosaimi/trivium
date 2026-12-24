@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أسلوب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "styles"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1292119",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نمط"
+  },
   "en": {
    "language": "en",
    "value": "style"

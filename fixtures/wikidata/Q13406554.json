@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مسابقة رياضية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "sporting competition"
+   },
+   {
+    "language": "en",
+    "value": "competition"
+   },
+   {
+    "language": "en",
+    "value": "match"
+   },
+   {
+    "language": "en",
+    "value": "sport competition"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +114,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q13406554",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منافسة رياضية"
+  },
   "en": {
    "language": "en",
    "value": "sports competition"

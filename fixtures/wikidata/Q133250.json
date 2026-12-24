@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تسلسل"
+   },
+   {
+    "language": "ar",
+    "value": "متتاليه"
+   },
+   {
+    "language": "ar",
+    "value": "متتابعة"
+   },
+   {
+    "language": "ar",
+    "value": "المتتابعات والمتسلسلات"
+   },
+   {
+    "language": "ar",
+    "value": "المتتابعة"
+   },
+   {
+    "language": "ar",
+    "value": "متتالية رياضية"
+   },
+   {
+    "language": "ar",
+    "value": "المتتالية"
+   },
+   {
+    "language": "ar",
+    "value": "تتابع"
+   },
+   {
+    "language": "ar",
+    "value": "سلسلة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "ordered list"
+   },
+   {
+    "language": "en",
+    "value": "ordered set"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q133250",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "متتالية"
+  },
   "en": {
    "language": "en",
    "value": "sequence"

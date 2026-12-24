@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "collection of works"
+   },
+   {
+    "language": "en",
+    "value": "aggregation of works"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17489659",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة أعمال"
+  },
   "en": {
    "language": "en",
    "value": "group of works"

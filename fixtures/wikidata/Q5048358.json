@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of thematic relation"
+   },
+   {
+    "language": "en",
+    "value": "case relation type"
+   },
+   {
+    "language": "en",
+    "value": "type of case relation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5048358",
  "labels": {
   "en": {

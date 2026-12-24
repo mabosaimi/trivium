@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "dealer"
+   },
+   {
+    "language": "en",
+    "value": "merchant"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -68,6 +79,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -105,10 +117,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q3704253",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صاحب متجر"
+  },
   "en": {
    "language": "en",
    "value": "trader"

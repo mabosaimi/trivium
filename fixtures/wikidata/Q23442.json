@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جزيره"
+   },
+   {
+    "language": "ar",
+    "value": "الجزُر"
+   },
+   {
+    "language": "ar",
+    "value": "جزر"
+   },
+   {
+    "language": "ar",
+    "value": "جزيـرة"
+   },
+   {
+    "language": "ar",
+    "value": "الجزيرة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "isle"
+   },
+   {
+    "language": "en",
+    "value": "islands"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -132,8 +165,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q23442",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "جزيرة"
+  },
   "en": {
    "language": "en",
    "value": "island"

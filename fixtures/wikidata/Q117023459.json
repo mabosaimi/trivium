@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of social institution"
+   },
+   {
+    "language": "en",
+    "value": "institution type"
+   },
+   {
+    "language": "en",
+    "value": "institutional type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +55,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q117023459",
  "labels": {
   "en": {

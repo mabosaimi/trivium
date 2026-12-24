@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صنف ميتا من الدرجة الثانية"
+   },
+   {
+    "language": "ar",
+    "value": "صنف الرتبة الثانية"
+   },
+   {
+    "language": "ar",
+    "value": "صنف ميتا من الدرجة الثالثة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "3rd-order class"
+   },
+   {
+    "language": "en",
+    "value": "class of the third order"
+   },
+   {
+    "language": "en",
+    "value": "class of the 3rd order"
+   },
+   {
+    "language": "en",
+    "value": "metametaclass"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +107,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24017465",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الثالث"
+  },
   "en": {
    "language": "en",
    "value": "third-order class"

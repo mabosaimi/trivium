@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "العلاج بالموسيقى"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "music psychotherapy"
+   },
+   {
+    "language": "en",
+    "value": "Munn"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +89,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q209642",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "علاج بالموسيقى"
+  },
   "en": {
    "language": "en",
    "value": "music therapy"

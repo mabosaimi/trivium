@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "إقليم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "zone"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q183366",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة"
+  },
   "en": {
    "language": "en",
    "value": "territory"

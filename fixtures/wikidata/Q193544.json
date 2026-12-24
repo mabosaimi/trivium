@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "musical system"
+   },
+   {
+    "language": "en",
+    "value": "musical theory"
+   },
+   {
+    "language": "en",
+    "value": "theory of music"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +87,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q193544",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظرية الموسيقى"
+  },
   "en": {
    "language": "en",
    "value": "music theory"

@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of abstract entity or relationship"
+   },
+   {
+    "language": "en",
+    "value": "type of abstract entity or relation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141445197",
  "labels": {
   "en": {

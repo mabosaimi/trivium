@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "political division"
+   },
+   {
+    "language": "en",
+    "value": "polity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +32,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1048835",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان سياسي إقليمي"
+  },
   "en": {
    "language": "en",
    "value": "political territorial entity"

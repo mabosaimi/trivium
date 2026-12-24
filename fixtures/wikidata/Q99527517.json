@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كيان مركب"
+   },
+   {
+    "language": "ar",
+    "value": "كيان كلي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "composite entity"
+   },
+   {
+    "language": "en",
+    "value": "aggregate entity"
+   },
+   {
+    "language": "en",
+    "value": "collection entity"
+   },
+   {
+    "language": "en",
+    "value": "group or class"
+   },
+   {
+    "language": "en",
+    "value": "class or group"
+   },
+   {
+    "language": "en",
+    "value": "collection"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "cmns-col:Collection"
+   },
+   {
+    "language": "mul",
+    "value": "d0:CollectiveEntity"
+   },
+   {
+    "language": "mul",
+    "value": "l0:Collection"
+   },
+   {
+    "language": "mul",
+    "value": "ispra-top:Collection"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q99527517",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان جماعي"
+  },
   "en": {
    "language": "en",
    "value": "collective entity"

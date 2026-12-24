@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "mammal"
+   },
+   {
+    "language": "en",
+    "value": "mammal  individual"
+   },
+   {
+    "language": "en",
+    "value": "individual mammalian"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +53,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142839478",
  "labels": {
   "en": {

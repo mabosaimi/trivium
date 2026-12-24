@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "creation"
+   },
+   {
+    "language": "en",
+    "value": "artwork"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +32,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q386724",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل"
+  },
   "en": {
    "language": "en",
    "value": "work"

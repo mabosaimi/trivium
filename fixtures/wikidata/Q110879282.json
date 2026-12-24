@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "video work"
+   },
+   {
+    "language": "en",
+    "value": "visual and/or audio work"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +66,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110879282",
  "labels": {
   "en": {

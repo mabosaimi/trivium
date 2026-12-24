@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "التخيل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "fictional"
+   },
+   {
+    "language": "en",
+    "value": "fiction form"
+   },
+   {
+    "language": "en",
+    "value": "fictional art form"
+   },
+   {
+    "language": "en",
+    "value": "imaginary genre"
+   },
+   {
+    "language": "en",
+    "value": "imaginary art genre"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +101,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q8253",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خيال"
+  },
   "en": {
    "language": "en",
    "value": "fiction"

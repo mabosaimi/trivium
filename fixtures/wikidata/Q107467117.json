@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "award discipline"
+   },
+   {
+    "language": "en",
+    "value": "award genre"
+   },
+   {
+    "language": "en",
+    "value": "award type"
+   },
+   {
+    "language": "en",
+    "value": "genre of award"
+   },
+   {
+    "language": "en",
+    "value": "genre of prize"
+   },
+   {
+    "language": "en",
+    "value": "prize discipline"
+   },
+   {
+    "language": "en",
+    "value": "prize genre"
+   },
+   {
+    "language": "en",
+    "value": "prize type"
+   },
+   {
+    "language": "en",
+    "value": "type of prize"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +96,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q107467117",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من الجوائز"
+  },
   "en": {
    "language": "en",
    "value": "type of award"

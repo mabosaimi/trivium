@@ -1,5 +1,74 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منصب سياسي"
+   },
+   {
+    "language": "ar",
+    "value": "منصب عمومي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "political office"
+   },
+   {
+    "language": "en",
+    "value": "political post"
+   },
+   {
+    "language": "en",
+    "value": "public service"
+   },
+   {
+    "language": "en",
+    "value": "public mandate"
+   },
+   {
+    "language": "en",
+    "value": "government position"
+   },
+   {
+    "language": "en",
+    "value": "office"
+   },
+   {
+    "language": "en",
+    "value": "government office"
+   },
+   {
+    "language": "en",
+    "value": "government job"
+   },
+   {
+    "language": "en",
+    "value": "public position"
+   },
+   {
+    "language": "en",
+    "value": "government role"
+   },
+   {
+    "language": "en",
+    "value": "government title"
+   },
+   {
+    "language": "en",
+    "value": "official title"
+   },
+   {
+    "language": "en",
+    "value": "political title"
+   },
+   {
+    "language": "en",
+    "value": "political position"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +124,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q294414",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصب عام"
+  },
   "en": {
    "language": "en",
    "value": "public office"

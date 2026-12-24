@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "endurant type"
+   },
+   {
+    "language": "en",
+    "value": "type of endurant"
+   },
+   {
+    "language": "en",
+    "value": "concrete endurant type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:EndurantType"
+   },
+   {
+    "language": "mul",
+    "value": "gufo:EndurantType"
+   },
+   {
+    "language": "mul",
+    "value": "logic:EndurantType"
+   },
+   {
+    "language": "mul",
+    "value": "ontoclean:Class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +73,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141439664",
  "labels": {
   "en": {

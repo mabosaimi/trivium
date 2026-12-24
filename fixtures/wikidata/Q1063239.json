@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1063239",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان سياسي"
+  },
   "en": {
    "language": "en",
    "value": "polity"

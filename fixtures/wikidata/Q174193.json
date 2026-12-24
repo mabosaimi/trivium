@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المملكة المتحدة لبريطانيا العظمى وأيرلندة"
+   },
+   {
+    "language": "ar",
+    "value": "مملكة بريطانيا العظمى و إيرلندا المتحدة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "United Kingdom"
+   },
+   {
+    "language": "en",
+    "value": "UKGBI"
+   },
+   {
+    "language": "en",
+    "value": "Great Britain and Ireland"
+   },
+   {
+    "language": "en",
+    "value": "UK"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -124,8 +153,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q174193",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "المملكة المتحدة لبريطانيا العظمى وأيرلندا"
+  },
   "en": {
    "language": "en",
    "value": "United Kingdom of Great Britain and Ireland"

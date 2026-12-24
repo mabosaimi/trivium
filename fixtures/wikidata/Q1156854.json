@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سياسات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "policies"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +66,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1156854",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سياسة"
+  },
   "en": {
    "language": "en",
    "value": "policy"

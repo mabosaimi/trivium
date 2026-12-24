@@ -1,5 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "attribute"
+   },
+   {
+    "language": "en",
+    "value": "parameter"
+   },
+   {
+    "language": "en",
+    "value": "predicate"
+   },
+   {
+    "language": "en",
+    "value": "RDF property"
+   },
+   {
+    "language": "en",
+    "value": "property"
+   },
+   {
+    "language": "en",
+    "value": "owl:ObjectProperty"
+   },
+   {
+    "language": "en",
+    "value": "property (RDF)"
+   },
+   {
+    "language": "en",
+    "value": "rdf:Property"
+   },
+   {
+    "language": "en",
+    "value": "sumo:BinaryRelation"
+   },
+   {
+    "language": "en",
+    "value": "binary relation type"
+   },
+   {
+    "language": "en",
+    "value": "type of binary relation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +104,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q31208391",
  "labels": {
   "en": {

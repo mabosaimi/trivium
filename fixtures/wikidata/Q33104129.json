@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concept in sociology"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q33104129",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مفهوم اجتماعي"
+  },
   "en": {
    "language": "en",
    "value": "sociological concept"

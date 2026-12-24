@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "هومو"
+   },
+   {
+    "language": "ar",
+    "value": "إنسان"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -68,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q171283",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بشراني"
+  },
   "en": {
    "language": "en",
    "value": "Homo"

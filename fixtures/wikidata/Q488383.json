@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الأشياء"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "objects"
+   },
+   {
+    "language": "en",
+    "value": "dul:Object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q488383",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شيء"
+  },
   "en": {
    "language": "en",
    "value": "object"

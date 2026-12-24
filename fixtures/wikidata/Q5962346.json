@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تبويب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "typology"
+   },
+   {
+    "language": "en",
+    "value": "classes"
+   },
+   {
+    "language": "en",
+    "value": "classification schema"
+   },
+   {
+    "language": "en",
+    "value": "classification"
+   },
+   {
+    "language": "en",
+    "value": "system of classification"
+   },
+   {
+    "language": "en",
+    "value": "classification system"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +88,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q5962346",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تصنيف"
+  },
   "en": {
    "language": "en",
    "value": "classification scheme"

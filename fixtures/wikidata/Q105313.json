@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Kingdom of the West Saxons"
+   },
+   {
+    "language": "en",
+    "value": "Wessex"
+   }
+  ]
+ },
  "claims": {
   "P31": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q105313",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة وسكس"
+  },
   "en": {
    "language": "en",
    "value": "Kingdom of Wessex"

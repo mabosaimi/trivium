@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "بوابة ويكيبيديا"
+   },
+   {
+    "language": "ar",
+    "value": "بوابة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Wikipedia portal"
+   },
+   {
+    "language": "en",
+    "value": "WMF Portal"
+   },
+   {
+    "language": "en",
+    "value": "portal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +82,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4663903",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بوابة ويكيميديا"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia portal"

@@ -1,6 +1,39 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "theatrical profession"
+   },
+   {
+    "language": "en",
+    "value": "theater profession"
+   },
+   {
+    "language": "en",
+    "value": "theater occupation"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مسرحية محترفة"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
   "P279": [
    {
     "mainsnak": {
@@ -40,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15839299",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مسرحي محترف"
+  },
   "en": {
    "language": "en",
    "value": "theatrical occupation"

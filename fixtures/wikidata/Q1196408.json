@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "historic fiction"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1196408",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خيال تاريخي"
+  },
   "en": {
    "language": "en",
    "value": "historical fiction"

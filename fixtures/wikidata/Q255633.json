@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الدوري السعودي للمحترفين"
+   },
+   {
+    "language": "ar",
+    "value": "الدوري السعودي لكرة القدم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "SPL"
+   },
+   {
+    "language": "en",
+    "value": "Saudi Football League"
+   },
+   {
+    "language": "en",
+    "value": "S.P.L."
+   },
+   {
+    "language": "en",
+    "value": "SaudiProLeague"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -59,8 +88,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q255633",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري السعودي‎ للمحترفين"
+  },
   "en": {
    "language": "en",
    "value": "Saudi Pro League"

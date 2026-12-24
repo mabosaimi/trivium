@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289028",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الاختصاصيون في العلوم والهندسة"
+  },
   "en": {
    "language": "en",
    "value": "science and engineering professionals"

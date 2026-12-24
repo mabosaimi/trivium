@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "populated place"
+   },
+   {
+    "language": "en",
+    "value": "locale"
+   },
+   {
+    "language": "en",
+    "value": "populated places"
+   },
+   {
+    "language": "en",
+    "value": "town"
+   },
+   {
+    "language": "en",
+    "value": "localities"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +112,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3257686",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "محلية"
+  },
   "en": {
    "language": "en",
    "value": "locality"

@@ -1,5 +1,48 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ارجنتين"
+   },
+   {
+    "language": "ar",
+    "value": "أرجنتين"
+   },
+   {
+    "language": "ar",
+    "value": "الارجنتين"
+   },
+   {
+    "language": "ar",
+    "value": "جمهورية الأرجنتين"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Argentine Republic"
+   },
+   {
+    "language": "en",
+    "value": "Republic of Argentina"
+   },
+   {
+    "language": "en",
+    "value": "Republica Argentina"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "AR"
+   },
+   {
+    "language": "mul",
+    "value": "ARG"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -1100,8 +1143,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q414",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الأرجنتين"
+  },
   "en": {
    "language": "en",
    "value": "Argentina"

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "independent class"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ontoclean:NonDependentClass"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +53,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142848922",
  "labels": {
   "en": {

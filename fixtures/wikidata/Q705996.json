@@ -1,6 +1,14 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "executive director"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -57,6 +65,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q705996",
  "labels": {
   "en": {

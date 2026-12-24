@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concrete object kind"
+   },
+   {
+    "language": "en",
+    "value": "kind (UFO)"
+   },
+   {
+    "language": "en",
+    "value": "substance kind"
+   },
+   {
+    "language": "en",
+    "value": "kind of substance"
+   },
+   {
+    "language": "en",
+    "value": "substantial kind"
+   },
+   {
+    "language": "en",
+    "value": "kind of substantial"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:Kind"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +73,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142364219",
  "labels": {
   "en": {

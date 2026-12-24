@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "performing arts company"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +28,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q105815710",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة فنون تعبيرية"
+  },
   "en": {
    "language": "en",
    "value": "performing arts group"

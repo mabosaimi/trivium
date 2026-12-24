@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "presentation format"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2085518",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صيغة"
+  },
   "en": {
    "language": "en",
    "value": "format"

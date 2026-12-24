@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الرومان"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Imperium Romanum"
+   },
+   {
+    "language": "en",
+    "value": "Romanum imperium"
+   },
+   {
+    "language": "en",
+    "value": "Roman period"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -90,8 +111,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2277",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الإمبراطورية الرومانية"
+  },
   "en": {
    "language": "en",
    "value": "Roman Empire"

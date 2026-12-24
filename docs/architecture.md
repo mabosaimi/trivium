@@ -133,9 +133,9 @@ One Parquet file per table, read and written with DuckDB. A write goes to a new 
 | `qrank_meta` | `fame` | `fame`, `things` | When QRank was fetched, and its total. |
 | `candidates` | `things` | `things`, `sample` | Each wiki's most-read pages, with their views month by month and the share from phones. |
 | `pages` | `things` | `things`, `sample` | Title, namespace and Wikidata ID of each page asked about. |
-| `entities` | `things` | `things` | Each item: revision, labels, aliases, the languages held, the day last checked. |
+| `entities` | `things` | `things` | Each item: revision, labels, aliases, descriptions, the languages held, the day last checked. |
 | `claims` | `things` | `things` | The items' claims, one a row, with the first and last day each was seen. |
-| `refs` | `things` | `things` | What is read of an item a claim points at: label, classes, country, ISO code. |
+| `refs` | `things` | `things` | What is read of an item a claim points at: label, classes, country, ISO code, and what it is called in each language held. |
 | `things` | `things` | `pools`, `check`, `release`, `sample` | What is kept: ID, kind, category, regions, fame and its parts, names. |
 | `dropped` | `things` | `sample` | Every candidate page not kept, with the reason. |
 | `runs` | `things` | none | A log: each run of the command, whether it finished, and its counts. |

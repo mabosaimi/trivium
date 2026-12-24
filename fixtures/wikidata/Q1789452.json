@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "معيار"
+   },
+   {
+    "language": "ar",
+    "value": "الفيصل"
+   },
+   {
+    "language": "ar",
+    "value": "فياصل"
+   },
+   {
+    "language": "ar",
+    "value": "الفياصل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "determination criteria"
+   },
+   {
+    "language": "en",
+    "value": "criteria"
+   },
+   {
+    "language": "en",
+    "value": "determination criterion"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1789452",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فيصل"
+  },
   "en": {
    "language": "en",
    "value": "criterion"

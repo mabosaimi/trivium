@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رتبة"
+   },
+   {
+    "language": "ar",
+    "value": "ترتيب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "standing"
+   },
+   {
+    "language": "en",
+    "value": "level"
+   },
+   {
+    "language": "en",
+    "value": "ranking"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +46,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4120621",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مرتبة"
+  },
   "en": {
    "language": "en",
    "value": "rank"

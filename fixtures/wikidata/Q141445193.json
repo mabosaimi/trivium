@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of concrete or abstract entity"
+   },
+   {
+    "language": "en",
+    "value": "domain entity"
+   },
+   {
+    "language": "en",
+    "value": "type of abstract or concrete entity"
+   },
+   {
+    "language": "en",
+    "value": "type of domain entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "glo:DomainEntity"
+   },
+   {
+    "language": "mul",
+    "value": "sem:Type"
+   },
+   {
+    "language": "mul",
+    "value": "crm:E55_Type"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E55_Type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +111,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141445193",
  "labels": {
   "en": {

@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Tercera Division"
+   },
+   {
+    "language": "en",
+    "value": "Spanish Third Division"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q749736",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دوري الدرجة الثالثة"
+  },
   "en": {
    "language": "en",
    "value": "Tercera División"

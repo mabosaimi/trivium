@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sportsman"
+   },
+   {
+    "language": "en",
+    "value": "sportswoman"
+   },
+   {
+    "language": "en",
+    "value": "sportsperson"
+   },
+   {
+    "language": "en",
+    "value": "athletes"
+   },
+   {
+    "language": "en",
+    "value": "sports competitor"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +33,40 @@
       "value": "1500finalM1.JPG"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "رياضية"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "sportswoman"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -87,10 +144,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "en",
+       "text": "sportsman"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q2066131",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رياضي"
+  },
   "en": {
    "language": "en",
    "value": "athlete"

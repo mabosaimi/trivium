@@ -160,6 +160,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة مشروع ويكيميديا الرئيسة"
+  },
+  "en": {
+   "language": "en",
+   "value": "main page of a Wikimedia project"
+  }
+ },
  "id": "Q5296",
  "labels": {
   "ar": {

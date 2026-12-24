@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كيان محلي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "territorial region"
+   },
+   {
+    "language": "en",
+    "value": "area"
+   },
+   {
+    "language": "en",
+    "value": "territorial entity"
+   },
+   {
+    "language": "en",
+    "value": "geographic area"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +65,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4835091",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان إقليمي"
+  },
   "en": {
    "language": "en",
    "value": "territory"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "historical administrative territorial entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q19832712",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تقسيم إداري تاريخي"
+  },
   "en": {
    "language": "en",
    "value": "historical administrative division"

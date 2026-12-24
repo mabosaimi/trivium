@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "elements of a musical work"
+   },
+   {
+    "language": "en",
+    "value": "aspect of music"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +68,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11696608",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عنصر موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "element of music"

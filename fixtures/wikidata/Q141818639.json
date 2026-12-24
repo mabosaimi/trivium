@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "top semantic role"
+   },
+   {
+    "language": "en",
+    "value": "fschema:TopRole"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +32,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141818639",
  "labels": {
   "en": {

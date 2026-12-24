@@ -1,6 +1,77 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مصنف"
+   },
+   {
+    "language": "ar",
+    "value": "مؤلِّف"
+   },
+   {
+    "language": "ar",
+    "value": "مُصَنِّف"
+   },
+   {
+    "language": "ar",
+    "value": "مصنِّف"
+   },
+   {
+    "language": "ar",
+    "value": "مُؤَلِّف"
+   },
+   {
+    "language": "ar",
+    "value": "مؤلفة"
+   },
+   {
+    "language": "ar",
+    "value": "مُؤَلِّفَة"
+   },
+   {
+    "language": "ar",
+    "value": "مصنفة"
+   },
+   {
+    "language": "ar",
+    "value": "مُصَنِّفَة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "contributor"
+   },
+   {
+    "language": "en",
+    "value": "authors"
+   },
+   {
+    "language": "en",
+    "value": "contributors"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مؤلفة"
+      }
+     },
+     "property": "P2521",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
   "P279": [
    {
     "mainsnak": {
@@ -38,10 +109,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q482980",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مؤلف"
+  },
   "en": {
    "language": "en",
    "value": "author"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "land mass"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +45,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q205895",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "يابسة"
+  },
   "en": {
    "language": "en",
    "value": "landmass"

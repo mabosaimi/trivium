@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مطرب"
+   },
+   {
+    "language": "ar",
+    "value": "مغنية"
+   },
+   {
+    "language": "ar",
+    "value": "مغن"
+   },
+   {
+    "language": "ar",
+    "value": "مغني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "vocalist"
+   },
+   {
+    "language": "en",
+    "value": "songstress"
+   },
+   {
+    "language": "en",
+    "value": "songster"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +43,24 @@
       "value": "Elvis Presley - TV Radio Mirror, September 1956 01 (cropped).jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مغنية"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -104,10 +155,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "مغني"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q177220",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مغنٍّ"
+  },
   "en": {
    "language": "en",
    "value": "singer"

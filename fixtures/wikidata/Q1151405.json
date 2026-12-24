@@ -38,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1151405",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة عميلة"
+  },
   "en": {
    "language": "en",
    "value": "client state"

@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "geographic term"
+   },
+   {
+    "language": "en",
+    "value": "geo term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q66747521",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح جغرافي"
+  },
   "en": {
    "language": "en",
    "value": "geography term"

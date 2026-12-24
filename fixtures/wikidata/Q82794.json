@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منطقة جغرافية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "geographical region"
+   },
+   {
+    "language": "en",
+    "value": "geographical area"
+   },
+   {
+    "language": "en",
+    "value": "geographic area"
+   },
+   {
+    "language": "en",
+    "value": "geographic zone"
+   },
+   {
+    "language": "en",
+    "value": "geographical zone"
+   },
+   {
+    "language": "en",
+    "value": "geographic region"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +139,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q82794",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة"
+  },
   "en": {
    "language": "en",
    "value": "region"

@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نوع من الكتب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "book genre"
+   },
+   {
+    "language": "en",
+    "value": "writing genre"
+   },
+   {
+    "language": "en",
+    "value": "literature genre"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +93,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q223393",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع أدبي"
+  },
   "en": {
    "language": "en",
    "value": "literary genre"

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "وضع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "status"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +34,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11424100",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حالة"
+  },
   "en": {
    "language": "en",
    "value": "status role"

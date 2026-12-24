@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of mode"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic mode type"
+   },
+   {
+    "language": "en",
+    "value": "mode type"
+   },
+   {
+    "language": "en",
+    "value": "mode universal"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic mode universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:ModeType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:ModeUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +73,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142320271",
  "labels": {
   "en": {

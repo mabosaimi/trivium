@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دوري الدرجة الثالثة الإسباني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Segunda Division B"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -40,8 +53,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q751826",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الإسباني الدرجة الثانية ب"
+  },
   "en": {
    "language": "en",
    "value": "Segunda División B"

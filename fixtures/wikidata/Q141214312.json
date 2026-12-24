@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "abstract role"
+   },
+   {
+    "language": "en",
+    "value": "role"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "af-rl:GeneralRole"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Role"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Role"
+   },
+   {
+    "language": "mul",
+    "value": "stuff:Role"
+   },
+   {
+    "language": "mul",
+    "value": "edns:Role"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:Role"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Role"
+   },
+   {
+    "language": "mul",
+    "value": "gsoc:Role"
+   },
+   {
+    "language": "mul",
+    "value": "pm:Role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -125,6 +174,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141214312",
  "labels": {
   "en": {

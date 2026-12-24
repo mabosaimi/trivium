@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:RoleMixin"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:RoleMixin"
+   },
+   {
+    "language": "mul",
+    "value": "logic:RoleMixin"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +72,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141695553",
  "labels": {
   "en": {

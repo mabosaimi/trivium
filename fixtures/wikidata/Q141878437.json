@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "inheritable relation"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sumo:InheritableRelation"
+   },
+   {
+    "language": "mul",
+    "value": "pm#class_of_inheritable_relation_type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +74,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141878437",
  "labels": {
   "en": {

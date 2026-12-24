@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "championship game"
+   },
+   {
+    "language": "en",
+    "value": "championships"
+   },
+   {
+    "language": "en",
+    "value": "championship games"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1079023",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بطولة"
+  },
   "en": {
    "language": "en",
    "value": "championship"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-linear narrative"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +47,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2894685",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "السرد غير الخطي"
+  },
   "en": {
    "language": "en",
    "value": "nonlinear narrative"

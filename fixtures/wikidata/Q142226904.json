@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concept (eDnS)"
+   },
+   {
+    "language": "en",
+    "value": "concept (DOLCE)"
+   },
+   {
+    "language": "en",
+    "value": "concept (DUL)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "edns:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "l0:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "ispra-top:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "cdns:Concept"
+   },
+   {
+    "language": "mul",
+    "value": "description:Concept"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +123,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142226904",
  "labels": {
   "en": {

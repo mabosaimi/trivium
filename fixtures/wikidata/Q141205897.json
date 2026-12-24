@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "dependent"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "yamato:DependentEntity"
+   },
+   {
+    "language": "mul",
+    "value": "lis14:Dependent"
+   },
+   {
+    "language": "mul",
+    "value": "gfo:Dependent"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141205897",
  "labels": {
   "en": {

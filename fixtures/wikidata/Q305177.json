@@ -259,6 +259,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "مهندس كهربائي تايواني-أمريكي والرئيس التنفيذي لشركة إنفيديا (NVIDIA)"
+  },
+  "en": {
+   "language": "en",
+   "value": "Taiwanese-American entrepreneur and business executive; co-founder, President and CEO of Nvidia (born 1963)"
+  }
+ },
  "id": "Q305177",
  "labels": {
   "ar": {

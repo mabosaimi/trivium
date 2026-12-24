@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "special classification"
+   },
+   {
+    "language": "en",
+    "value": "specialized classification"
+   },
+   {
+    "language": "en",
+    "value": "specialized classification system"
+   },
+   {
+    "language": "en",
+    "value": "subject classification"
+   },
+   {
+    "language": "en",
+    "value": "specialized classification scheme"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +44,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24249534",
  "labels": {
   "en": {

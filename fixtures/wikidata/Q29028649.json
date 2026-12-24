@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مفهوم إقتصادي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "economics concept"
+   },
+   {
+    "language": "en",
+    "value": "concept in economics"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +57,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q29028649",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مفهوم اقتصادي"
+  },
   "en": {
    "language": "en",
    "value": "economic concept"

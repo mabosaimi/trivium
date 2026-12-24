@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مندوب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "agent"
+   },
+   {
+    "language": "en",
+    "value": "agent of another"
+   },
+   {
+    "language": "en",
+    "value": "agent of someone else"
+   },
+   {
+    "language": "en",
+    "value": "deputy"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +97,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1517802",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وكيل"
+  },
   "en": {
    "language": "en",
    "value": "proxy"

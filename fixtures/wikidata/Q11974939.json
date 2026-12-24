@@ -1,5 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "health worker"
+   },
+   {
+    "language": "en",
+    "value": "health care provider"
+   },
+   {
+    "language": "en",
+    "value": "healthcare personnel"
+   },
+   {
+    "language": "en",
+    "value": "health-care worker"
+   },
+   {
+    "language": "en",
+    "value": "healthcare worker"
+   },
+   {
+    "language": "en",
+    "value": "health care worker"
+   },
+   {
+    "language": "en",
+    "value": "medical practitioner"
+   },
+   {
+    "language": "en",
+    "value": "medical personnel"
+   },
+   {
+    "language": "en",
+    "value": "medical professional"
+   },
+   {
+    "language": "en",
+    "value": "health professionals"
+   },
+   {
+    "language": "en",
+    "value": "health care personnel"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -16,6 +63,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -87,10 +135,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q11974939",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ممارس صحي"
+  },
   "en": {
    "language": "en",
    "value": "health professional"

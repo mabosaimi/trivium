@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "إرتجال"
+   },
+   {
+    "language": "ar",
+    "value": "الارتجال"
+   },
+   {
+    "language": "ar",
+    "value": "الإرتجال"
+   },
+   {
+    "language": "ar",
+    "value": "الارتجالية"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q214961",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ارتجال"
+  },
   "en": {
    "language": "en",
    "value": "improvisation"

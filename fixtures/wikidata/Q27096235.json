@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q27096235",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان جغرافي صنعي"
+  },
   "en": {
    "language": "en",
    "value": "artificial geographic entity"

@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "ur-element"
+   },
+   {
+    "language": "en",
+    "value": "atom"
+   },
+   {
+    "language": "en",
+    "value": "individual"
+   },
+   {
+    "language": "en",
+    "value": "item"
+   },
+   {
+    "language": "en",
+    "value": "particular or category"
+   },
+   {
+    "language": "en",
+    "value": "category or particular"
+   },
+   {
+    "language": "en",
+    "value": "item (GFO)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Item"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +77,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1896657",
  "labels": {
   "en": {

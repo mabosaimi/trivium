@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "موسيقى البوب"
+   },
+   {
+    "language": "ar",
+    "value": "البوب"
+   },
+   {
+    "language": "ar",
+    "value": "موسيقى بوب"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "pop"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -104,8 +125,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q37073",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بوب"
+  },
   "en": {
    "language": "en",
    "value": "pop music"

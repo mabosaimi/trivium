@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "genre type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +64,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q140354262",
  "labels": {
   "en": {

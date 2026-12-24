@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "هيئة حاكمة"
+   },
+   {
+    "language": "ar",
+    "value": "هيئة"
+   },
+   {
+    "language": "ar",
+    "value": "هيئة إدارية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "authority organ"
+   },
+   {
+    "language": "en",
+    "value": "organ of power"
+   },
+   {
+    "language": "en",
+    "value": "governing organ"
+   },
+   {
+    "language": "en",
+    "value": "authority body"
+   },
+   {
+    "language": "en",
+    "value": "organ of authority"
+   },
+   {
+    "language": "en",
+    "value": "organ (law)"
+   },
+   {
+    "language": "en",
+    "value": "governance body"
+   },
+   {
+    "language": "en",
+    "value": "gov body"
+   },
+   {
+    "language": "en",
+    "value": "body of governing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +91,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q895526",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجلس إدارة"
+  },
   "en": {
    "language": "en",
    "value": "governing body"

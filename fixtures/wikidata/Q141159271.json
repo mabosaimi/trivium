@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "endurant"
+   },
+   {
+    "language": "en",
+    "value": "strict object"
+   },
+   {
+    "language": "en",
+    "value": "endurant (DOLCE)"
+   },
+   {
+    "language": "en",
+    "value": "strict endurant"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Endurant"
+   },
+   {
+    "language": "mul",
+    "value": "db:Endurant"
+   },
+   {
+    "language": "mul",
+    "value": "stuff:Endurant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +107,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141159271",
  "labels": {
   "en": {

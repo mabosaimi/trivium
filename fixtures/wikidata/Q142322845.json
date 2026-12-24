@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "place"
+   },
+   {
+    "language": "en",
+    "value": "places"
+   },
+   {
+    "language": "en",
+    "value": "place types"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "kko:Places"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +61,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142322845",
  "labels": {
   "en": {

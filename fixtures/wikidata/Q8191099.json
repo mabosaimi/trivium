@@ -1,6 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "affiliate"
+   },
+   {
+    "language": "en",
+    "value": "acolyte"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -40,8 +52,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q8191099",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عضو"
+  },
   "en": {
    "language": "en",
    "value": "member"

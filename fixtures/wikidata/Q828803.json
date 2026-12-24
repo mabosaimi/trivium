@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "occupational title"
+   },
+   {
+    "language": "en",
+    "value": "professional designation"
+   },
+   {
+    "language": "en",
+    "value": "job position"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +36,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q828803",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مسمى وظيفي"
+  },
   "en": {
    "language": "en",
    "value": "job title"

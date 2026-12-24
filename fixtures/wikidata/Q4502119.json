@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "artist group"
+   },
+   {
+    "language": "en",
+    "value": "art circle"
+   },
+   {
+    "language": "en",
+    "value": "artistic circle"
+   },
+   {
+    "language": "en",
+    "value": "artistic school"
+   },
+   {
+    "language": "en",
+    "value": "group of artists"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +44,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4502119",
  "labels": {
   "en": {

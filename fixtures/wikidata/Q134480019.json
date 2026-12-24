@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "prototypical agent"
+   },
+   {
+    "language": "en",
+    "value": "agent"
+   },
+   {
+    "language": "en",
+    "value": "general agent role"
+   },
+   {
+    "language": "en",
+    "value": "arg0 role"
+   },
+   {
+    "language": "en",
+    "value": "proto-agent role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -159,6 +182,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134480019",
  "labels": {
   "en": {

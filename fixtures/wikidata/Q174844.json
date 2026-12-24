@@ -85,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q174844",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مدينة كبيرة"
+  },
   "en": {
    "language": "en",
    "value": "megacity"

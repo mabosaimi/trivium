@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صنف الشيء"
+   },
+   {
+    "language": "ar",
+    "value": "نوع الشيء"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "class of object"
+   },
+   {
+    "language": "en",
+    "value": "object type"
+   },
+   {
+    "language": "en",
+    "value": "object category"
+   },
+   {
+    "language": "en",
+    "value": "category of object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +103,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q96251598",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع الغرض"
+  },
   "en": {
    "language": "en",
    "value": "type of object"

@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q60461402",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وثيقة HTML"
+  },
   "en": {
    "language": "en",
    "value": "HTML document"

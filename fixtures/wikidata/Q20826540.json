@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "عالم"
+   },
+   {
+    "language": "ar",
+    "value": "عالِم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "scholarly person"
+   },
+   {
+    "language": "en",
+    "value": "learned person"
+   },
+   {
+    "language": "en",
+    "value": "erudite person"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +35,24 @@
       "value": "Two monks discussing, from the manuscript De Universo or \"De rerum naturis\", Monte Cassino MS Casin 132.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عالِمة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -53,10 +96,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "عالِم"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q20826540",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "باحث علمي"
+  },
   "en": {
    "language": "en",
    "value": "scholar"

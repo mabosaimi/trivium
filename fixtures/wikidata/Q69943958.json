@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "occupational groups"
+   },
+   {
+    "language": "en",
+    "value": "professional group"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +32,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q69943958",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة مهنية"
+  },
   "en": {
    "language": "en",
    "value": "occupational group"

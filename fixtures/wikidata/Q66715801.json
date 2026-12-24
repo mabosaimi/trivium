@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "profession in music"
+   },
+   {
+    "language": "en",
+    "value": "music profession"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q66715801",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة موسيقية"
+  },
   "en": {
    "language": "en",
    "value": "musical profession"

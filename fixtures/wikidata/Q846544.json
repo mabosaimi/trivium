@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "disaster movie"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +96,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q846544",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فلم كوارث"
+  },
   "en": {
    "language": "en",
    "value": "disaster film"

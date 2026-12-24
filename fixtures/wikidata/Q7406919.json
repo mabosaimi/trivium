@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "service product"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,8 +98,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7406919",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خدمة"
+  },
   "en": {
    "language": "en",
    "value": "service"

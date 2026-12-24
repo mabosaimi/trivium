@@ -1,5 +1,104 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المملكة المتحدة في بريطانيا وشمال إيرلندا"
+   },
+   {
+    "language": "ar",
+    "value": "بريطانيا العظمى"
+   },
+   {
+    "language": "ar",
+    "value": "المملكة المتحدة لبريطانيا العظمى وأيرلندا الشمالية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "United Kingdom of Great Britain and Northern Ireland"
+   },
+   {
+    "language": "en",
+    "value": "U K"
+   },
+   {
+    "language": "en",
+    "value": "G B"
+   },
+   {
+    "language": "en",
+    "value": "Great Britain"
+   },
+   {
+    "language": "en",
+    "value": "Great Britain and Northern Ireland"
+   },
+   {
+    "language": "en",
+    "value": "the United Kingdom of Great Britain and Northern Ireland"
+   },
+   {
+    "language": "en",
+    "value": "the UK"
+   },
+   {
+    "language": "en",
+    "value": "the United Kingdom"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "United Kingdom"
+   },
+   {
+    "language": "mul",
+    "value": "Britain"
+   },
+   {
+    "language": "mul",
+    "value": "UK"
+   },
+   {
+    "language": "mul",
+    "value": "U.K."
+   },
+   {
+    "language": "mul",
+    "value": "U. K."
+   },
+   {
+    "language": "mul",
+    "value": "GB"
+   },
+   {
+    "language": "mul",
+    "value": "G.B."
+   },
+   {
+    "language": "mul",
+    "value": "G. B."
+   },
+   {
+    "language": "mul",
+    "value": "GBR"
+   },
+   {
+    "language": "mul",
+    "value": "G.B.R."
+   },
+   {
+    "language": "mul",
+    "value": "G. B. R."
+   },
+   {
+    "language": "mul",
+    "value": "Британия"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -2507,8 +2606,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q145",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "المملكة المتحدة"
+  },
   "en": {
    "language": "en",
    "value": "United Kingdom"

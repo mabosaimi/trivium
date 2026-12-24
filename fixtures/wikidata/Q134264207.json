@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kind of human"
+   },
+   {
+    "language": "en",
+    "value": "type of human"
+   },
+   {
+    "language": "en",
+    "value": "human class"
+   },
+   {
+    "language": "en",
+    "value": "human kind"
+   },
+   {
+    "language": "en",
+    "value": "human type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +80,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q134264207",
  "labels": {
   "en": {

@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "gufo:InstrinsicAspect"
+   },
+   {
+    "language": "en",
+    "value": "ufo:IntrinsicMoment"
+   },
+   {
+    "language": "en",
+    "value": "ufo:IntrinsicTrope"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic moment"
+   },
+   {
+    "language": "en",
+    "value": "intrinsic trope"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +80,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141469600",
  "labels": {
   "en": {

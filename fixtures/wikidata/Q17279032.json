@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منصب منتخب"
+   },
+   {
+    "language": "ar",
+    "value": "ولاية انتخابية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "elected post"
+   },
+   {
+    "language": "en",
+    "value": "elected office"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +59,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17279032",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصب انتخابي"
+  },
   "en": {
    "language": "en",
    "value": "elective office"

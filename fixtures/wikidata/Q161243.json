@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تبعيه"
+   },
+   {
+    "language": "ar",
+    "value": "التبعية"
+   },
+   {
+    "language": "ar",
+    "value": "تبعي"
+   },
+   {
+    "language": "ar",
+    "value": "إقليم غير متمتع بالحكم الذاتي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "dependency"
+   },
+   {
+    "language": "en",
+    "value": "autonomous territory"
+   },
+   {
+    "language": "en",
+    "value": "dependent area"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +107,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q161243",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تبعية"
+  },
   "en": {
    "language": "en",
    "value": "dependent territory"

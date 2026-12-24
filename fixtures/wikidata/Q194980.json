@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سلعة غير ملموسة"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q194980",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منتج غير ملموس"
+  },
   "en": {
    "language": "en",
    "value": "intangible good"

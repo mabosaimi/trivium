@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "بضاعة"
+   },
+   {
+    "language": "ar",
+    "value": "سلع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "economic good"
+   },
+   {
+    "language": "en",
+    "value": "merchandise"
+   },
+   {
+    "language": "en",
+    "value": "trade good"
+   },
+   {
+    "language": "en",
+    "value": "good"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +118,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q28877",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سلعة"
+  },
   "en": {
    "language": "en",
    "value": "good/s"

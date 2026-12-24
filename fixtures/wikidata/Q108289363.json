@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289363",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "المشرعون وكبار المسؤولين"
+  },
   "en": {
    "language": "en",
    "value": "legislators and senior officials"

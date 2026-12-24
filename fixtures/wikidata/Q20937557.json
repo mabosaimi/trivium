@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "ordered set"
+   },
+   {
+    "language": "en",
+    "value": "sequence"
+   },
+   {
+    "language": "en",
+    "value": "ordered list"
+   },
+   {
+    "language": "en",
+    "value": "series of objects"
+   },
+   {
+    "language": "en",
+    "value": "series of things"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +44,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q20937557",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سلسلة"
+  },
   "en": {
    "language": "en",
    "value": "series"

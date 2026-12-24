@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "form of system"
+   },
+   {
+    "language": "en",
+    "value": "system type"
+   },
+   {
+    "language": "en",
+    "value": "system form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +53,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q96116695",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من الأنظمة"
+  },
   "en": {
    "language": "en",
    "value": "type of system"

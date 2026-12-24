@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "معالجة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "bfo:Process"
+   },
+   {
+    "language": "en",
+    "value": "prov:Activity"
+   },
+   {
+    "language": "en",
+    "value": "event"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -125,8 +146,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3249551",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عملية"
+  },
   "en": {
    "language": "en",
    "value": "process"

@@ -87,6 +87,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "فرقة موسيقية"
+  },
+  "en": {
+   "language": "en",
+   "value": "English musical group; punk rock band"
+  }
+ },
  "id": "Q82545",
  "labels": {
   "ar": {

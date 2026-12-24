@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "congressman"
+   },
+   {
+    "language": "en",
+    "value": "congressperson"
+   },
+   {
+    "language": "en",
+    "value": "congresswoman"
+   },
+   {
+    "language": "en",
+    "value": "congressmember"
+   },
+   {
+    "language": "en",
+    "value": "MOC"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q14761450",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عضو الكونغرس"
+  },
   "en": {
    "language": "en",
    "value": "member of congress"

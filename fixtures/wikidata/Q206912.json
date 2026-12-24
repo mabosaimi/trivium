@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "اكستريموفيلز"
+   },
+   {
+    "language": "ar",
+    "value": "Extremophile"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "extremophiles"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +72,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q206912",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أليف الظروف القاسية"
+  },
   "en": {
    "language": "en",
    "value": "extremophile"

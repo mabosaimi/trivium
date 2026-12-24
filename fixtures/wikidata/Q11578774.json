@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "broadcast program"
+   },
+   {
+    "language": "en",
+    "value": "broadcasting programme"
+   },
+   {
+    "language": "en",
+    "value": "broadcast programme"
+   },
+   {
+    "language": "en",
+    "value": "program"
+   },
+   {
+    "language": "en",
+    "value": "broadcasting show"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11578774",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "برنامج بث عام"
+  },
   "en": {
    "language": "en",
    "value": "broadcasting program"

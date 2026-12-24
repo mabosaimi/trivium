@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "resource type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pair:ResourceType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +87,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q135412187",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع المورد"
+  },
   "en": {
    "language": "en",
    "value": "type of resource"

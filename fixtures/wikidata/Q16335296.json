@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "وظيفة تاريخية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "historical job"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16335296",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهنة تاريخية"
+  },
   "en": {
    "language": "en",
    "value": "historical profession"

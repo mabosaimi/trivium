@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نشاط إنساني"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "human action"
+   },
+   {
+    "language": "en",
+    "value": "human impact"
+   },
+   {
+    "language": "en",
+    "value": "human activities"
+   },
+   {
+    "language": "en",
+    "value": "activity"
+   },
+   {
+    "language": "en",
+    "value": "activities"
+   },
+   {
+    "language": "en",
+    "value": "pastime"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24902509",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نشاط بشري"
+  },
   "en": {
    "language": "en",
    "value": "human activity"

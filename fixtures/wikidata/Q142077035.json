@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "perdurant type"
+   },
+   {
+    "language": "en",
+    "value": "event universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:EventType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:PerdurantType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:EventUniversal"
+   },
+   {
+    "language": "mul",
+    "value": "ufo-b:EventUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +69,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142077035",
  "labels": {
   "en": {

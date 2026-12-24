@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "National sports championship"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +62,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3270632",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بطولة وطنية"
+  },
   "en": {
    "language": "en",
    "value": "national championship"

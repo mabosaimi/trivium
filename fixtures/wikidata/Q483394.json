@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "النوع الفني"
+   },
+   {
+    "language": "ar",
+    "value": "نوع"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "artistic genre"
+   },
+   {
+    "language": "en",
+    "value": "stylistic genre"
+   },
+   {
+    "language": "en",
+    "value": "thematic genre"
+   },
+   {
+    "language": "en",
+    "value": "technical genre"
+   },
+   {
+    "language": "en",
+    "value": "genre/form"
+   },
+   {
+    "language": "en",
+    "value": "form/genre"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +109,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q483394",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع فني"
+  },
   "en": {
    "language": "en",
    "value": "genre"

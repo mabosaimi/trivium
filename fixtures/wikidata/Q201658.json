@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الصنف السينيمائي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "movie genre"
+   },
+   {
+    "language": "en",
+    "value": "genre of a movie"
+   },
+   {
+    "language": "en",
+    "value": "video genre"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q201658",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع أفلام"
+  },
   "en": {
    "language": "en",
    "value": "film genre"

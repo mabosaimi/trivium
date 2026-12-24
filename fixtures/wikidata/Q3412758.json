@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المؤهلات المهنية"
+   },
+   {
+    "language": "ar",
+    "value": "التأهيل المهني"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3412758",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تأهيل مهني"
+  },
   "en": {
    "language": "en",
    "value": "professional qualification"

@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concrete entity type"
+   },
+   {
+    "language": "en",
+    "value": "concrete individual type"
+   },
+   {
+    "language": "en",
+    "value": "type of concrete individual"
+   },
+   {
+    "language": "en",
+    "value": "type of concrete entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gufo:ConcreteIndividualType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141439648",
  "labels": {
   "en": {

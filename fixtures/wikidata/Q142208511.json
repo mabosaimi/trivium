@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-event"
+   },
+   {
+    "language": "en",
+    "value": "non-event entity"
+   },
+   {
+    "language": "en",
+    "value": "property or object"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "omega:Object"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +42,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142208511",
  "labels": {
   "en": {

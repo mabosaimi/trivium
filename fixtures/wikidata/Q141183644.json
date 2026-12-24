@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "concrete entity"
+   },
+   {
+    "language": "en",
+    "value": "concrete"
+   },
+   {
+    "language": "en",
+    "value": "concrete individual"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gfo:Concrete"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Concrete"
+   },
+   {
+    "language": "mul",
+    "value": "gufo:ConcreteIndividual"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:ConcreteIndividual"
+   },
+   {
+    "language": "mul",
+    "value": "logic:ConcreteIndividual"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +77,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141183644",
  "labels": {
   "en": {

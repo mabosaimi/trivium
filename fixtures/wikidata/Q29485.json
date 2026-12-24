@@ -1,5 +1,66 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الخطا"
+   },
+   {
+    "language": "ar",
+    "value": "خطا"
+   },
+   {
+    "language": "ar",
+    "value": "اخطا"
+   },
+   {
+    "language": "ar",
+    "value": "أخطاء"
+   },
+   {
+    "language": "ar",
+    "value": "الاخطاء"
+   },
+   {
+    "language": "ar",
+    "value": "اخطاء"
+   },
+   {
+    "language": "ar",
+    "value": "الخطأ"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "mistake"
+   },
+   {
+    "language": "en",
+    "value": "incorrect"
+   },
+   {
+    "language": "en",
+    "value": "wrong"
+   },
+   {
+    "language": "en",
+    "value": "mistaken"
+   },
+   {
+    "language": "en",
+    "value": "blunder"
+   },
+   {
+    "language": "en",
+    "value": "misstep"
+   },
+   {
+    "language": "en",
+    "value": "goof"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +150,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q29485",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خطأ"
+  },
   "en": {
    "language": "en",
    "value": "error"

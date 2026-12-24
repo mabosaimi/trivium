@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أشكال الدول"
+   },
+   {
+    "language": "ar",
+    "value": "شكل الدولة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "state form"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +38,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q183039",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "أشكال الدولة"
+  },
   "en": {
    "language": "en",
    "value": "form of state"

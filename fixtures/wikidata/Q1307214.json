@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أنظمة الحكم"
+   },
+   {
+    "language": "ar",
+    "value": "شكل الحكومة"
+   },
+   {
+    "language": "ar",
+    "value": "نظام حكم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "forms of government"
+   },
+   {
+    "language": "en",
+    "value": "system of government"
+   },
+   {
+    "language": "en",
+    "value": "type of government"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -106,8 +135,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1307214",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام الحكم"
+  },
   "en": {
    "language": "en",
    "value": "form of government"

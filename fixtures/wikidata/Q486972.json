@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المستوطنة"
+   },
+   {
+    "language": "ar",
+    "value": "تجمع بشري"
+   },
+   {
+    "language": "ar",
+    "value": "مكان مأهول"
+   },
+   {
+    "language": "ar",
+    "value": "تجمع سكاني"
+   },
+   {
+    "language": "ar",
+    "value": "مستوطنة بشرية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "settlement"
+   },
+   {
+    "language": "en",
+    "value": "inhabited place"
+   },
+   {
+    "language": "en",
+    "value": "human settlements"
+   },
+   {
+    "language": "en",
+    "value": "settlements"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -136,8 +177,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q486972",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مستوطنة"
+  },
   "en": {
    "language": "en",
    "value": "human settlement"

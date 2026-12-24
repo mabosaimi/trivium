@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الرياضات الاحترافية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "pro sports"
+   },
+   {
+    "language": "en",
+    "value": "pro sport"
+   },
+   {
+    "language": "en",
+    "value": "professionalism in sports"
+   },
+   {
+    "language": "en",
+    "value": "professional sports"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -96,8 +121,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1369650",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رياضة احترافية"
+  },
   "en": {
    "language": "en",
    "value": "professional sport"

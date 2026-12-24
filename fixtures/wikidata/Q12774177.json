@@ -1,5 +1,48 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "mechanism of action"
+   },
+   {
+    "language": "en",
+    "value": "way"
+   },
+   {
+    "language": "en",
+    "value": "method"
+   },
+   {
+    "language": "en",
+    "value": "approach"
+   },
+   {
+    "language": "en",
+    "value": "technique"
+   },
+   {
+    "language": "en",
+    "value": "manner"
+   },
+   {
+    "language": "en",
+    "value": "means to an end"
+   },
+   {
+    "language": "en",
+    "value": "mode of operation"
+   },
+   {
+    "language": "en",
+    "value": "how"
+   },
+   {
+    "language": "en",
+    "value": "instrument"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +115,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12774177",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وسيلة لتحقيق غاية"
+  },
   "en": {
    "language": "en",
    "value": "means"

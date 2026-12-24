@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دعابة"
+   },
+   {
+    "language": "ar",
+    "value": "طرفة"
+   },
+   {
+    "language": "ar",
+    "value": "الفكاهة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "humour"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +61,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q60548032",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فكاهة"
+  },
   "en": {
    "language": "en",
    "value": "humor"

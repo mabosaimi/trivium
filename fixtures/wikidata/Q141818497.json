@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "generic argument role"
+   },
+   {
+    "language": "en",
+    "value": "fschema:GenericArgument"
+   },
+   {
+    "language": "en",
+    "value": "vn:GenericArgument"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +36,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141818497",
  "labels": {
   "en": {

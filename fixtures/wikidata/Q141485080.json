@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "quality or non-physical endurant"
+   },
+   {
+    "language": "en",
+    "value": "non-physical endurant or quality"
+   },
+   {
+    "language": "en",
+    "value": "nonphysical endurant"
+   },
+   {
+    "language": "en",
+    "value": "gsoc:Nonphysical_Endurant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +59,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141485080",
  "labels": {
   "en": {

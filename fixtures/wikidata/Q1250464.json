@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "kingdom"
+   },
+   {
+    "language": "en",
+    "value": "kingdom (politics)"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +64,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1250464",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مملكة"
+  },
   "en": {
    "language": "en",
    "value": "realm"

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أسم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "label"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -72,8 +85,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q82799",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اسم"
+  },
   "en": {
    "language": "en",
    "value": "name"

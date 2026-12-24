@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "rigid type sortal"
+   },
+   {
+    "language": "en",
+    "value": "rigid sortal type"
+   },
+   {
+    "language": "en",
+    "value": "sortal rigid type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:RigidSortal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +95,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141444832",
  "labels": {
   "en": {

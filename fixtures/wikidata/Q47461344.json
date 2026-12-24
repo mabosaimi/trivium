@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "creative written work"
+   },
+   {
+    "language": "en",
+    "value": "written delivery"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +51,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q47461344",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل مكتوب"
+  },
   "en": {
    "language": "en",
    "value": "written work"

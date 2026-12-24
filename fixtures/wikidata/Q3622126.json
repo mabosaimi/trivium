@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-physical system"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3622126",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إطار عمل تصوري"
+  },
   "en": {
    "language": "en",
    "value": "conceptual system"

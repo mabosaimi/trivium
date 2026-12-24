@@ -1,5 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "audial visual work"
+   },
+   {
+    "language": "en",
+    "value": "audial visual works"
+   },
+   {
+    "language": "en",
+    "value": "audial-visual work"
+   },
+   {
+    "language": "en",
+    "value": "audial-visual works"
+   },
+   {
+    "language": "en",
+    "value": "work (audio visual)"
+   },
+   {
+    "language": "en",
+    "value": "work (audio-visual)"
+   },
+   {
+    "language": "en",
+    "value": "work (audiovisual)"
+   },
+   {
+    "language": "en",
+    "value": "works (audio visual)"
+   },
+   {
+    "language": "en",
+    "value": "works (audio-visual)"
+   },
+   {
+    "language": "en",
+    "value": "works (audiovisual)"
+   },
+   {
+    "language": "en",
+    "value": "audio visual work"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -89,8 +136,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2431196",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل سمعي بصري"
+  },
   "en": {
    "language": "en",
    "value": "audiovisual work"

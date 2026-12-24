@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "incorporeal property"
+   },
+   {
+    "language": "en",
+    "value": "intangible capital"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,6 +85,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6042535",
  "labels": {
   "en": {

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of human settlement"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +98,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q98966309",
  "labels": {
   "en": {

@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "knowledge type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "coreo:KnowledgeType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +53,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q110403031",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع من المعارف"
+  },
   "en": {
    "language": "en",
    "value": "type of knowledge"

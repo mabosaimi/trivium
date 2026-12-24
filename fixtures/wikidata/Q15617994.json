@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of administrative territorial entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15617994",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تسمية لتقسيم إداري"
+  },
   "en": {
    "language": "en",
    "value": "administrative territorial entity type"

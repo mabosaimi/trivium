@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Italian Republic"
+   },
+   {
+    "language": "en",
+    "value": "Republic of Italy"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "IT"
+   },
+   {
+    "language": "mul",
+    "value": "ITA"
+   },
+   {
+    "language": "mul",
+    "value": "Italia"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -1085,8 +1110,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q38",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إيطاليا"
+  },
   "en": {
    "language": "en",
    "value": "Italy"

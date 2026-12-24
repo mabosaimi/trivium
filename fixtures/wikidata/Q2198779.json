@@ -55,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2198779",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وحدة"
+  },
   "en": {
    "language": "en",
    "value": "unit"

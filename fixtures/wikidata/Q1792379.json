@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "art form"
+   },
+   {
+    "language": "en",
+    "value": "genre of art"
+   },
+   {
+    "language": "en",
+    "value": "arts genre"
+   },
+   {
+    "language": "en",
+    "value": "artwork genre"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1792379",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع فني"
+  },
   "en": {
    "language": "en",
    "value": "art genre"

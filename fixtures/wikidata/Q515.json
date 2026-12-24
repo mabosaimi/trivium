@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "cities"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -123,8 +130,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q515",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مدينة"
+  },
   "en": {
    "language": "en",
    "value": "city"

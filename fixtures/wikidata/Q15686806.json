@@ -1,6 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "سناتور"
+   },
+   {
+    "language": "ar",
+    "value": "عضو في مجلس الشيوخ"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "senators"
+   },
+   {
+    "language": "en",
+    "value": "senatore"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -89,10 +111,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q15686806",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عضو مجلس الشيوخ"
+  },
   "en": {
    "language": "en",
    "value": "senator"

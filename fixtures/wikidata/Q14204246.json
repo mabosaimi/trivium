@@ -1,5 +1,66 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صفحة مشروع"
+   },
+   {
+    "language": "ar",
+    "value": "نطاق 4"
+   },
+   {
+    "language": "ar",
+    "value": "صفحة في \"مشروع:\""
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "project page"
+   },
+   {
+    "language": "en",
+    "value": "ns:4"
+   },
+   {
+    "language": "en",
+    "value": "WM project page"
+   },
+   {
+    "language": "en",
+    "value": "page in \"Project:\""
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia project page"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia namespace"
+   },
+   {
+    "language": "en",
+    "value": "Wikipedia page"
+   },
+   {
+    "language": "en",
+    "value": "Wikivoyage page"
+   },
+   {
+    "language": "en",
+    "value": "Wikimedia page"
+   },
+   {
+    "language": "en",
+    "value": "WMF project"
+   },
+   {
+    "language": "en",
+    "value": "WikiProject page"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,8 +116,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q14204246",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة مشروع ويكيميديا"
+  },
   "en": {
    "language": "en",
    "value": "Wikimedia project page"

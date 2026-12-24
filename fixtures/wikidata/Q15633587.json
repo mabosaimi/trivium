@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "(رئيسي)"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "(main)"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +34,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15633587",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صفحة نطاق رئيسي لميدياويكي"
+  },
   "en": {
    "language": "en",
    "value": "MediaWiki main namespace page"

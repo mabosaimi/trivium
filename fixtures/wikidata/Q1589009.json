@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "private corporation"
+   },
+   {
+    "language": "en",
+    "value": "close corporation"
+   },
+   {
+    "language": "en",
+    "value": "unquoted company"
+   },
+   {
+    "language": "en",
+    "value": "unlisted company"
+   },
+   {
+    "language": "en",
+    "value": "private company"
+   },
+   {
+    "language": "en",
+    "value": "closely held corporation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1589009",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة خاصة"
+  },
   "en": {
    "language": "en",
    "value": "privately held company"

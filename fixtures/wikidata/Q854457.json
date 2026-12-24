@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جملة معقدة"
+   },
+   {
+    "language": "ar",
+    "value": "أنظمة معقدة"
+   },
+   {
+    "language": "ar",
+    "value": "جملة مركبة"
+   },
+   {
+    "language": "ar",
+    "value": "الجمل المركبة"
+   },
+   {
+    "language": "ar",
+    "value": "الجمل المعقدة"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +63,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q854457",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نظام معقد"
+  },
   "en": {
    "language": "en",
    "value": "complex system"

@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المكانة"
+   },
+   {
+    "language": "ar",
+    "value": "المنصب"
+   },
+   {
+    "language": "ar",
+    "value": "مكانة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "office"
+   },
+   {
+    "language": "en",
+    "value": "function"
+   },
+   {
+    "language": "en",
+    "value": "post"
+   },
+   {
+    "language": "en",
+    "value": "officeholder"
+   },
+   {
+    "language": "en",
+    "value": "station"
+   },
+   {
+    "language": "en",
+    "value": "mantle"
+   },
+   {
+    "language": "en",
+    "value": "title"
+   },
+   {
+    "language": "en",
+    "value": "occupational role"
+   },
+   {
+    "language": "en",
+    "value": "occupation role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +93,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4164871",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصب"
+  },
   "en": {
    "language": "en",
    "value": "position"

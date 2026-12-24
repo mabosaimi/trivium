@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "fundamental entities of Wikidata"
+   },
+   {
+    "language": "en",
+    "value": "fundamental entity of Wikidata"
+   },
+   {
+    "language": "en",
+    "value": "fundamental property of Wikidata"
+   },
+   {
+    "language": "en",
+    "value": "fundamental item of Wikidata"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +40,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q115490628",
  "labels": {
   "en": {

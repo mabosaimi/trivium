@@ -147,6 +147,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "نادي كرة قدم إسباني"
+  },
+  "en": {
+   "language": "en",
+   "value": "association football club in Madrid, Spain"
+  }
+ },
  "id": "Q8682",
  "labels": {
   "ar": {

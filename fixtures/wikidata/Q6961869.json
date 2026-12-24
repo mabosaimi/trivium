@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "اتفاق تعييني"
+   },
+   {
+    "language": "ar",
+    "value": "اتفاق نعتي"
+   },
+   {
+    "language": "ar",
+    "value": "اتفاق ندائي"
+   },
+   {
+    "language": "ar",
+    "value": "اتفاق اصطلاحي"
+   },
+   {
+    "language": "ar",
+    "value": "اتفاق اسمي"
+   },
+   {
+    "language": "ar",
+    "value": "إطلاق تسمية"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +48,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6961869",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اتفاق تسمية"
+  },
   "en": {
    "language": "en",
    "value": "naming convention"

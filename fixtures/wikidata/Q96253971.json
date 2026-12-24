@@ -1,5 +1,48 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نوع خواص"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "moment type"
+   },
+   {
+    "language": "en",
+    "value": "type of moment"
+   },
+   {
+    "language": "en",
+    "value": "type of aspect"
+   },
+   {
+    "language": "en",
+    "value": "aspect type"
+   },
+   {
+    "language": "en",
+    "value": "type of trope"
+   },
+   {
+    "language": "en",
+    "value": "trope type"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:MomentType"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:TropeType"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +100,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q96253971",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع خاصية"
+  },
   "en": {
    "language": "en",
    "value": "type of property"

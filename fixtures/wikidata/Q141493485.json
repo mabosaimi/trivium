@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "quality or endurant or abstract"
+   },
+   {
+    "language": "en",
+    "value": "abstract or quality or endurant"
+   },
+   {
+    "language": "en",
+    "value": "abstract or endurant or quality"
+   },
+   {
+    "language": "en",
+    "value": "endurant or quality or abstract"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gsoc:Endurant"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Continuant"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +69,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141493485",
  "labels": {
   "en": {

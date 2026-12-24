@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2915819",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمال الياقات الوردية"
+  },
   "en": {
    "language": "en",
    "value": "pink-collar worker"

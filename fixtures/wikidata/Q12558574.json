@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منظور"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "perspective"
+   },
+   {
+    "language": "en",
+    "value": "point of view (philosophy)"
+   },
+   {
+    "language": "en",
+    "value": "POV"
+   },
+   {
+    "language": "en",
+    "value": "point of observation"
+   },
+   {
+    "language": "en",
+    "value": "position"
+   },
+   {
+    "language": "en",
+    "value": "viewpoint"
+   },
+   {
+    "language": "en",
+    "value": "standpoint"
+   },
+   {
+    "language": "en",
+    "value": "view"
+   },
+   {
+    "language": "en",
+    "value": "outlook"
+   },
+   {
+    "language": "en",
+    "value": "Attitude"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +87,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q12558574",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وجهة نظر"
+  },
   "en": {
    "language": "en",
    "value": "point of view"

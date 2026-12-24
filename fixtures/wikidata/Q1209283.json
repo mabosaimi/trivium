@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الإعلام الإلكتروني"
+   },
+   {
+    "language": "ar",
+    "value": "اعلام الكتروني"
+   },
+   {
+    "language": "ar",
+    "value": "وسائط إلكترونية"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1209283",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إعلام إلكتروني"
+  },
   "en": {
    "language": "en",
    "value": "electronic media"

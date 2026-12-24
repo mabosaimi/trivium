@@ -1,6 +1,52 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "حِرفي حاسوب"
+   },
+   {
+    "language": "ar",
+    "value": "محترف كمبيوتر"
+   },
+   {
+    "language": "ar",
+    "value": "مختص حاسوب"
+   },
+   {
+    "language": "ar",
+    "value": "مختص كمبيوتر"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "technology professional"
+   },
+   {
+    "language": "en",
+    "value": "IT profession"
+   },
+   {
+    "language": "en",
+    "value": "IT specialist"
+   },
+   {
+    "language": "en",
+    "value": "computer professional"
+   },
+   {
+    "language": "en",
+    "value": "IT professional"
+   },
+   {
+    "language": "en",
+    "value": "computer-related occupation"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -38,10 +84,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q5157565",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "محترف حاسوب"
+  },
   "en": {
    "language": "en",
    "value": "technology specialist"

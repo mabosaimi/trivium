@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "programming format"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +28,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q589183",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شكل الراديو"
+  },
   "en": {
    "language": "en",
    "value": "radio format"

@@ -55,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q369729",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منظمة رسمية"
+  },
   "en": {
    "language": "en",
    "value": "formal organization"

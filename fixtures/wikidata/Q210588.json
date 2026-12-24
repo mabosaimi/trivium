@@ -1,5 +1,28 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "umbrella title"
+   },
+   {
+    "language": "en",
+    "value": "global term"
+   },
+   {
+    "language": "en",
+    "value": "collective term"
+   },
+   {
+    "language": "en",
+    "value": "comprehensive term"
+   },
+   {
+    "language": "en",
+    "value": "blanket term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,8 +80,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q210588",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح عام"
+  },
   "en": {
    "language": "en",
    "value": "umbrella term"

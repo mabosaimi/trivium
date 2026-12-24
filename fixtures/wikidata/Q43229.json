@@ -1,5 +1,62 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "organisation"
+   },
+   {
+    "language": "en",
+    "value": "organizations"
+   },
+   {
+    "language": "en",
+    "value": "organisations"
+   },
+   {
+    "language": "en",
+    "value": "institution"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "foaf:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "schema:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "gmeow:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "org:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "wco:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "sumo:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "mikro:ORGANIZATION"
+   },
+   {
+    "language": "mul",
+    "value": "sz:Organization"
+   },
+   {
+    "language": "mul",
+    "value": "dbo:Organization"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -174,8 +231,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q43229",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منظمة"
+  },
   "en": {
    "language": "en",
    "value": "organization"

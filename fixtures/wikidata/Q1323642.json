@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الدول العابرة للقارات"
+   },
+   {
+    "language": "ar",
+    "value": "قائمة: دول عابرة للقارات"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "intercontinental state"
+   },
+   {
+    "language": "en",
+    "value": "transcontinental state"
+   },
+   {
+    "language": "en",
+    "value": "bicontinental country"
+   },
+   {
+    "language": "en",
+    "value": "intercontinental country"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1323642",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دول عابرة للقارات"
+  },
   "en": {
    "language": "en",
    "value": "transcontinental country"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "social groups"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q874405",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة اجتماعية"
+  },
   "en": {
    "language": "en",
    "value": "social group"

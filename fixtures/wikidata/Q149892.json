@@ -55,6 +55,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "جنس من الثدييات"
+  },
+  "en": {
+   "language": "en",
+   "value": "genus of mammals, including domestic dogs"
+  }
+ },
  "id": "Q149892",
  "labels": {
   "ar": {

@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "قصه"
+   },
+   {
+    "language": "ar",
+    "value": "القصة"
+   },
+   {
+    "language": "ar",
+    "value": "الأدب القصصي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "story"
+   },
+   {
+    "language": "en",
+    "value": "tale"
+   },
+   {
+    "language": "en",
+    "value": "narrative work"
+   },
+   {
+    "language": "en",
+    "value": "work of narration"
+   },
+   {
+    "language": "en",
+    "value": "narrative writing"
+   },
+   {
+    "language": "en",
+    "value": "narration"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -89,8 +130,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1318295",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "قصة"
+  },
   "en": {
    "language": "en",
    "value": "narrative"

@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-ionising radiation"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +28,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q596860",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إشعاع غير مؤين"
+  },
   "en": {
    "language": "en",
    "value": "non-ionizing radiation"

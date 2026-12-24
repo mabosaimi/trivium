@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "substance sortal"
+   },
+   {
+    "language": "en",
+    "value": "substance sortal universal"
+   },
+   {
+    "language": "en",
+    "value": "rigid substance sortal universal"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:SubstanceSortal"
+   },
+   {
+    "language": "mul",
+    "value": "ufo:RigidSortalUniversal"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +82,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142320397",
  "labels": {
   "en": {

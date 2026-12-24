@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "gum:SimpleThing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +64,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141445610",
  "labels": {
   "en": {

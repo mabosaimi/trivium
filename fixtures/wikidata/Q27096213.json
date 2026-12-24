@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "geographical entity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +28,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q27096213",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كيان جغرافي"
+  },
   "en": {
    "language": "en",
    "value": "geographic entity"

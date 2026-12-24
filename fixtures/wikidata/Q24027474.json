@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "metametametaclass"
+   },
+   {
+    "language": "en",
+    "value": "third-order metaclass"
+   },
+   {
+    "language": "en",
+    "value": "3rd-order metaclass"
+   },
+   {
+    "language": "en",
+    "value": "4th-order class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +93,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q24027474",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صنف الترتيب الرابع"
+  },
   "en": {
    "language": "en",
    "value": "fourth-order class"

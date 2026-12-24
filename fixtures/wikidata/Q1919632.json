@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "melodrama film"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1919632",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فيلم ميلودراما"
+  },
   "en": {
    "language": "en",
    "value": "melodrama"

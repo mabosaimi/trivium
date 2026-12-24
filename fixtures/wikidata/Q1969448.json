@@ -1,5 +1,46 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مصطلحات"
+   },
+   {
+    "language": "ar",
+    "value": "مصطلح شامل"
+   },
+   {
+    "language": "ar",
+    "value": "المصطلح"
+   },
+   {
+    "language": "ar",
+    "value": "الاصطلاح"
+   },
+   {
+    "language": "ar",
+    "value": "الإصطلاح"
+   },
+   {
+    "language": "ar",
+    "value": "إصطلاح"
+   },
+   {
+    "language": "ar",
+    "value": "اصطلاحات"
+   },
+   {
+    "language": "ar",
+    "value": "اصطلاح"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "broad term"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +79,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1969448",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصطلح"
+  },
   "en": {
    "language": "en",
    "value": "term"

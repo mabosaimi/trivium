@@ -1,5 +1,62 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "relative identity"
+   },
+   {
+    "language": "en",
+    "value": "relative item"
+   },
+   {
+    "language": "en",
+    "value": "relative entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "bfo:Role"
+   },
+   {
+    "language": "mul",
+    "value": "yamato:Role"
+   },
+   {
+    "language": "mul",
+    "value": "sio:Role"
+   },
+   {
+    "language": "mul",
+    "value": "lis14:Role"
+   },
+   {
+    "language": "mul",
+    "value": "sulo:Role"
+   },
+   {
+    "language": "mul",
+    "value": "snap#Role"
+   },
+   {
+    "language": "mul",
+    "value": "snap:Role"
+   },
+   {
+    "language": "mul",
+    "value": "ao:Role"
+   },
+   {
+    "language": "mul",
+    "value": "rfm:Role"
+   },
+   {
+    "language": "mul",
+    "value": "btl2:Role"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -142,8 +199,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4897819",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دور"
+  },
   "en": {
    "language": "en",
    "value": "role"

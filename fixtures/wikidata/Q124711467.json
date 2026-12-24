@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "bfo:ImmaterialEntity"
+   },
+   {
+    "language": "en",
+    "value": "immaterial"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +68,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q124711467",
  "labels": {
   "en": {

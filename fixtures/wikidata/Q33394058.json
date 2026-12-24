@@ -16,6 +16,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -53,10 +54,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q33394058",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عامل يدوي"
+  },
   "en": {
    "language": "en",
    "value": "manual worker"

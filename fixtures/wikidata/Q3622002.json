@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q3622002",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منطقة جغرافية"
+  },
   "en": {
    "language": "en",
    "value": "geographical area"

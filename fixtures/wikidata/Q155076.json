@@ -1,5 +1,58 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شخص معنوي"
+   },
+   {
+    "language": "ar",
+    "value": "الشخص المعنوي"
+   },
+   {
+    "language": "ar",
+    "value": "الشخص الاعتباري"
+   },
+   {
+    "language": "ar",
+    "value": "الشخص الإعتباري"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "artificial person"
+   },
+   {
+    "language": "en",
+    "value": "juridic person"
+   },
+   {
+    "language": "en",
+    "value": "juristic person"
+   },
+   {
+    "language": "en",
+    "value": "fictitious person"
+   },
+   {
+    "language": "en",
+    "value": "corporate person"
+   },
+   {
+    "language": "en",
+    "value": "corporate entity"
+   },
+   {
+    "language": "en",
+    "value": "corporate body"
+   },
+   {
+    "language": "en",
+    "value": "corporative body"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -125,8 +178,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q155076",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخص اعتباري"
+  },
   "en": {
    "language": "en",
    "value": "juridical person"

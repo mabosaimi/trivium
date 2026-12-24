@@ -40,8 +40,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289423",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وكلاء ووسطاء البيع والشراء"
+  },
   "en": {
    "language": "en",
    "value": "sales and purchasing agents and brokers"

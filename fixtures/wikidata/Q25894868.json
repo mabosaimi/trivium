@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "environment type"
+   },
+   {
+    "language": "en",
+    "value": "place or environment type"
+   },
+   {
+    "language": "en",
+    "value": "place type"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +55,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q25894868",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نوع المكان"
+  },
   "en": {
    "language": "en",
    "value": "type of environment"

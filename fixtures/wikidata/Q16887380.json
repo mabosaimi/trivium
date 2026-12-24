@@ -1,5 +1,74 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مجموعة عناصر"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "group of"
+   },
+   {
+    "language": "en",
+    "value": "group of objects"
+   },
+   {
+    "language": "en",
+    "value": "grouping"
+   },
+   {
+    "language": "en",
+    "value": "object grouping"
+   },
+   {
+    "language": "en",
+    "value": "object group"
+   },
+   {
+    "language": "en",
+    "value": "collection"
+   },
+   {
+    "language": "en",
+    "value": "lineup"
+   },
+   {
+    "language": "en",
+    "value": "branch"
+   },
+   {
+    "language": "en",
+    "value": "group of things"
+   },
+   {
+    "language": "en",
+    "value": "group of entities"
+   },
+   {
+    "language": "en",
+    "value": "thing grouping"
+   },
+   {
+    "language": "en",
+    "value": "thing group"
+   },
+   {
+    "language": "en",
+    "value": "entity grouping"
+   },
+   {
+    "language": "en",
+    "value": "entity group"
+   },
+   {
+    "language": "en",
+    "value": "group of individual things"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +90,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16887380",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة"
+  },
   "en": {
    "language": "en",
    "value": "group"

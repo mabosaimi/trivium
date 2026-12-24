@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "أفكار"
+   },
+   {
+    "language": "ar",
+    "value": "فكره"
+   },
+   {
+    "language": "ar",
+    "value": "الأفكار"
+   },
+   {
+    "language": "ar",
+    "value": "افكار"
+   },
+   {
+    "language": "ar",
+    "value": "الفكرة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "ideas"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +84,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q131841",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "فكرة"
+  },
   "en": {
    "language": "en",
    "value": "idea"

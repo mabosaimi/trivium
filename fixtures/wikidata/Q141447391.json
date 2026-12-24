@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "nonconscious thing"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "gum:NonConsciousThing"
+   },
+   {
+    "language": "mul",
+    "value": "um89:NonconsciousThing"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +57,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141447391",
  "labels": {
   "en": {

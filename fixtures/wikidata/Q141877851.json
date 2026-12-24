@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "proposition"
+   },
+   {
+    "language": "en",
+    "value": "proposition (SUMO)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sumo:Proposition"
+   },
+   {
+    "language": "mul",
+    "value": "dol:Proposition"
+   },
+   {
+    "language": "mul",
+    "value": "smartsumo:Proposition"
+   },
+   {
+    "language": "mul",
+    "value": "xwkont-core:Proposition"
+   },
+   {
+    "language": "mul",
+    "value": "sowa:Proposition"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -55,6 +88,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141877851",
  "labels": {
   "en": {

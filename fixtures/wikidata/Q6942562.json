@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "performance of music"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -53,8 +60,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6942562",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عرض موسيقي"
+  },
   "en": {
    "language": "en",
    "value": "musical performance"

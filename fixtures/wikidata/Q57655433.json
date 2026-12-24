@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "type of business entity in the United Kingdom"
+   },
+   {
+    "language": "en",
+    "value": "type of business entity in the UK"
+   },
+   {
+    "language": "en",
+    "value": "type of business entity (UK)"
+   },
+   {
+    "language": "en",
+    "value": "legal business in the UK"
+   },
+   {
+    "language": "en",
+    "value": "legal form in the UK"
+   },
+   {
+    "language": "en",
+    "value": "legal form (UK)"
+   },
+   {
+    "language": "en",
+    "value": "type of legal entity (UK)"
+   },
+   {
+    "language": "en",
+    "value": "type of business entity (United Kingdom)"
+   },
+   {
+    "language": "en",
+    "value": "legal business in the United Kingdom"
+   },
+   {
+    "language": "en",
+    "value": "legal form in the United Kingdom"
+   },
+   {
+    "language": "en",
+    "value": "legal form (United Kingdom)"
+   },
+   {
+    "language": "en",
+    "value": "type of legal entity (United Kingdom)"
+   },
+   {
+    "language": "en",
+    "value": "type of legal entity in the United Kingdom"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +93,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q57655433",
  "labels": {
   "en": {

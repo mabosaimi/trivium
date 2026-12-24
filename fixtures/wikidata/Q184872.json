@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نشاط وقت الفراغ"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "recreational activity"
+   },
+   {
+    "language": "en",
+    "value": "leisure activity"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -85,8 +102,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q184872",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نشاط ترفيهي"
+  },
   "en": {
    "language": "en",
    "value": "recreation"

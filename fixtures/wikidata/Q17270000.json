@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "نادي كرة قدم"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +28,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q17270000",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "نادي رياضات كرة قدم"
+  },
   "en": {
    "language": "en",
    "value": "football club"

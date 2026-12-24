@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الحوسبة السحابية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "cloud platform"
+   },
+   {
+    "language": "en",
+    "value": "cloud"
+   },
+   {
+    "language": "en",
+    "value": "utility computing"
+   },
+   {
+    "language": "en",
+    "value": "network cloud"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -70,8 +95,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q483639",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حوسبة سحابية"
+  },
   "en": {
    "language": "en",
    "value": "cloud computing"

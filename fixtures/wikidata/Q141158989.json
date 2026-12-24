@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "dependent part"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "dol:Relevant-part"
+   },
+   {
+    "language": "mul",
+    "value": "supplements:DependentPart"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +57,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141158989",
  "labels": {
   "en": {

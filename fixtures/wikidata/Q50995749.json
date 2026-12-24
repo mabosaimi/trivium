@@ -1,6 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sports personality"
+   },
+   {
+    "language": "en",
+    "value": "sports figure"
+   },
+   {
+    "language": "en",
+    "value": "sportsman"
+   },
+   {
+    "language": "en",
+    "value": "sportswoman"
+   }
+  ]
+ },
  "claims": {
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -38,10 +58,16 @@
     "rank": "normal",
     "type": "statement"
    }
-  ]
+  ],
+  "P3321": []
  },
+ "descriptions": {},
  "id": "Q50995749",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخصية رياضية"
+  },
   "en": {
    "language": "en",
    "value": "sportsperson"

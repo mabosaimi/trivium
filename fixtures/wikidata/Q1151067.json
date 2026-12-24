@@ -1,5 +1,40 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "instruction"
+   },
+   {
+    "language": "en",
+    "value": "guideline"
+   },
+   {
+    "language": "en",
+    "value": "regulation"
+   },
+   {
+    "language": "en",
+    "value": "law"
+   },
+   {
+    "language": "en",
+    "value": "human-made rule"
+   },
+   {
+    "language": "en",
+    "value": "rules"
+   },
+   {
+    "language": "en",
+    "value": "requirement"
+   },
+   {
+    "language": "en",
+    "value": "prescription"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1151067",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "قاعدة"
+  },
   "en": {
    "language": "en",
    "value": "rule"

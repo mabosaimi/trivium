@@ -74,8 +74,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q108289382",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مهندسو تكنولوجيا الكهرباء"
+  },
   "en": {
    "language": "en",
    "value": "electrotechnology engineers"

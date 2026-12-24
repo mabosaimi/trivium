@@ -83,6 +83,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "مسلسل تلفزيوني سعودي"
+  },
+  "en": {
+   "language": "en",
+   "value": "Saudi Arabian satirical comedy"
+  }
+ },
  "id": "Q7687159",
  "labels": {
   "ar": {

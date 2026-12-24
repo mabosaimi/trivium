@@ -1,5 +1,60 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "لاليغا"
+   },
+   {
+    "language": "ar",
+    "value": "الليغا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Spanish LaLiga"
+   },
+   {
+    "language": "en",
+    "value": "Spanish Football League"
+   },
+   {
+    "language": "en",
+    "value": "LaLiga of Spain"
+   },
+   {
+    "language": "en",
+    "value": "LL"
+   },
+   {
+    "language": "en",
+    "value": "La Liga Spain"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "LaLiga EA Sports"
+   },
+   {
+    "language": "mul",
+    "value": "La Liga EA Sports"
+   },
+   {
+    "language": "mul",
+    "value": "LaLiga Santander"
+   },
+   {
+    "language": "mul",
+    "value": "La Liga Santander"
+   },
+   {
+    "language": "mul",
+    "value": "LaLiga"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -76,8 +131,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q324867",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الإسباني"
+  },
   "en": {
    "language": "en",
    "value": "La Liga"

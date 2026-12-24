@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "التخصص الأكاديمي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "main speciality of study"
+   },
+   {
+    "language": "en",
+    "value": "main field of study"
+   },
+   {
+    "language": "en",
+    "value": "speciality of study"
+   },
+   {
+    "language": "en",
+    "value": "field of study"
+   },
+   {
+    "language": "en",
+    "value": "main discipline"
+   },
+   {
+    "language": "en",
+    "value": "major discipline"
+   },
+   {
+    "language": "en",
+    "value": "university discipline"
+   },
+   {
+    "language": "en",
+    "value": "major concentration"
+   },
+   {
+    "language": "en",
+    "value": "major"
+   },
+   {
+    "language": "en",
+    "value": "university major"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,8 +70,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q4671286",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تخصص أكاديمي"
+  },
   "en": {
    "language": "en",
    "value": "academic major"

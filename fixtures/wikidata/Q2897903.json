@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "commodities"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2897903",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "بضائع وخدمات"
+  },
   "en": {
    "language": "en",
    "value": "goods and services"

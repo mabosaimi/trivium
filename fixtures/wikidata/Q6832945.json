@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "Ltd company"
+   },
+   {
+    "language": "en",
+    "value": "private limited company (UK)"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Ltd"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -127,8 +144,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q6832945",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شركة التوصية بالأسهم"
+  },
   "en": {
    "language": "en",
    "value": "private company limited by shares"

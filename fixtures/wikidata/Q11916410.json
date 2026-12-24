@@ -1,5 +1,18 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "class"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sumo:Class"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,6 +51,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11916410",
  "labels": {
   "en": {

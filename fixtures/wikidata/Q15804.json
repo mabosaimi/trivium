@@ -1,5 +1,94 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "السيري آ"
+   },
+   {
+    "language": "ar",
+    "value": "سيري آ"
+   },
+   {
+    "language": "ar",
+    "value": "الكالتشيو"
+   },
+   {
+    "language": "ar",
+    "value": "كالتشيو"
+   },
+   {
+    "language": "ar",
+    "value": "دوري السيري آ"
+   },
+   {
+    "language": "ar",
+    "value": "دوري الكالتشيو"
+   },
+   {
+    "language": "ar",
+    "value": "دوري إيطاليا"
+   },
+   {
+    "language": "ar",
+    "value": "جنة كرة القدم"
+   },
+   {
+    "language": "ar",
+    "value": "السيري أ"
+   },
+   {
+    "language": "ar",
+    "value": "سيري أ"
+   },
+   {
+    "language": "ar",
+    "value": "السيري A"
+   },
+   {
+    "language": "ar",
+    "value": "سيري A"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Serie A League"
+   },
+   {
+    "language": "en",
+    "value": "Italian League"
+   },
+   {
+    "language": "en",
+    "value": "Italian Serie A"
+   },
+   {
+    "language": "en",
+    "value": "Italian Football League"
+   },
+   {
+    "language": "en",
+    "value": "Italy Football League"
+   },
+   {
+    "language": "en",
+    "value": "The Serie A"
+   },
+   {
+    "language": "en",
+    "value": "SerieA"
+   },
+   {
+    "language": "en",
+    "value": "The A"
+   },
+   {
+    "language": "en",
+    "value": "Serie A TIM"
+   }
+  ]
+ },
  "claims": {
   "P17": [
    {
@@ -125,8 +214,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15804",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الدوري الإيطالي"
+  },
   "mul": {
    "language": "mul",
    "value": "Serie A"

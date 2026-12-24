@@ -1,5 +1,36 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الاسم"
+   },
+   {
+    "language": "ar",
+    "value": "إسم"
+   },
+   {
+    "language": "ar",
+    "value": "الإسم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "substantive"
+   },
+   {
+    "language": "en",
+    "value": "common noun"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "n."
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,8 +71,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1084",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "اسم"
+  },
   "en": {
    "language": "en",
    "value": "noun"

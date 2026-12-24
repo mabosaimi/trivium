@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "professional sports league organization"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -74,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q15991290",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دوري رياضي محترف"
+  },
   "en": {
    "language": "en",
    "value": "professional sports league"

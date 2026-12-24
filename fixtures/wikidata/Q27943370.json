@@ -16,6 +16,7 @@
     "type": "statement"
    }
   ],
+  "P2521": [],
   "P279": [
    {
     "mainsnak": {
@@ -72,8 +73,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q27943370",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شخص موضة"
+  },
   "en": {
    "language": "en",
    "value": "fashion person"

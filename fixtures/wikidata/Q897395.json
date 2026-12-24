@@ -1,5 +1,24 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "board of directors"
+   },
+   {
+    "language": "en",
+    "value": "directorate"
+   },
+   {
+    "language": "en",
+    "value": "Vorstand"
+   },
+   {
+    "language": "en",
+    "value": "governance body"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -40,6 +59,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q897395",
  "labels": {
   "en": {

@@ -1,5 +1,20 @@
 {
- "aliases": {},
+ "aliases": {
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:ThingPlayingSomeRole"
+   },
+   {
+    "language": "mul",
+    "value": "pair:PairEntity"
+   },
+   {
+    "language": "mul",
+    "value": "sem:Core"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +36,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q142174221",
  "labels": {
   "en": {

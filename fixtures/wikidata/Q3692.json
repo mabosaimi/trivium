@@ -276,6 +276,16 @@
    }
   ]
  },
+ "descriptions": {
+  "ar": {
+   "language": "ar",
+   "value": "عاصمة المملكة العربية السعودية"
+  },
+  "en": {
+   "language": "en",
+   "value": "capital and largest city of Saudi Arabia"
+  }
+ },
  "id": "Q3692",
  "labels": {
   "ar": {

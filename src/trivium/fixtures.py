@@ -10,6 +10,7 @@ PARTS = {
     "info": ("lastrevid", "modified"),
     "labels": ("labels",),
     "aliases": ("aliases",),
+    "descriptions": ("descriptions",),
     "claims": ("claims",),
 }
 
@@ -48,7 +49,7 @@ class FixtureTransport(httpx.BaseTransport):
                 # An ID the sample lacks fails the whole request, as an ID that cannot be an item's does live.
                 return {"error": {"code": "no-such-entity", "info": f"no item {qid}", "id": qid}}
             entity = {name: value for name, value in json.loads(path.read_bytes()).items() if name in kept}
-            for part in ("labels", "aliases"):
+            for part in ("labels", "aliases", "descriptions"):
                 if languages is not None and part in entity:
                     entity[part] = {lang: found for lang, found in entity[part].items() if lang in languages}
             entities[qid] = entity

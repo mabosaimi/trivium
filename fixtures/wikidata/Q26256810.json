@@ -1,5 +1,48 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "issue"
+   },
+   {
+    "language": "en",
+    "value": "subject"
+   },
+   {
+    "language": "en",
+    "value": "theme"
+   },
+   {
+    "language": "en",
+    "value": "topic of a work"
+   },
+   {
+    "language": "en",
+    "value": "subject matter of a work"
+   },
+   {
+    "language": "en",
+    "value": "matter"
+   },
+   {
+    "language": "en",
+    "value": "main subject"
+   },
+   {
+    "language": "en",
+    "value": "main topic"
+   },
+   {
+    "language": "en",
+    "value": "subject matter"
+   },
+   {
+    "language": "en",
+    "value": "gum:SubjectMatter"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +81,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q26256810",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "موضوع"
+  },
   "en": {
    "language": "en",
    "value": "topic"

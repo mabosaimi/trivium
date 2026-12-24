@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "التضاريس"
+   },
+   {
+    "language": "ar",
+    "value": "تضريس الأرض"
+   },
+   {
+    "language": "ar",
+    "value": "شكل السطح"
+   },
+   {
+    "language": "ar",
+    "value": "تضريس"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "geographic feature"
+   },
+   {
+    "language": "en",
+    "value": "land form"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -128,8 +157,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q271669",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "شكل الأرض"
+  },
   "en": {
    "language": "en",
    "value": "landform"

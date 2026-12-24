@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "دوله قوميه"
+   },
+   {
+    "language": "ar",
+    "value": "الدولة الأمة"
+   },
+   {
+    "language": "ar",
+    "value": "دولة امة"
+   },
+   {
+    "language": "ar",
+    "value": "الدولة الامة"
+   },
+   {
+    "language": "ar",
+    "value": "دولة أمة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "national state"
+   },
+   {
+    "language": "en",
+    "value": "nation-state"
+   },
+   {
+    "language": "en",
+    "value": "nationstate"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -55,8 +92,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q179671",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "دولة قومية"
+  },
   "en": {
    "language": "en",
    "value": "nation state"

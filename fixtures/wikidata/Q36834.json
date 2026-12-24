@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "ملحنة"
+   },
+   {
+    "language": "ar",
+    "value": "التلحين"
+   },
+   {
+    "language": "ar",
+    "value": "موسيقار"
+   },
+   {
+    "language": "ar",
+    "value": "مؤلف موسيقي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "music composer"
+   },
+   {
+    "language": "en",
+    "value": "music by"
+   },
+   {
+    "language": "en",
+    "value": "composed by"
+   },
+   {
+    "language": "en",
+    "value": "music composed by"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -10,6 +47,24 @@
       "value": "Beethoven.jpg"
      },
      "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P2521": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "ملحنة"
+      }
+     },
+     "property": "P2521",
      "snaktype": "value"
     },
     "rank": "normal",
@@ -104,10 +159,33 @@
     "rank": "normal",
     "type": "statement"
    }
+  ],
+  "P3321": [
+   {
+    "mainsnak": {
+     "datatype": "monolingualtext",
+     "datavalue": {
+      "type": "monolingualtext",
+      "value": {
+       "language": "ar",
+       "text": "ملحن"
+      }
+     },
+     "property": "P3321",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
   ]
  },
+ "descriptions": {},
  "id": "Q36834",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ملحن"
+  },
   "en": {
    "language": "en",
    "value": "composer"

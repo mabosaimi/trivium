@@ -1,5 +1,12 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "sports"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -119,8 +126,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q349",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "رياضة"
+  },
   "en": {
    "language": "en",
    "value": "sport"

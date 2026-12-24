@@ -1,5 +1,26 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "شغل"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "labor"
+   },
+   {
+    "language": "en",
+    "value": "labour"
+   },
+   {
+    "language": "en",
+    "value": "work (human activity)"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +93,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q268378",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عمل"
+  },
   "en": {
    "language": "en",
    "value": "work"

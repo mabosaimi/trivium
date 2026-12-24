@@ -1,5 +1,54 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "intentional act"
+   },
+   {
+    "language": "en",
+    "value": "action"
+   },
+   {
+    "language": "en",
+    "value": "activity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ufo:Action"
+   },
+   {
+    "language": "mul",
+    "value": "gfo:Action"
+   },
+   {
+    "language": "mul",
+    "value": "yamato:Action"
+   },
+   {
+    "language": "mul",
+    "value": "bu:Action"
+   },
+   {
+    "language": "mul",
+    "value": "dul:Action"
+   },
+   {
+    "language": "mul",
+    "value": "hacid:Action"
+   },
+   {
+    "language": "mul",
+    "value": "crm:E7_Activity"
+   },
+   {
+    "language": "mul",
+    "value": "ecrm:E7_Activity"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -91,6 +140,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141344358",
  "labels": {
   "en": {

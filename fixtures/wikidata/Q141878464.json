@@ -1,5 +1,38 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "binary predicate"
+   },
+   {
+    "language": "en",
+    "value": "type of binary predicate"
+   },
+   {
+    "language": "en",
+    "value": "binary predicate type"
+   },
+   {
+    "language": "en",
+    "value": "object predicate"
+   },
+   {
+    "language": "en",
+    "value": "extensional representation predicate"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "sumo:BinaryPredicate"
+   },
+   {
+    "language": "mul",
+    "value": "kko:ObjectPredicate"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -57,6 +90,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141878464",
  "labels": {
   "en": {

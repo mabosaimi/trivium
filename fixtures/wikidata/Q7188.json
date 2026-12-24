@@ -1,5 +1,50 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الحكومات"
+   },
+   {
+    "language": "ar",
+    "value": "الحكومة"
+   },
+   {
+    "language": "ar",
+    "value": "حكومية"
+   },
+   {
+    "language": "ar",
+    "value": "حكومه"
+   },
+   {
+    "language": "ar",
+    "value": "أشكال الحكومات"
+   },
+   {
+    "language": "ar",
+    "value": "حكومي"
+   },
+   {
+    "language": "ar",
+    "value": "الحكومي"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "gov"
+   },
+   {
+    "language": "en",
+    "value": "govt."
+   },
+   {
+    "language": "en",
+    "value": "gvmnt"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +117,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q7188",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حكومة"
+  },
   "en": {
    "language": "en",
    "value": "government"

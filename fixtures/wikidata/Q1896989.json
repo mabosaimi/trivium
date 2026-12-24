@@ -21,8 +21,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q1896989",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "خاضع للقانون الدولي"
+  },
   "en": {
    "language": "en",
    "value": "subject of international law"

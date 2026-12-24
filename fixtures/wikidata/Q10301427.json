@@ -1,5 +1,30 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صور متحركة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "moving images"
+   },
+   {
+    "language": "en",
+    "value": "moving image work"
+   },
+   {
+    "language": "en",
+    "value": "video"
+   },
+   {
+    "language": "en",
+    "value": "motion picture"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +63,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q10301427",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "صورة متحركة"
+  },
   "en": {
    "language": "en",
    "value": "moving image"

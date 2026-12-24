@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "المفهوم"
+   },
+   {
+    "language": "ar",
+    "value": "المفاهيم"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -123,8 +134,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q151885",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مفهوم"
+  },
   "en": {
    "language": "en",
    "value": "concept"

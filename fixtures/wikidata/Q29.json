@@ -1,5 +1,32 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مملكة إسبانيا"
+   },
+   {
+    "language": "ar",
+    "value": "اسبانيا"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Kingdom of Spain"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ES"
+   },
+   {
+    "language": "mul",
+    "value": "ESP"
+   }
+  ]
+ },
  "claims": {
   "P1082": [
    {
@@ -1100,8 +1127,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q29",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "إسبانيا"
+  },
   "en": {
    "language": "en",
    "value": "Spain"

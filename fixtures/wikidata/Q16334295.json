@@ -1,5 +1,42 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جماعة بشرية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "multiple humans"
+   },
+   {
+    "language": "en",
+    "value": "human group"
+   },
+   {
+    "language": "en",
+    "value": "group of people"
+   },
+   {
+    "language": "en",
+    "value": "group of persons"
+   },
+   {
+    "language": "en",
+    "value": "multiple people"
+   },
+   {
+    "language": "en",
+    "value": "multiple persons"
+   },
+   {
+    "language": "en",
+    "value": "humans"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -72,8 +109,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q16334295",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مجموعة بشرية"
+  },
   "en": {
    "language": "en",
    "value": "group of humans"

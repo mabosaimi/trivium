@@ -1,5 +1,22 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "مجال دراسة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "field of education"
+   },
+   {
+    "language": "en",
+    "value": "area of study"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -36,8 +53,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q2267705",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "حقل دراسة"
+  },
   "en": {
    "language": "en",
    "value": "field of study"

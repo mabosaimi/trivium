@@ -1,5 +1,44 @@
 {
- "aliases": {},
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "معرف"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "ID"
+   },
+   {
+    "language": "en",
+    "value": "ID code"
+   },
+   {
+    "language": "en",
+    "value": "minimal information unit"
+   },
+   {
+    "language": "en",
+    "value": "reality encoding"
+   },
+   {
+    "language": "en",
+    "value": "representation"
+   },
+   {
+    "language": "en",
+    "value": "code"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "ID"
+   }
+  ]
+ },
  "claims": {
   "P18": [
    {
@@ -191,8 +230,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q853614",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مُعرّف"
+  },
   "en": {
    "language": "en",
    "value": "identifier"

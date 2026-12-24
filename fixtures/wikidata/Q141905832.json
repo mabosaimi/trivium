@@ -1,5 +1,34 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "non-event non-property"
+   },
+   {
+    "language": "en",
+    "value": "object"
+   },
+   {
+    "language": "en",
+    "value": "entity"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "pm:Entity"
+   },
+   {
+    "language": "mul",
+    "value": "sulo:Object"
+   },
+   {
+    "language": "mul",
+    "value": "mikro:OBJECT"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -21,6 +50,7 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q141905832",
  "labels": {
   "en": {

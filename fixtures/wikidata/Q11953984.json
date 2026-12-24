@@ -1,5 +1,16 @@
 {
- "aliases": {},
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "language unit"
+   },
+   {
+    "language": "en",
+    "value": "unit of language"
+   }
+  ]
+ },
  "claims": {
   "P279": [
    {
@@ -38,8 +49,13 @@
    }
   ]
  },
+ "descriptions": {},
  "id": "Q11953984",
  "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "وحدة لغوية"
+  },
   "en": {
    "language": "en",
    "value": "linguistic unit"
