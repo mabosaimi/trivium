@@ -23,10 +23,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: uv run --no-sync python tools/publish.py restore ${{ matrix.profile }}
-      - name: build
+      - name: name a contact
         env:
-          # The repo is the contact Wikimedia gets, so only while anyone can open it.
-          TRIVIUM_CONTACT: ${{ !github.event.repository.private && format('{0}/{1}', github.server_url, github.repository) || '' }}
+          GH_TOKEN: ${{ github.token }}
+        # The repo is the contact Wikimedia gets, so only while anyone can open it.
+        run: |
+          private="$(gh api "repos/$GH_REPO" --jq .private)"
+          if [ "$private" = false ]; then
+            echo "TRIVIUM_CONTACT=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" >> "$GITHUB_ENV"
+          fi
+      - name: build
         # A first build takes its twelve months over three runs, to stay inside the time limit.
         run: >
           uv run --no-sync trivium run
