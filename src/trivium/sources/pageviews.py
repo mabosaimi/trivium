@@ -87,8 +87,9 @@ def _run(wiki: str, key: tuple[bytes, bytes] | None, views: int, rows: int) -> d
 def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = True) -> Iterator[dict]:
     """The wanted wikis' rows, added up while the page and the title stay the same.
 
-    A title's device rows sit together in the file, so they come out as one row. Rows with no page come
-    out with none: they count toward the wiki's total only.
+    A title's device rows mostly sit together, so far fewer rows come out than went in. Another page
+    under the same title can sit between them, and then the title comes out twice for its page. Rows
+    with no page come out with none: they count toward the wiki's total only.
     """
     wanted = {wiki.encode(): wiki for wiki in wikis}
     last = max(wanted, default=b"")

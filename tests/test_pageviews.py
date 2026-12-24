@@ -51,6 +51,17 @@ def test_the_title_is_picked_by_its_views_on_every_device(tmp_path):
     assert pages == {5: (210, "A")}
 
 
+def test_a_title_keeps_its_views_when_another_page_sits_between_its_rows(tmp_path):
+    rows = [
+        b"ar.wikipedia A 5 mobile-web 60 A1",
+        b"ar.wikipedia A 6 mobile-web 1 A1",
+        b"ar.wikipedia A 5 desktop 50 A1",
+        b"ar.wikipedia B 5 desktop 100 A1",
+    ]
+    [(_, pages)] = read(tmp_path, rows)
+    assert pages == {5: (210, "A"), 6: (1, "A")}
+
+
 def test_one_title_on_two_pages_is_counted_apart(tmp_path):
     rows = [
         b"ar.wikipedia X 1 desktop 10 A1",
