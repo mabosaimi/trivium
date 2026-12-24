@@ -3,6 +3,8 @@ name = "trivium"
 version = "0.1.0"
 description = "Builds what an audience knows from open data: things, then statements, then questions."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["typer", "pydantic>=2", "duckdb>=2", "httpx", "pyyaml"]
 
