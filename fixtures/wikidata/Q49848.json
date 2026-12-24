@@ -1,0 +1,138 @@
+{
+ "aliases": {},
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "KVETOSLAV SOUSTAL BOOK.JPG"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Folder-documents.png"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "WikipediaNakyma.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Sales contract Shuruppak Louvre AO3766.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   }
+  ],
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q37866906",
+       "numeric-id": 37866906
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q142298419",
+       "numeric-id": 142298419
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q135412187",
+       "numeric-id": 135412187
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q142298543",
+       "numeric-id": 142298543
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q49848",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "document"
+  }
+ }
+}

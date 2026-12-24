@@ -206,7 +206,10 @@ def _download(
             if error.status == HTTPStatus.NOT_FOUND:
                 return None
             raise
-        except (httpx.TransportError, IncompleteMonth):
+        except IncompleteMonth as error:
+            if attempt == DOWNLOADS:
+                raise IncompleteMonth(f"{month}: {error}") from error
+        except httpx.TransportError:
             if attempt == DOWNLOADS:
                 raise
 

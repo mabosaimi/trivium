@@ -1,0 +1,150 @@
+{
+ "aliases": {},
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Chaplin The Kid edit.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q713200",
+       "numeric-id": 713200
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q108289408",
+       "numeric-id": 108289408
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q28640",
+       "numeric-id": 28640
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q12737077",
+       "numeric-id": 12737077
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q108300140",
+       "numeric-id": 108300140
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q15839299",
+       "numeric-id": 15839299
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q4220920",
+       "numeric-id": 4220920
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q33999",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "actor"
+  }
+ }
+}

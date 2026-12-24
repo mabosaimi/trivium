@@ -1,0 +1,84 @@
+{
+ "aliases": {},
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Hong Kong Umbrella Revolution -umbrellarevolution -UmbrellaMovement (15601405516).jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q769620",
+       "numeric-id": 769620
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q9332",
+       "numeric-id": 9332
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q646293",
+       "numeric-id": 646293
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q3533467",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "group action"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "group action"
+  }
+ }
+}

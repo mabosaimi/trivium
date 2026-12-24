@@ -1,0 +1,65 @@
+{
+ "aliases": {},
+ "claims": {
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q32178211",
+       "numeric-id": 32178211
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q105815710",
+       "numeric-id": 105815710
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q60557909",
+       "numeric-id": 60557909
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q2088357",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "musical ensemble"
+  }
+ }
+}

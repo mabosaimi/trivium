@@ -1,0 +1,65 @@
+{
+ "aliases": {},
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Image Germania (painting).jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3624078",
+       "numeric-id": 3624078
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q2325086",
+       "numeric-id": 2325086
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q179671",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "nation state"
+  }
+ }
+}

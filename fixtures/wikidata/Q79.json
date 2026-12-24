@@ -1,0 +1,1112 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "جمهوريّة مصر العربيّة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Republic of Egypt"
+   },
+   {
+    "language": "en",
+    "value": "Arab Republic of Egypt"
+   },
+   {
+    "language": "en",
+    "value": "Arab Rep. Egypt"
+   },
+   {
+    "language": "en",
+    "value": "Rep. Egypt"
+   },
+   {
+    "language": "en",
+    "value": "Misr"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "EG"
+   },
+   {
+    "language": "mul",
+    "value": "EGY"
+   },
+   {
+    "language": "mul",
+    "value": "eg"
+   }
+  ]
+ },
+ "claims": {
+  "P1082": [
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+27997745",
+       "lowerBound": "+27997646",
+       "unit": "1",
+       "upperBound": "+27997844"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+28785879",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+29590639",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+30409962",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+31241836",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+32083955",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+32937066",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+33798820",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+33204629",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+35510567",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+36342268",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+37152209",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+37945429",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+38733784",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+39533995",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+40359038",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+41212513",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+42093668",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+43005773",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+43951351",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+44931971",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+45945655",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+46991385",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+48071851",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+49190419",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+50346551",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+51545011",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+52776850",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+54011214",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+55207254",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+56336614",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+57387589",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+58370712",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+59307778",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+60231864",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+61168397",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+59276672",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+63094069",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+64084443",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+65097777",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+66136590",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+67204189",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+68302914",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+69432477",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+70591288",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+71777678",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+72798031",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+74229577",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+75491922",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+76775023",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+78075705",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+79392466",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+80721874",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+82056378",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+94798827",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+107476864",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+114535772",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+114500000",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P17": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q79",
+       "numeric-id": 79
+      }
+     },
+     "property": "P17",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "All Gizah Pyramids.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P297": [
+   {
+    "mainsnak": {
+     "datatype": "external-id",
+     "datavalue": {
+      "type": "string",
+      "value": "EG"
+     },
+     "property": "P297",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3624078",
+       "numeric-id": 3624078
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1323642",
+       "numeric-id": 1323642
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q51576574",
+       "numeric-id": 51576574
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q6256",
+       "numeric-id": 6256
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q79",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "مصر"
+  },
+  "en": {
+   "language": "en",
+   "value": "Egypt"
+  }
+ },
+ "lastrevid": 2585176464,
+ "modified": "2026-12-20T20:53:43Z"
+}

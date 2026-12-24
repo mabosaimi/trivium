@@ -1,0 +1,31 @@
+{
+ "aliases": {},
+ "claims": {
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q63539947",
+       "numeric-id": 63539947
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q115211517",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "musical concept"
+  }
+ }
+}

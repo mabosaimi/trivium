@@ -1,0 +1,65 @@
+{
+ "aliases": {},
+ "claims": {
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q838948",
+       "numeric-id": 838948
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q110910970",
+       "numeric-id": 110910970
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q2342494",
+       "numeric-id": 2342494
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q4502142",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "visual artwork"
+  }
+ }
+}

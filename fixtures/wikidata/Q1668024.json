@@ -1,0 +1,65 @@
+{
+ "aliases": {},
+ "claims": {
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1273271",
+       "numeric-id": 1273271
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1640628",
+       "numeric-id": 1640628
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q340169",
+       "numeric-id": 340169
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q1668024",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "service on Internet"
+  }
+ }
+}

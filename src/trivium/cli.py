@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from trivium import __version__
 from trivium.checks import KEPT, CheckFailure, run_checks
 from trivium.contract import Manifest, write_schemas
+from trivium.fixtures import FixtureTransport
 from trivium.http import ANONYMOUS, Http, HttpError
 from trivium.outputs.release import ChecksFailed, write_release
 from trivium.outputs.review import write_review
@@ -45,6 +46,10 @@ Contact = Annotated[
     str | None,
     typer.Option("--contact", envvar="TRIVIUM_CONTACT", help="An https:// address for the User-Agent."),
 ]
+Fixtures = Annotated[
+    Path | None,
+    typer.Option("--fixtures", help="Read every source from this folder, not from the network."),
+]
 
 
 class _Echo(logging.Handler):
@@ -66,13 +71,16 @@ def version() -> None:
     typer.echo(f"trivium {__version__}")
 
 
-def make_http(contact: str | None) -> Http:
+def make_http(contact: str | None, fixtures: Path | None = None) -> Http:
+    if fixtures:
+        # Files answer at once, so there is nobody to be polite to.
+        return Http(transport=FixtureTransport(fixtures), per_minute=60_000_000)
     return Http(contact=contact, token=os.environ.get("WIKIMEDIA_TOKEN") or None)
 
 
-def _connect(contact: str | None) -> Http:
+def _connect(contact: str | None, fixtures: Path | None = None) -> Http:
     try:
-        http = make_http(contact)
+        http = make_http(contact, fixtures)
     except ValueError as error:
         raise typer.BadParameter(str(error), param_hint="--contact") from error
     if http.per_minute == ANONYMOUS:
@@ -132,11 +140,12 @@ def fame(
     full_scan: Annotated[bool, typer.Option("--full-scan", help="Read each file to its end.")] = False,
     max_new_months: Annotated[int | None, typer.Option(help="Stop after this many new months.")] = None,
     contact: Contact = None,
+    fixtures: Fixtures = None,
 ) -> None:
     """Loads monthly page views, checked against Wikimedia's totals, and the global ranking."""
     settings = _profile(profile)
     today = _moment(now).date()
-    http = _connect(contact)
+    http = _connect(contact, fixtures)
     store = State(state)
     window = months_before(today, settings.fame.months)
     loaded = 0
@@ -172,6 +181,7 @@ def things(
     candidates: Annotated[int | None, typer.Option(help="Take this many pages from each wiki.")] = None,
     keep: Annotated[int | None, typer.Option(help="Keep this many things.")] = None,
     contact: Contact = None,
+    fixtures: Fixtures = None,
 ) -> None:
     """Names, sorts and screens each wiki's most-read pages into the things the audience knows."""
     settings = _profile(profile)
@@ -180,7 +190,7 @@ def things(
     except ValueError as error:
         raise typer.BadParameter(str(error), param_hint="--profile") from error
     today = _moment(now).date()
-    http = _connect(contact)
+    http = _connect(contact, fixtures)
     store = State(state)
     began = datetime.now(UTC)
     counts: dict[str, int] = {}
@@ -248,13 +258,13 @@ def release(
             raise
     if folder is None:
         (last,) = store.con.execute(f"select max(number) from {store.table('releases')}").fetchone()
-        typer.echo(f"nothing changed since release {last}")
+        typer.echo(f"unchanged since release {last:04d}")
         return
     made = Manifest.model_validate_json((folder / "manifest.json").read_text(encoding="utf-8"))
     parts = [f"{made.counts['things']:,} things"]
     if made.pools:
         parts.append("pools " + ", ".join(f"{name} {pool.items:,}" for name, pool in made.pools.items()))
-    typer.echo(f"release {made.release}: {', '.join(parts)}, in {folder}")
+    typer.echo(f"release {made.release:04d}: {', '.join(parts)}, in {folder}")
 
 
 @app.command()
@@ -268,6 +278,28 @@ def sample(
     settings = _profile(profile)
     with _one_line("sample"):
         typer.echo(write_review(State(state), settings, out, _moment(now)))
+
+
+@app.command()
+def run(
+    profile: ProfileFile,
+    state: StateFolder,
+    out: Annotated[Path, typer.Option(help="The folder that holds the releases and the review sheets.")],
+    now: Now = None,
+    candidates: Annotated[int | None, typer.Option(help="Take this many pages from each wiki.")] = None,
+    keep: Annotated[int | None, typer.Option(help="Keep this many things.")] = None,
+    full_scan: Annotated[bool, typer.Option("--full-scan", help="Read each file to its end.")] = False,
+    max_new_months: Annotated[int | None, typer.Option(help="Stop after this many new months.")] = None,
+    contact: Contact = None,
+    fixtures: Fixtures = None,
+) -> None:
+    """Runs every step in order: fame, things, pools, the checks and the release, then the review sheet."""
+    fame(profile, state, now, full_scan, max_new_months, contact, fixtures)
+    things(profile, state, now, candidates, keep, contact, fixtures)
+    pools(profile, state)
+    # The release runs the checks itself and writes nothing when one fails.
+    release(profile, state, out, now)
+    sample(profile, state, out, now)
 
 
 @app.command()

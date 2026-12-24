@@ -1,0 +1,31 @@
+{
+ "aliases": {},
+ "claims": {
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3024240",
+       "numeric-id": 3024240
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q3087763",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "Republic of Egypt"
+  }
+ }
+}

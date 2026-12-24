@@ -1,0 +1,250 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "الزعيم"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Al-Zaeem"
+   }
+  ]
+ },
+ "claims": {
+  "P106": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q245068",
+       "numeric-id": 245068
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q2259451",
+       "numeric-id": 2259451
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q10800557",
+       "numeric-id": 10800557
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q10798782",
+       "numeric-id": 10798782
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Adel Imam 2009 cropped.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P27": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q124943",
+       "numeric-id": 124943
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3087763",
+       "numeric-id": 3087763
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q79",
+       "numeric-id": 79
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q170468",
+       "numeric-id": 170468
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q5",
+       "numeric-id": 5
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P39": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3346582",
+       "numeric-id": 3346582
+      }
+     },
+     "property": "P39",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P569": [
+   {
+    "mainsnak": {
+     "datatype": "time",
+     "datavalue": {
+      "type": "time",
+      "value": {
+       "after": 0,
+       "before": 0,
+       "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+       "precision": 11,
+       "time": "+1945-05-17T00:00:00Z",
+       "timezone": 0
+      }
+     },
+     "property": "P569",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q353690",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "عادل إمام"
+  },
+  "en": {
+   "language": "en",
+   "value": "Adel Emam"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "Adel Imam"
+  }
+ },
+ "lastrevid": 2585288234,
+ "modified": "2026-12-21T13:15:57Z"
+}

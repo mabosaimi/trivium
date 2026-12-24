@@ -273,7 +273,9 @@ def profile_file(tmp_path, months):
 
 def fame(tmp_path, monkeypatch, reply, months, *options, per_minute=6000):
     """Runs `trivium fame` against a fake Wikimedia. Returns the result and the state."""
-    monkeypatch.setattr(cli, "make_http", lambda contact: client(reply, per_minute=per_minute)[0])
+    monkeypatch.setattr(
+        cli, "make_http", lambda contact, fixtures=None: client(reply, per_minute=per_minute)[0]
+    )
     state = tmp_path / "state"
     args = ["fame", "--profile", str(profile_file(tmp_path, months)), "--state", str(state), "--now", NOW]
     return CliRunner().invoke(cli.app, [*args, *options]), State(state)
@@ -351,7 +353,7 @@ def test_only_a_contact_or_a_token_lifts_the_pace(monkeypatch):
 def test_the_contact_can_come_from_the_environment(tmp_path, monkeypatch):
     seen = []
 
-    def fake(contact):
+    def fake(contact, fixtures=None):
         seen.append(contact)
         return client(serve(), per_minute=6000)[0]
 

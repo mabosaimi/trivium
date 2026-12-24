@@ -1,0 +1,84 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "منصة مدرستي"
+   },
+   {
+    "language": "ar",
+    "value": "منصة مدرستي للتعليم عن بعد"
+   }
+  ]
+ },
+ "claims": {
+  "P17": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q851",
+       "numeric-id": 851
+      }
+     },
+     "property": "P17",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q241317",
+       "numeric-id": 241317
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "deprecated",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1153767",
+       "numeric-id": 1153767
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q101081443",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "منصة مدرستي"
+  },
+  "en": {
+   "language": "en",
+   "value": "Madrasati"
+  }
+ },
+ "lastrevid": 2542660761,
+ "modified": "2026-09-09T11:05:45Z"
+}

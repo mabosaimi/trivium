@@ -1,0 +1,40 @@
+{
+ "aliases": {},
+ "claims": {
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q58494026",
+       "numeric-id": 58494026
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "property": "P279",
+     "snaktype": "novalue"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q17379835",
+ "labels": {
+  "en": {
+   "language": "en",
+   "value": "Wikimedia page outside the main knowledge tree"
+  }
+ }
+}

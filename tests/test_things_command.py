@@ -29,7 +29,7 @@ def things(tmp_path, monkeypatch, pages, *options, reply=None, now=NOW, **over):
     profile = tmp_path / "profile.yaml"
     profile.write_text(yaml.safe_dump(reference(**over), allow_unicode=True), encoding="utf-8")
     http, sent, _ = client(reply or wikimedia(pages), per_minute=6000)
-    monkeypatch.setattr(cli, "make_http", lambda contact: http)
+    monkeypatch.setattr(cli, "make_http", lambda contact, fixtures=None: http)
     args = ["things", "--profile", str(profile), "--state", str(tmp_path / "state"), "--now", now, *options]
     return CliRunner().invoke(cli.app, args), sent
 

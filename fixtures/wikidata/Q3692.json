@@ -1,0 +1,292 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "رياض"
+   },
+   {
+    "language": "ar",
+    "value": "عاصمة السعودية"
+   },
+   {
+    "language": "ar",
+    "value": "العاصمة السعودية"
+   },
+   {
+    "language": "ar",
+    "value": "اليمامة"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Reyadh"
+   },
+   {
+    "language": "en",
+    "value": "AlRiyadh"
+   },
+   {
+    "language": "en",
+    "value": "Al-Riyadh"
+   },
+   {
+    "language": "en",
+    "value": "Al Riyadh"
+   },
+   {
+    "language": "en",
+    "value": "Ar-Riyadh"
+   }
+  ]
+ },
+ "claims": {
+  "P1082": [
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+6125180",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+7676655",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+5188286",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+3115256",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+2073030",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+67012",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+51730",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+15282",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "quantity",
+     "datavalue": {
+      "type": "quantity",
+      "value": {
+       "amount": "+7009100",
+       "unit": "1"
+      }
+     },
+     "property": "P1082",
+     "snaktype": "value"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   }
+  ],
+  "P17": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q851",
+       "numeric-id": 851
+      }
+     },
+     "property": "P17",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Riyadh Skyline.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q486972",
+       "numeric-id": 486972
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q110571169",
+       "numeric-id": 110571169
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q108178728",
+       "numeric-id": 108178728
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q3692",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الرياض"
+  },
+  "en": {
+   "language": "en",
+   "value": "Riyadh"
+  }
+ },
+ "lastrevid": 2583200151,
+ "modified": "2026-12-15T22:01:40Z"
+}

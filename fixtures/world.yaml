@@ -1,0 +1,63 @@
+# The fixture world. The items are real and so is everything fetched about them. The views are invented.
+# `tools/make_fixture.py` turns this file into the rest of this folder.
+#
+# views: per wiki, one list of monthly views under the page's own title, or a map of title to list.
+# affinity: how much more the Arabic audience reads the item than the world does, as the fame blend measures it.
+months: ["2026-09", "2026-10", "2026-11"]
+items:
+  - qid: Q851       # Saudi Arabia
+    views: { ar.wikipedia: [40000, 42000, 41000], en.wikipedia: [50000, 52000, 51000] }
+  - qid: Q11571     # Cristiano Ronaldo
+    views: { ar.wikipedia: [32000, 33000, 32500], en.wikipedia: [200000, 210000, 205000] }
+  - qid: Q3692      # Riyadh
+    views: { ar.wikipedia: [30000, 31000, 29000] }
+  - qid: Q73965     # Al Hilal
+    views: { ar.wikipedia: [25000, 26000, 27000] }
+  - qid: Q76796     # Mohammed Abdu
+    views: { ar.wikipedia: [8000, 8200, 8100] }
+    affinity: 1
+  - qid: Q79        # Egypt
+    views: { ar.wikipedia: [39000, 39500, 40000], en.wikipedia: [70000, 72000, 71000] }
+  - qid: Q615       # Lionel Messi
+    views: { ar.wikipedia: [31000, 31500, 30800], en.wikipedia: [180000, 185000, 190000] }
+  - qid: Q353690    # Adel Emam
+    views: { ar.wikipedia: [30000, 31000, 30500] }
+  - qid: Q8682      # Real Madrid
+    views: { ar.wikipedia: [26000, 26500, 27500], en.wikipedia: [150000, 160000, 155000] }
+  - qid: Q44578     # Titanic, the 1997 film
+    views: { ar.wikipedia: [17000, 17100, 17200], en.wikipedia: [120000, 118000, 119000] }
+  - qid: Q7687159   # Tash ma Tash
+    views: { ar.wikipedia: [5000, 5200, 5100] }
+  - qid: Q305177    # Jensen Huang: read under two titles, and once with no title given
+    views:
+      ar.wikipedia:
+        "جنسن_هوانغ": [10000, 10000, 13000]
+        "جين-سون_هوانغ": [4000, 4000, 22000]
+        "-": [0, 0, 4]
+  - qid: Q84        # London
+    views: { ar.wikipedia: [9000, 9500, 9200], en.wikipedia: [90000, 95000, 92000] }
+  - qid: Q26876     # Taylor Swift
+    views: { ar.wikipedia: [8500, 8600, 8700], en.wikipedia: [400000, 380000, 390000] }
+    affinity: -3
+  - qid: Q25752879  # Abdul El-Sayed: one month in the news
+    views: { ar.wikipedia: [300, 400, 206000] }
+  - qid: Q149892    # Canis: the title holds a banned word in brackets
+    views: { ar.wikipedia: { "كلب_(جنس)": [300000, 310000, 362000] } }
+  - qid: Q82545     # Sex Pistols
+    views: { ar.wikipedia: { "سكس_بستلس": [100000, 100000, 108000] } }
+  - qid: Q101081443 # Madrasati, a school platform
+    views: { ar.wikipedia: [120000, 125000, 126000] }
+  - qid: Q5296      # the main page
+    views: { ar.wikipedia: [1000000, 1100000, 1205006] }
+# What no wiki holds: made up to reach the paths the real items do not.
+invented:
+  items:
+    Q9000000001:    # an adult performer who is also listed as a YouTuber
+      labels: { ar: "شخصية مخترعة", en: "Invented Person" }
+      claims: { P31: [Q5], P106: [Q488111, Q17125263] }
+  pages:
+    - { wiki: ar.wikipedia, page_id: 990000003, ns: 0, title: "شخصية مخترعة", qid: Q9000000001, views: [105000, 105000, 105000] }
+    - { wiki: ar.wikipedia, page_id: 990000004, ns: 14, title: "تصنيف:صفحات مخترعة", qid: Q9000000004, views: [90000, 92000, 95000] }
+    - { wiki: ar.wikipedia, page_id: 990000001, ns: 0, title: "مقالة بلا عنصر", qid: null, views: [5000, 5000, 5000] }
+    # A page ID the wiki does not know.
+    - { wiki: ar.wikipedia, page_id: 990000002, missing: true, title: "صفحة محذوفة", views: [4000, 4000, 4000] }

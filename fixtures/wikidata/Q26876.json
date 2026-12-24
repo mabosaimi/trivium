@@ -1,0 +1,254 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تايلور أليسون سويفت"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Taylor Alison Swift"
+   },
+   {
+    "language": "mul",
+    "value": "Nils Sjöberg"
+   }
+  ]
+ },
+ "claims": {
+  "P106": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q488205",
+       "numeric-id": 488205
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q177220",
+       "numeric-id": 177220
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q822146",
+       "numeric-id": 822146
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q639669",
+       "numeric-id": 639669
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q36834",
+       "numeric-id": 36834
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q33999",
+       "numeric-id": 33999
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P136": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q37073",
+       "numeric-id": 37073
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q83440",
+       "numeric-id": 83440
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Taylor Swift at the 2023 MTV Video Music Awards (3).png"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P27": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q30",
+       "numeric-id": 30
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q5",
+       "numeric-id": 5
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P569": [
+   {
+    "mainsnak": {
+     "datatype": "time",
+     "datavalue": {
+      "type": "time",
+      "value": {
+       "after": 0,
+       "before": 0,
+       "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+       "precision": 11,
+       "time": "+1989-12-13T00:00:00Z",
+       "timezone": 0
+      }
+     },
+     "property": "P569",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q26876",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تايلور سويفت"
+  },
+  "en": {
+   "language": "en",
+   "value": "Taylor Swift"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "Taylor Swift"
+  }
+ },
+ "lastrevid": 2585811959,
+ "modified": "2026-12-22T20:48:53Z"
+}

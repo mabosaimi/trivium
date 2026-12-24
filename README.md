@@ -1,5 +1,42 @@
 # trivium
 
-Builds what an audience knows from open data: things, then statements, then questions.
+trivium builds the list of things an audience knows: people, places, clubs, films and more, ranked by how much that audience reads about them. The ranking comes from Wikimedia's monthly page views, and the names, kinds and countries come from Wikidata. Each build is checked and published as a numbered release that any app can read as plain files.
 
 Early. The design is in `docs/design.md`.
+
+## Three layers
+
+1. **Things:** what the audience knows, with a name in each language, a kind, a category and a fame score. This layer exists today.
+2. **Statements:** checked facts about those things, each traced to its source. Not built yet.
+3. **Questions:** statements turned into questions with provably wrong options. Not built yet.
+
+Each layer is published and usable alone.
+
+## Try it in ten seconds
+
+A small frozen sample of every source is checked in, so the whole pipeline runs with no network:
+
+```
+uv run trivium run --profile fixtures/profile-ar.yaml --state state --out out --fixtures fixtures --now 2026-12-24
+```
+
+It loads three months of page views, names and sorts the most-read pages, screens them, fills a pool, runs the checks and writes `out/release-0001/` and a review sheet, `out/review-0001.md`. Run it again and it says `unchanged since release 0001`.
+
+Without `--fixtures` the same command reads the live sources. A first real build downloads a year of page views and takes hours at the pace Wikimedia allows a client with no contact address.
+
+## What a release holds
+
+```
+release-0001/
+  manifest.json                          release number, format version, counts, pools
+  things.parquet    things.jsonl.gz      the things, best known first
+  pools/<name>.parquet   .jsonl.gz       one file per pool: item IDs and weights
+  credits.json                           sources and licences
+  changes.json                           IDs added, changed and removed since the last release
+```
+
+The files are described in `docs/design.md` §11, and their JSON Schemas are in `docs/contract/`.
+
+## Working on it
+
+`tools/check.sh` formats, lints and runs the tests. `AGENTS.md` has the rules for changes.

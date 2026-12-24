@@ -1,0 +1,327 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "كريستيانو رونالدو دوس سانتوس أفيرو"
+   },
+   {
+    "language": "ar",
+    "value": "كرستيانو رونالدو"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Cristiano Ronaldo dos Santos Aveiro"
+   },
+   {
+    "language": "en",
+    "value": "CR7"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "Cristiano Ronaldo dos Santos Aveiro"
+   },
+   {
+    "language": "mul",
+    "value": "Ronaldo"
+   },
+   {
+    "language": "mul",
+    "value": "El Bicho"
+   },
+   {
+    "language": "mul",
+    "value": "CR7"
+   }
+  ]
+ },
+ "claims": {
+  "P106": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q937857",
+       "numeric-id": 937857
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q5436768",
+       "numeric-id": 5436768
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q4610556",
+       "numeric-id": 4610556
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q2066131",
+       "numeric-id": 2066131
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q33999",
+       "numeric-id": 33999
+      }
+     },
+     "property": "P106",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P118": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q9448",
+       "numeric-id": 9448
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q15804",
+       "numeric-id": 15804
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q324867",
+       "numeric-id": 324867
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q182994",
+       "numeric-id": 182994
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q9448",
+       "numeric-id": 9448
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q255633",
+       "numeric-id": 255633
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "preferred",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P27": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q45",
+       "numeric-id": 45
+      }
+     },
+     "property": "P27",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q5",
+       "numeric-id": 5
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P569": [
+   {
+    "mainsnak": {
+     "datatype": "time",
+     "datavalue": {
+      "type": "time",
+      "value": {
+       "after": 0,
+       "before": 0,
+       "calendarmodel": "http://www.wikidata.org/entity/Q1985727",
+       "precision": 11,
+       "time": "+1985-02-05T00:00:00Z",
+       "timezone": 0
+      }
+     },
+     "property": "P569",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q11571",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "كريستيانو رونالدو"
+  },
+  "en": {
+   "language": "en",
+   "value": "Cristiano Ronaldo"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "Cristiano Ronaldo"
+  }
+ },
+ "lastrevid": 2585050418,
+ "modified": "2026-12-20T10:16:58Z"
+}

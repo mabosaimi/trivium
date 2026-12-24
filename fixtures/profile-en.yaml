@@ -1,0 +1,11 @@
+name: fixture-en
+audience:
+  languages: [en]
+  wikis: [en.wikipedia]
+  home: []
+categories: [geography, football, music, film-tv, tech-business, science]
+exclude: [adult]
+fame: { months: 3 }
+things: { keep: 8, candidates: 40 }
+pools:
+  names: { layer: things, purpose: known, size: 5 }

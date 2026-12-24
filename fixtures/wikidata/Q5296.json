@@ -1,0 +1,176 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "صفحة البداية"
+   },
+   {
+    "language": "ar",
+    "value": "الصفحة الرئيسية"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Home Page"
+   },
+   {
+    "language": "en",
+    "value": "Main Page"
+   },
+   {
+    "language": "en",
+    "value": "Front Page"
+   },
+   {
+    "language": "en",
+    "value": "Start Page"
+   },
+   {
+    "language": "en",
+    "value": "Top Page"
+   },
+   {
+    "language": "en",
+    "value": "Project:Main Page"
+   }
+  ]
+ },
+ "claims": {
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Wikipedia Main Page.png"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P279": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q17379835",
+       "numeric-id": 17379835
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q11439",
+       "numeric-id": 11439
+      }
+     },
+     "property": "P279",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q17442446",
+       "numeric-id": 17442446
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q14204246",
+       "numeric-id": 14204246
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q15633587",
+       "numeric-id": 15633587
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q4663903",
+       "numeric-id": 4663903
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q5296",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "الصفحة الرئيسة"
+  },
+  "en": {
+   "language": "en",
+   "value": "Wikimedia main page"
+  }
+ },
+ "lastrevid": 2585870288,
+ "modified": "2026-12-22T23:15:09Z"
+}

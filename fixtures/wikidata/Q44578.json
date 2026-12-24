@@ -1,0 +1,192 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "تايتانك"
+   },
+   {
+    "language": "ar",
+    "value": "تيتانك"
+   },
+   {
+    "language": "ar",
+    "value": "تايتانيك"
+   }
+  ]
+ },
+ "claims": {
+  "P136": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q846544",
+       "numeric-id": 846544
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q130232",
+       "numeric-id": 130232
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1054574",
+       "numeric-id": 1054574
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q21401869",
+       "numeric-id": 21401869
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q1919632",
+       "numeric-id": 1919632
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q17013749",
+       "numeric-id": 17013749
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   },
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q652256",
+       "numeric-id": 652256
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q11424",
+       "numeric-id": 11424
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P495": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q30",
+       "numeric-id": 30
+      }
+     },
+     "property": "P495",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q44578",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "تيتانيك"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "Titanic"
+  }
+ },
+ "lastrevid": 2584014615,
+ "modified": "2026-12-17T11:27:50Z"
+}

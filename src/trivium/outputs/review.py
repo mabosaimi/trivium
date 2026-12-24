@@ -70,7 +70,7 @@ def write_review(state: State, profile: Profile, out: Path, now: datetime) -> Pa
             thing["category"],
             where,
             f"{parts['views']:,.0f}",
-            f"{parts['affinity']:+.2f}",
+            f"{round(parts['affinity'], 2) + 0.0:+.2f}",
             "yes" * parts["home"],
         )
 

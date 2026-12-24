@@ -1,0 +1,107 @@
+{
+ "aliases": {
+  "en": [
+   {
+    "language": "en",
+    "value": "The Sex Pistols"
+   }
+  ],
+  "mul": [
+   {
+    "language": "mul",
+    "value": "The Sex Pistols"
+   }
+  ]
+ },
+ "claims": {
+  "P136": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q3071",
+       "numeric-id": 3071
+      }
+     },
+     "property": "P136",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "Sex Pistols in Paradiso.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q215380",
+       "numeric-id": 215380
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P495": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q145",
+       "numeric-id": 145
+      }
+     },
+     "property": "P495",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q82545",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "سكس بستلس"
+  },
+  "en": {
+   "language": "en",
+   "value": "Sex Pistols"
+  },
+  "mul": {
+   "language": "mul",
+   "value": "Sex Pistols"
+  }
+ },
+ "lastrevid": 2575817560,
+ "modified": "2026-11-28T16:09:39Z"
+}

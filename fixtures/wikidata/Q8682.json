@@ -1,0 +1,163 @@
+{
+ "aliases": {
+  "ar": [
+   {
+    "language": "ar",
+    "value": "النادي الملكي"
+   },
+   {
+    "language": "ar",
+    "value": "ريال مدريد الإسباني"
+   },
+   {
+    "language": "ar",
+    "value": "نادي ريال مدريد"
+   },
+   {
+    "language": "ar",
+    "value": "الريال"
+   },
+   {
+    "language": "ar",
+    "value": "نادي ريال مدريد لكرة القدم"
+   },
+   {
+    "language": "ar",
+    "value": "نادي الريال"
+   }
+  ],
+  "en": [
+   {
+    "language": "en",
+    "value": "Real Madrid"
+   },
+   {
+    "language": "en",
+    "value": "Real Madrid Football Club"
+   },
+   {
+    "language": "en",
+    "value": "Real Madrid C.F."
+   },
+   {
+    "language": "en",
+    "value": "RMCF"
+   },
+   {
+    "language": "en",
+    "value": "Real FC"
+   },
+   {
+    "language": "en",
+    "value": "Royal Madrid Football Club"
+   },
+   {
+    "language": "en",
+    "value": "Real Madrid Club of Football"
+   },
+   {
+    "language": "en",
+    "value": "Real Football Club"
+   },
+   {
+    "language": "en",
+    "value": "Royal Madrid"
+   },
+   {
+    "language": "en",
+    "value": "Madrid Football Club"
+   },
+   {
+    "language": "en",
+    "value": "Madrid FC"
+   }
+  ]
+ },
+ "claims": {
+  "P118": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q324867",
+       "numeric-id": 324867
+      }
+     },
+     "property": "P118",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P17": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q29",
+       "numeric-id": 29
+      }
+     },
+     "property": "P17",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P18": [
+   {
+    "mainsnak": {
+     "datatype": "commonsMedia",
+     "datavalue": {
+      "type": "string",
+      "value": "® S.D. MADRID E.S.B. FACHADA PRINCIPAL - panoramio.jpg"
+     },
+     "property": "P18",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ],
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q476028",
+       "numeric-id": 476028
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q8682",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "ريال مدريد"
+  },
+  "en": {
+   "language": "en",
+   "value": "Real Madrid Club de Fútbol"
+  }
+ },
+ "lastrevid": 2582176802,
+ "modified": "2026-12-13T22:35:37Z"
+}

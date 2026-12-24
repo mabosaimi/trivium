@@ -236,10 +236,10 @@ def test_the_command_says_what_it_released_and_then_that_nothing_changed(tmp_pat
     result = run_release(tmp_path)
     assert result.exit_code == 0
     assert result.output.splitlines() == [
-        f"release 1: 4 things, pools names 4, in {tmp_path / 'out' / 'release-0001'}"
+        f"release 0001: 4 things, pools names 4, in {tmp_path / 'out' / 'release-0001'}"
     ]
     again = run_release(tmp_path)
-    assert again.exit_code == 0 and again.output.splitlines() == ["nothing changed since release 1"]
+    assert again.exit_code == 0 and again.output.splitlines() == ["unchanged since release 0001"]
 
 
 def test_the_command_shows_the_checks_that_blocked_it(tmp_path):
