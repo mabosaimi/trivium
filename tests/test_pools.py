@@ -226,3 +226,13 @@ def test_the_pools_command_refuses_a_score_the_things_lack(tmp_path):
 def test_the_pools_command_prints_what_it_filled(tmp_path):
     result = run_pools(tmp_path, reference(pools=POOLS))
     assert result.exit_code == 0 and "pools: names 3, mixed 2" in result.output.splitlines()
+
+
+def test_the_pools_command_says_when_no_things_are_stored(tmp_path):
+    path = tmp_path / "profile.yaml"
+    path.write_text(yaml.safe_dump(reference(pools=POOLS), allow_unicode=True), encoding="utf-8")
+    result = CliRunner().invoke(
+        cli.app, ["pools", "--profile", str(path), "--state", str(tmp_path / "state")]
+    )
+    assert result.exit_code == 1
+    assert result.output.splitlines() == ["pools failed: the state holds no things table"]

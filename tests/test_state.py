@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 import duckdb
 import pytest
 
-from trivium.state import State
+from trivium.state import MissingTable, State
 
 COLS = {"wiki": "VARCHAR", "page_id": "BIGINT", "title": "VARCHAR"}
 
@@ -139,3 +139,8 @@ def test_a_table_not_stored_yet_can_read_as_empty(tmp_path):
     assert empty.fetchall() == [] and not s.exists("later")
     s.write("later", [{"id": 7, "tags": ["a"], "rank": "x"}], shape)
     assert s.con.sql(f"select * from {s.table('later', shape)}").fetchall() == [(7, ["a"], "x")]
+
+
+def test_a_table_not_stored_is_an_error_that_names_it(tmp_path):
+    with pytest.raises(MissingTable, match="^the state holds no pools/names table$"):
+        State(tmp_path).table("pools/names")

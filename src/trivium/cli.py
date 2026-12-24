@@ -23,7 +23,7 @@ from trivium.sources.pageviews import (
 from trivium.sources.qrank import load_qrank
 from trivium.sources.wiki import resolve_pages
 from trivium.sources.wikidata import sync_entities, sync_refs
-from trivium.state import State
+from trivium.state import MissingTable, State
 from trivium.things import build
 from trivium.things.screening import load_rules, rule_properties
 
@@ -76,10 +76,17 @@ def _connect(contact: str | None) -> Http:
 
 @contextmanager
 def _one_line(command: str) -> Iterator[None]:
-    """Ends the command with one line, not a traceback, when a source lets it down."""
+    """Ends the command with one line, not a traceback, when a source or an earlier step lets it down."""
     try:
         yield
-    except (HttpError, httpx.TransportError, IncompleteMonth, DumpOrderError, build.NoMonths) as error:
+    except (
+        HttpError,
+        httpx.TransportError,
+        IncompleteMonth,
+        DumpOrderError,
+        build.NoMonths,
+        MissingTable,
+    ) as error:
         typer.echo(f"{command} failed: {error}", err=True)
         raise typer.Exit(1) from error
 
@@ -171,8 +178,9 @@ def things(
 def pools(profile: ProfileFile, state: StateFolder) -> None:
     """Fills the profile's pools from the things table."""
     settings = load_profile(profile)
-    try:
-        counts = build_pools(State(state), settings)
-    except ValueError as error:
-        raise typer.BadParameter(str(error), param_hint="--profile") from error
+    with _one_line("pools"):
+        try:
+            counts = build_pools(State(state), settings)
+        except ValueError as error:
+            raise typer.BadParameter(str(error), param_hint="--profile") from error
     typer.echo("pools: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))

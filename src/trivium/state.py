@@ -15,6 +15,10 @@ RUNS = {
 }
 
 
+class MissingTable(LookupError):
+    """A table that an earlier command writes is not in the state."""
+
+
 def quote(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
@@ -41,9 +45,11 @@ class State:
 
     def table(self, name: str, columns: dict[str, str] | None = None) -> str:
         """SQL that reads the table. Given its columns, a table not stored yet reads as empty."""
-        if columns and not self.exists(name):
-            return f"({_empty(columns)})"
-        return f"read_parquet({quote(str(self.path(name)))})"
+        if self.exists(name):
+            return f"read_parquet({quote(str(self.path(name)))})"
+        if not columns:
+            raise MissingTable(f"the state holds no {name} table")
+        return f"({_empty(columns)})"
 
     def write(self, name: str, rows: Iterable[dict] | str, columns: dict[str, str] | None = None) -> int:
         target = self.path(name)
