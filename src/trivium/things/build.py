@@ -1,0 +1,273 @@
+import json
+from collections import Counter
+from collections.abc import Iterator, Sequence
+
+from trivium.profile import Profile
+from trivium.sources.pageviews import MONTHS
+from trivium.sources.qrank import META, QRANK
+from trivium.sources.wiki import PAGES, lang_of
+from trivium.sources.wikidata import CLAIMS, ENTITIES, REFS
+from trivium.state import State, quote
+from trivium.things.facts import Refs, ThingFacts
+from trivium.things.fame import affinity, median_views, raw_fame
+from trivium.things.kinds import Dropped, classify, load_kinds
+from trivium.things.names import name_in
+from trivium.things.screening import excluded_by, load_rules, rule_properties
+
+CANDIDATES = {
+    "wiki": "VARCHAR",
+    "page_id": "BIGINT",
+    "title": "VARCHAR",
+    "views": "DOUBLE",
+    "monthly": "BIGINT[]",
+}
+DROPPED = {
+    "wiki": "VARCHAR",
+    "page_id": "BIGINT",
+    "title": "VARCHAR",
+    "qid": "VARCHAR",
+    "views": "DOUBLE",
+    "reason": "VARCHAR",
+    "detail": "VARCHAR",
+}
+# What kinds and regions are read from, and the date of death a rule about the living reads.
+READ = {"P31", "P106", "P17", "P27", "P495", "P118", "P570"}
+# True for a page `p` that is an article with an item. A page the wiki does not know has no namespace.
+ARTICLE = "coalesce(p.ns = 0 and p.qid is not null, false)"
+
+
+class NoMonths(ValueError):
+    """The state holds no page views to build from."""
+
+
+def _wikis(profile: Profile) -> list[str]:
+    return list(dict.fromkeys(profile.audience.wikis))
+
+
+def stored_months(state: State, profile: Profile) -> list[str]:
+    """The newest `fame.months` months that every wiki of the profile has, oldest first."""
+    wikis = _wikis(profile)
+    rows = state.con.execute(
+        f"select month from {state.table('pageview_months', MONTHS)} where list_contains(?, wiki) "
+        "group by month having count(distinct wiki) = ? order by month desc limit ?",
+        [wikis, len(wikis), profile.fame.months],
+    ).fetchall()
+    if not rows:
+        raise NoMonths("no month of page views is stored for every wiki: run `trivium fame` first")
+    return sorted(month for (month,) in rows)
+
+
+def candidates(state: State, profile: Profile, months: Sequence[str], limit: int | None = None) -> int:
+    """Stores each wiki's most-read pages by their median month. Returns how many."""
+    top = profile.things.candidates if limit is None else limit
+    read = " union all ".join(
+        f"select {quote(wiki)} as wiki, {slot} as slot, page_id, views, title "
+        f"from {state.table(f'pageviews/{wiki}/{month}')}"
+        for wiki in _wikis(profile)
+        for slot, month in enumerate(months)
+    )
+    monthly = ", ".join(
+        f"coalesce(sum(views) filter (where slot = {slot}), 0)" for slot in range(len(months))
+    )
+    return state.write(
+        "candidates",
+        f"""
+        with read as ({read}),
+        titled as (select wiki, page_id, title, sum(views) as seen from read group by wiki, page_id, title),
+        named as (
+            select wiki, page_id, first(title order by seen desc, title) as title
+            from titled group by wiki, page_id
+        ),
+        counted as (
+            select wiki, page_id, cast([{monthly}] as BIGINT[]) as monthly from read group by wiki, page_id
+        ),
+        ranked as (select wiki, page_id, list_median(monthly) as views, monthly from counted)
+        select wiki, page_id, title, views, monthly
+        from ranked join named using (wiki, page_id)
+        where views > 0
+        qualify row_number() over (partition by wiki order by views desc, page_id) <= {int(top)}
+        order by wiki, views desc, page_id
+        """,
+    )
+
+
+def candidate_pages(state: State, wiki: str) -> list[int]:
+    rows = state.con.execute(
+        f"select page_id from {state.table('candidates')} where wiki = ? order by views desc, page_id", [wiki]
+    ).fetchall()
+    return [page for (page,) in rows]
+
+
+def article_items(state: State) -> list[str]:
+    """The Wikidata IDs of the candidates that are articles."""
+    rows = state.con.execute(
+        f"select distinct p.qid from {state.table('candidates')} as c "
+        f"join {state.table('pages', PAGES)} as p using (wiki, page_id) where {ARTICLE} order by 1"
+    ).fetchall()
+    return [qid for (qid,) in rows]
+
+
+def regions(thing: ThingFacts, refs: Refs) -> list[str]:
+    """The ISO codes of the countries the thing belongs to: by place, citizenship, origin or league."""
+    countries = [value for prop in ("P17", "P27", "P495") for value in thing.values(prop)]
+    countries += [country for league in thing.values("P118") for country in refs.countries(league)]
+    return sorted({code for country in countries if (code := refs.iso2(country))})
+
+
+def _columns(languages: Sequence[str]) -> dict[str, str]:
+    names = ", ".join(f'"{lang}" STRUCT("name" VARCHAR, "accept" VARCHAR[])' for lang in languages)
+    return {
+        "id": "VARCHAR",
+        "kind": "VARCHAR",
+        "category": "VARCHAR",
+        "regions": "VARCHAR[]",
+        "fame": "DOUBLE",
+        "fame_parts": "STRUCT(views DOUBLE, affinity DOUBLE, home BOOLEAN, raw DOUBLE)",
+        "names": f"STRUCT({names})",
+    }
+
+
+def _refs(state: State) -> Refs:
+    read = ["qid", "label", "p31", "p279", "p17", "iso2"]
+    rows = state.con.execute(f"select {', '.join(read)} from {state.table('refs', REFS)}").fetchall()
+    return Refs(dict(zip(read, row, strict=True)) for row in rows)
+
+
+def _audience(state: State, profile: Profile, months: Sequence[str]) -> float:
+    """The views of the profile's wikis together in an average month."""
+    (total,) = state.con.execute(
+        f"select sum(total_views) from {state.table('pageview_months', MONTHS)} "
+        "where list_contains(?, wiki) and list_contains(?, month)",
+        [_wikis(profile), list(months)],
+    ).fetchone()
+    if not total:
+        raise NoMonths(f"no page views are stored for {', '.join(months)}")
+    return total / len(months)
+
+
+def _others(state: State) -> list[dict]:
+    """A `dropped` row for each candidate that is not an article with an item."""
+    rows = state.con.execute(
+        f"""
+        select c.wiki, c.page_id, coalesce(p.title, c.title), p.qid, c.views,
+            case when coalesce(p.missing, true) then 'missing-page'
+                when p.ns <> 0 then 'not-article' else 'no-item' end,
+            ''
+        from {state.table("candidates")} as c
+        left join {state.table("pages", PAGES)} as p using (wiki, page_id)
+        where not {ARTICLE}
+        """
+    ).fetchall()
+    return [dict(zip(DROPPED, row, strict=True)) for row in rows]
+
+
+def _items(state: State, properties: set[str]) -> Iterator[tuple]:
+    """Each item among the candidates: its pages, most-viewed first, and what is stored of it."""
+    entities = state.table("entities", ENTITIES)
+    # The state does not keep the order of an item's claims, so they are read in one that never changes.
+    cursor = state.con.cursor().execute(
+        f"""
+        with page as (
+            select c.wiki, c.page_id, p.title, c.title as dump_title, c.views, c.monthly, p.qid
+            from {state.table("candidates")} as c
+            join {state.table("pages", PAGES)} as p using (wiki, page_id)
+            where {ARTICLE}
+        ),
+        item as (
+            select qid, list({{'wiki': wiki, 'page_id': page_id, 'title': title, 'dump_title': dump_title,
+                'views': views, 'monthly': monthly}} order by views desc, wiki, page_id) as pages
+            from page group by qid
+        ),
+        fact as (
+            select c.qid, list({{'property': c.property, 'value_type': c.value_type, 'value': c.value,
+                'rank': c.rank}} order by c.property, try_cast(substr(c.value, 2) as bigint), c.value,
+                c.claim_hash) as claims
+            from {state.table("claims", CLAIMS)} as c
+            join {entities} as e on e.qid = c.qid and e.checked_on = c.last_seen
+            where c.property in ({", ".join(quote(prop) for prop in sorted(properties))})
+                and c.qid in (select qid from item)
+            group by c.qid
+        )
+        select i.qid, i.pages, e.qid is not null, e.labels, e.aliases, f.claims, q.qrank
+        from item as i
+        left join {entities} as e on e.qid = i.qid
+        left join fact as f on f.qid = i.qid
+        left join {state.table("qrank", QRANK)} as q on q.qid = i.qid
+        """
+    )
+    while rows := cursor.fetchmany(1000):
+        yield from rows
+
+
+def build_things(
+    state: State, profile: Profile, months: Sequence[str], keep: int | None = None
+) -> dict[str, int]:
+    """Sorts the candidates into `things` and `dropped`. Counts the things kept and, by reason, the pages dropped."""
+    rules = load_rules(profile)
+    kinds, internal = load_kinds(profile)
+    refs = _refs(state)
+    audience = _audience(state, profile, months)
+    (world,) = state.con.execute(f"select max(total) from {state.table('qrank_meta', META)}").fetchone()
+    fame, home, languages = profile.fame, set(profile.audience.home), profile.audience.languages
+
+    def judge(thing: ThingFacts, pages: list[dict], qrank: int | None) -> dict | Dropped:
+        sorted_as = classify(thing, kinds, internal, refs, profile.categories)
+        if isinstance(sorted_as, Dropped):
+            return sorted_as
+        titles = {lang_of(page["wiki"]): page["title"] for page in reversed(pages)}
+        names = {lang: name_in(thing, lang, titles.get(lang)) for lang in languages}
+        if not any(names.values()):
+            return Dropped("no-name")
+        texts = [text for name in names.values() if name for text in (name["name"], *name["accept"])]
+        texts += [page[title] for page in pages for title in ("title", "dump_title")]
+        if rule := excluded_by(thing, texts, rules, refs):
+            return Dropped(f"excluded:{rule}")
+        views = median_views([sum(month) for month in zip(*(page["monthly"] for page in pages), strict=True)])
+        near = affinity(views / audience, qrank / world if qrank and world else None, fame.affinity_clamp)
+        where = regions(thing, refs)
+        at_home = any(code in home for code in where)
+        raw = raw_fame(views, near, at_home, fame.w_affinity, fame.w_home)
+        parts = {"views": views, "affinity": round(near, 6), "home": at_home, "raw": round(raw, 6)}
+        return {
+            "id": f"wd:{thing.qid}",
+            "kind": sorted_as.kind,
+            "category": sorted_as.category,
+            "regions": where,
+            "fame_parts": parts,
+            "names": names,
+        }
+
+    def rows(pages: list[dict], qid: str, why: Dropped) -> list[dict]:
+        return [
+            {**{name: page[name] for name in DROPPED if name in page}, "qid": qid, **why._asdict()}
+            for page in pages
+        ]
+
+    dropped = _others(state)
+    found: list[tuple[dict, list[dict]]] = []
+    for qid, pages, stored, labels, aliases, claims, qrank in _items(state, READ | rule_properties(rules)):
+        if not stored:
+            dropped += rows(pages, qid, Dropped("no-item", qid))
+            continue
+        by_property: dict[str, list[tuple[str, str, str]]] = {}
+        for claim in claims or []:
+            by_property.setdefault(claim["property"], []).append(
+                (claim["value_type"], claim["value"], claim["rank"])
+            )
+        verdict = judge(ThingFacts(qid, json.loads(labels), json.loads(aliases), by_property), pages, qrank)
+        if isinstance(verdict, Dropped):
+            dropped += rows(pages, qid, verdict)
+        else:
+            found.append((verdict, pages))
+    # The rounded score sorts, so the order can be checked against what the table holds.
+    found.sort(key=lambda entry: (-entry[0]["fame_parts"]["raw"], entry[0]["id"]))
+    cut = profile.things.keep if keep is None else keep
+    for thing, pages in found[cut:]:
+        dropped += rows(pages, thing["id"].removeprefix("wd:"), Dropped("below-cut"))
+    kept = [thing for thing, _ in found[:cut]]
+    things = (
+        {**thing, "fame": round((len(kept) - place) / len(kept), 6)} for place, thing in enumerate(kept)
+    )
+    state.write("things", things, _columns(languages))
+    state.write("dropped", dropped, DROPPED)
+    return {"kept": len(kept), **dict(sorted(Counter(row["reason"] for row in dropped).items()))}

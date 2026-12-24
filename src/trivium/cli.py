@@ -20,7 +20,11 @@ from trivium.sources.pageviews import (
     months_before,
 )
 from trivium.sources.qrank import load_qrank
+from trivium.sources.wiki import resolve_pages
+from trivium.sources.wikidata import sync_entities, sync_refs
 from trivium.state import State
+from trivium.things import build
+from trivium.things.screening import load_rules, rule_properties
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -74,7 +78,7 @@ def _one_line(command: str) -> Iterator[None]:
     """Ends the command with one line, not a traceback, when a source lets it down."""
     try:
         yield
-    except (HttpError, httpx.TransportError, IncompleteMonth, DumpOrderError) as error:
+    except (HttpError, httpx.TransportError, IncompleteMonth, DumpOrderError, build.NoMonths) as error:
         typer.echo(f"{command} failed: {error}", err=True)
         raise typer.Exit(1) from error
 
@@ -121,3 +125,42 @@ def fame(
             else:
                 raise IncompleteMonth(f"{month}: Wikimedia has no file for this month")
         load_qrank(http, store, today)
+
+
+@app.command()
+def things(
+    profile: ProfileFile,
+    state: StateFolder,
+    now: Now = None,
+    candidates: Annotated[int | None, typer.Option(help="Take this many pages from each wiki.")] = None,
+    keep: Annotated[int | None, typer.Option(help="Keep this many things.")] = None,
+    contact: Contact = None,
+) -> None:
+    """Names, sorts and screens each wiki's most-read pages into the things the audience knows."""
+    settings = load_profile(profile)
+    try:
+        rules = load_rules(settings)
+    except ValueError as error:
+        raise typer.BadParameter(str(error), param_hint="--profile") from error
+    today = _moment(now).date()
+    http = _connect(contact)
+    store = State(state)
+    began = datetime.now(UTC)
+    counts: dict[str, int] = {}
+    ok = False
+    try:
+        with _one_line("things"):
+            months = build.stored_months(store, settings)
+            counts["candidates"] = build.candidates(store, settings, months, candidates)
+            counts["resolved"] = sum(
+                resolve_pages(http, store, wiki, build.candidate_pages(store, wiki), today)
+                for wiki in dict.fromkeys(settings.audience.wikis)
+            )
+            items = build.article_items(store)
+            counts |= sync_entities(http, store, items, settings.audience.languages, today)
+            sync_refs(http, store, today, rule_properties(rules))
+            counts |= build.build_things(store, settings, months, keep)
+        ok = True
+    finally:
+        store.log_run("things", ok, counts, began, datetime.now(UTC))
+    typer.echo("things: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))

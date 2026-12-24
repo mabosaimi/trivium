@@ -5,6 +5,8 @@ from trivium.http import Http
 from trivium.state import State, quote
 
 QRANK_URL = "https://qrank.toolforge.org/download/qrank.csv.gz"
+QRANK = {"qid": "VARCHAR", "qrank": "BIGINT"}
+META = {"fetched_on": "DATE", "total": "BIGINT"}
 
 log = logging.getLogger(__name__)
 

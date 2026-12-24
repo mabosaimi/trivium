@@ -1,8 +1,14 @@
+import json
 from collections.abc import Callable, Sequence
+from datetime import date
+from pathlib import Path
 
 import httpx
+import yaml
 
 from trivium.http import Http
+from trivium.sources import pageviews, qrank, wiki, wikidata
+from trivium.state import State
 from trivium.things.facts import Refs, ThingFacts
 
 # One month's file in miniature: ar.wikipedia among its neighbours, with page 7087 under three titles.
@@ -66,46 +72,227 @@ def facts(qid="Q9000000002", labels=None, aliases=None, deprecated=None, **claim
 
 
 # Real rows, read from Wikidata on 2026-12-24 and cut down to the links the tests use.
-REFS = Refs(
-    [
-        {"qid": "Q110571169", "label": "city in Saudi Arabia", "p279": ["Q515"]},
-        {"qid": "Q515", "label": "city", "p279": ["Q7930989"]},
-        {"qid": "Q486972", "label": "human settlement"},
-        {"qid": "Q116291701", "label": "holy city of Islam", "p279": ["Q116291627"]},
-        {"qid": "Q692581", "label": "holy city", "p279": ["Q7930989"]},
-        {"qid": "Q63952888", "label": "anime television series", "p279": ["Q21191019"]},
-        {"qid": "Q21191019", "label": "Japanese television series", "p279": ["Q5398426"]},
-        {"qid": "Q476028", "label": "association football club", "p279": ["Q17270000", "Q847017"]},
-        {"qid": "Q10800557", "label": "film actor", "p279": ["Q33999"]},
-        {"qid": "Q488111", "label": "pornographic film actor", "p279": ["Q10800557", "Q852857", "Q33999"]},
-        {"qid": "Q1027930", "label": "webcam model", "p279": ["Q3286043", "Q852857"]},
-        {"qid": "Q3286043", "label": "erotic photography model", "p279": ["Q4610556", "Q852857"]},
-        {"qid": "Q185529", "label": "pornographic film", "p31": ["Q201658"], "p279": ["Q291"]},
-        {"qid": "Q131524", "label": "entrepreneur", "p279": ["Q43845"]},
+REF_ROWS = [
+    {"qid": "Q110571169", "label": "city in Saudi Arabia", "p279": ["Q515"]},
+    {"qid": "Q515", "label": "city", "p279": ["Q7930989"]},
+    {"qid": "Q486972", "label": "human settlement"},
+    {"qid": "Q116291701", "label": "holy city of Islam", "p279": ["Q116291627"]},
+    {"qid": "Q692581", "label": "holy city", "p279": ["Q7930989"]},
+    {"qid": "Q63952888", "label": "anime television series", "p279": ["Q21191019"]},
+    {"qid": "Q21191019", "label": "Japanese television series", "p279": ["Q5398426"]},
+    {"qid": "Q476028", "label": "association football club", "p279": ["Q17270000", "Q847017"]},
+    {"qid": "Q10800557", "label": "film actor", "p279": ["Q33999"]},
+    {"qid": "Q488111", "label": "pornographic film actor", "p279": ["Q10800557", "Q852857", "Q33999"]},
+    {"qid": "Q1027930", "label": "webcam model", "p279": ["Q3286043", "Q852857"]},
+    {"qid": "Q3286043", "label": "erotic photography model", "p279": ["Q4610556", "Q852857"]},
+    {"qid": "Q185529", "label": "pornographic film", "p31": ["Q201658"], "p279": ["Q291"]},
+    {"qid": "Q131524", "label": "entrepreneur", "p279": ["Q43845"]},
+    {
+        "qid": "Q1153767",
+        "label": "platform as a service",
+        "p31": ["Q268592"],
+        "p279": ["Q1382299", "Q483639", "Q241317"],
+    },
+    {"qid": "Q4167836", "label": "Wikimedia category", "p279": ["Q17442446"]},
+    {"qid": "Q1476165", "label": "Prime Minister of Iraq", "p31": ["Q294414"], "p279": ["Q14212"]},
+    {"qid": "Q14212", "label": "prime minister", "p279": ["Q2285706", "Q83307"]},
+    {"qid": "Q2285706", "label": "head of government", "p279": ["Q82955", "Q294414"]},
+    {"qid": "Q12251224", "label": "Crown Prince of Saudi Arabia", "p31": ["Q207293"]},
+    {"qid": "Q207293", "label": "crown prince", "p279": ["Q2747456"]},
+    {"qid": "Q2747456", "label": "prince", "p279": ["Q2478141"]},
+    {
+        "qid": "Q3346582",
+        "label": "UNHCR Goodwill Ambassador",
+        "p31": ["Q480319", "Q4164871"],
+        "p279": ["Q5583669"],
+    },
+    {"qid": "Q5583669", "label": "goodwill ambassador", "p279": ["Q662729"]},
+    {"qid": "Q31711", "label": "House of Saud", "p31": ["Q2006518"], "p17": ["Q851"]},
+    {"qid": "Q255633", "label": "Saudi Pro League", "p31": ["Q15991303"], "p17": ["Q851"]},
+    {"qid": "Q851", "label": "Saudi Arabia", "iso2": "SA"},
+    {"qid": "Q45", "label": "Portugal", "iso2": "PT"},
+    {"qid": "Q124943", "label": "Kingdom of Egypt", "p31": ["Q3024240"]},
+]
+REFS = Refs(REF_ROWS)
+TODAY = date(2026, 12, 24)
+CITY = {"P31": ["Q110571169"]}
+
+
+def page(page_id: int, views: list[int], **over) -> dict:
+    """A page as `seed` and `wikimedia` take it: an Arabic article whose item was never stored."""
+    return {
+        "wiki": "ar.wikipedia",
+        "page_id": page_id,
+        "title": f"صفحة {page_id}",
+        "views": views,
+        "ns": 0,
+        "qid": f"Q{page_id}",
+        "missing": False,
+        "facts": None,
+        "qrank": None,
+        **over,
+    }
+
+
+def city(page_id: int, views: list[int], **over) -> dict:
+    """A page nothing drops: its item is a city."""
+    return page(page_id, views, facts=facts(f"Q{page_id}", **CITY), **over)
+
+
+def reference(**over) -> dict:
+    """The Arabic reference profile as data. `keep`, `candidates`, `wikis`, `languages` and `home` go where they live."""
+    data = yaml.safe_load(Path("profiles/reference-ar.yaml").read_text(encoding="utf-8"))
+    homes = {
+        "keep": "things",
+        "candidates": "things",
+        "wikis": "audience",
+        "languages": "audience",
+        "home": "audience",
+    }
+    for name, value in over.items():
+        (data[homes[name]] if name in homes else data)[name] = value
+    return data
+
+
+def seed(
+    tmp_path: Path,
+    pages: list[dict],
+    months: Sequence[str] = ("2026-09", "2026-10", "2026-11"),
+    total_views: int | None = None,
+    qrank_total: int = 1_000_000,
+) -> State:
+    """A state as the earlier steps would leave it, holding these pages.
+
+    A page is {wiki, page_id, title, views, ns, qid, missing, facts, qrank}, with an optional dump_title.
+    Each wiki's monthly total is `total_views`, or else the views of its pages added up.
+    """
+    state = State(tmp_path / "state")
+    totals = []
+    for name in sorted({page["wiki"] for page in pages}):
+        for slot, month in enumerate(months):
+            rows = [
+                {
+                    "page_id": page["page_id"],
+                    "views": page["views"][slot],
+                    "title": page.get("dump_title", page["title"].replace(" ", "_")),
+                }
+                for page in pages
+                if page["wiki"] == name and page["views"][slot]
+            ]
+            state.write(f"pageviews/{name}/{month}", rows, pageviews.VIEWS)
+            total = total_views or sum(row["views"] for row in rows)
+            totals.append(
+                {"wiki": name, "month": month, "total_views": total, "pages": len(rows), "kept": len(rows)}
+            )
+    state.write("pageview_months", [{**row, "bytes_read": 0} for row in totals], pageviews.MONTHS)
+    resolved = [
         {
-            "qid": "Q1153767",
-            "label": "platform as a service",
-            "p31": ["Q268592"],
-            "p279": ["Q1382299", "Q483639", "Q241317"],
-        },
-        {"qid": "Q4167836", "label": "Wikimedia category", "p279": ["Q17442446"]},
-        {"qid": "Q1476165", "label": "Prime Minister of Iraq", "p31": ["Q294414"], "p279": ["Q14212"]},
-        {"qid": "Q14212", "label": "prime minister", "p279": ["Q2285706", "Q83307"]},
-        {"qid": "Q2285706", "label": "head of government", "p279": ["Q82955", "Q294414"]},
-        {"qid": "Q12251224", "label": "Crown Prince of Saudi Arabia", "p31": ["Q207293"]},
-        {"qid": "Q207293", "label": "crown prince", "p279": ["Q2747456"]},
-        {"qid": "Q2747456", "label": "prince", "p279": ["Q2478141"]},
-        {
-            "qid": "Q3346582",
-            "label": "UNHCR Goodwill Ambassador",
-            "p31": ["Q480319", "Q4164871"],
-            "p279": ["Q5583669"],
-        },
-        {"qid": "Q5583669", "label": "goodwill ambassador", "p279": ["Q662729"]},
-        {"qid": "Q31711", "label": "House of Saud", "p31": ["Q2006518"], "p17": ["Q851"]},
-        {"qid": "Q255633", "label": "Saudi Pro League", "p31": ["Q15991303"], "p17": ["Q851"]},
-        {"qid": "Q851", "label": "Saudi Arabia", "iso2": "SA"},
-        {"qid": "Q45", "label": "Portugal", "iso2": "PT"},
-        {"qid": "Q124943", "label": "Kingdom of Egypt", "p31": ["Q3024240"]},
+            "wiki": page["wiki"],
+            "page_id": page["page_id"],
+            "ns": None if page["missing"] else page["ns"],
+            "title": None if page["missing"] else page["title"],
+            "qid": None if page["missing"] else page["qid"],
+            "missing": page["missing"],
+            "resolved_on": TODAY,
+        }
+        for page in pages
     ]
-)
+    state.write("pages", resolved, wiki.PAGES)
+    things = {page["qid"]: page["facts"] for page in pages if page["facts"]}
+    stamps = {"lastrevid": 1, "modified": "2026-12-20T10:00:00Z", "fetched_on": TODAY, "checked_on": TODAY}
+    entities = [
+        {
+            "qid": qid,
+            "labels": json.dumps(thing.labels, ensure_ascii=False),
+            "aliases": json.dumps(thing.aliases, ensure_ascii=False),
+            **stamps,
+        }
+        for qid, thing in things.items()
+    ]
+    state.write("entities", entities, wikidata.ENTITIES)
+    claims = [
+        {
+            "qid": qid,
+            "property": prop,
+            "value_type": value_type,
+            "value": value,
+            "rank": rank,
+            "qualifiers": "{}",
+            "claim_hash": f"{prop}:{number}",
+            "first_seen": TODAY,
+            "last_seen": TODAY,
+        }
+        for qid, thing in things.items()
+        for prop, group in thing.claims.items()
+        for number, (value_type, value, rank) in enumerate(group)
+    ]
+    state.write("claims", claims, wikidata.CLAIMS)
+    ranks = {page["qid"]: page["qrank"] for page in pages if page["qrank"] is not None}
+    state.write("qrank", [{"qid": qid, "qrank": rank} for qid, rank in ranks.items()], qrank.QRANK)
+    state.write("qrank_meta", [{"fetched_on": TODAY, "total": qrank_total}], qrank.META)
+    state.write("refs", [{**row, "fetched_on": TODAY} for row in REF_ROWS], wikidata.REFS)
+    return state
+
+
+def _statement(prop: str, datatype: str, value_type: str, value, rank: str = "normal") -> dict:
+    snak = {"snaktype": value_type, "property": prop, "datatype": datatype}
+    if value_type not in ("somevalue", "novalue"):
+        snak = {**snak, "snaktype": "value", "datavalue": {"value": value}}
+    return {"mainsnak": snak, "type": "statement", "rank": rank}
+
+
+def _item_json(qid: str, thing: ThingFacts) -> dict:
+    """A thing as Wikidata's API returns it. Its claims are item values, unknown or none."""
+    return {
+        "id": qid,
+        "lastrevid": 1,
+        "modified": "2026-12-20T10:00:00Z",
+        "labels": {lang: {"language": lang, "value": text} for lang, text in thing.labels.items()},
+        "aliases": {
+            lang: [{"language": lang, "value": text} for text in group]
+            for lang, group in thing.aliases.items()
+        },
+        "claims": {
+            prop: [
+                _statement(prop, "wikibase-item", kind, {"id": value}, rank) for kind, value, rank in group
+            ]
+            for prop, group in thing.claims.items()
+        },
+    }
+
+
+def _ref_json(row: dict) -> dict:
+    claims = {
+        prop: [_statement(prop, "wikibase-item", "item", {"id": qid}) for qid in row[key]]
+        for prop, key in (("P31", "p31"), ("P279", "p279"), ("P17", "p17"))
+        if row.get(key)
+    }
+    if row.get("iso2"):
+        claims["P297"] = [_statement("P297", "external-id", "string", row["iso2"])]
+    return {"id": row["qid"], "labels": {"en": {"language": "en", "value": row["label"]}}, "claims": claims}
+
+
+def wikimedia(
+    pages: list[dict], refs: Sequence[dict] = REF_ROWS
+) -> Callable[[httpx.Request], httpx.Response]:
+    """The wikis' APIs and Wikidata's, answering for these pages and these referenced items."""
+    known = {(page["wiki"], page["page_id"]): page for page in pages}
+    items = {row["qid"]: _ref_json(row) for row in refs}
+    items |= {page["qid"]: _item_json(page["qid"], page["facts"]) for page in pages if page["facts"]}
+
+    def reply(request: httpx.Request) -> httpx.Response:
+        params = request.url.params
+        if request.url.host == "www.wikidata.org":
+            found = {qid: items.get(qid, {"id": qid, "missing": ""}) for qid in params["ids"].split("|")}
+            return httpx.Response(200, json={"entities": found, "success": 1})
+        answered = []
+        for page_id in map(int, params["pageids"].split("|")):
+            page = known.get((request.url.host.removesuffix(".org"), page_id))
+            if page is None or page["missing"]:
+                answered.append({"pageid": page_id, "missing": True})
+                continue
+            props = {"pageprops": {"wikibase_item": page["qid"]}} if page["qid"] else {}
+            answered.append({"pageid": page_id, "ns": page["ns"], "title": page["title"], **props})
+        return httpx.Response(200, json={"batchcomplete": True, "query": {"pages": answered}})
+
+    return reply
