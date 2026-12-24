@@ -1,0 +1,25 @@
+# For agents
+
+`docs/design.md` is the spec. Read the part you are changing first.
+
+## Check
+
+`tools/check.sh` must pass before every commit. `uv run ruff format .` fixes the formatting it complains about.
+
+## Writing
+
+- Short. Say a thing once.
+- No em-dash or en-dash. The check covers files; commit messages are on you.
+- A comment says why, and only when the code cannot. No docstring that repeats a signature.
+- Docs say what the design is, not how it was reached or who chose it.
+- Commits: `type(scope): subject`, lowercase, no trailing period, no trailers.
+
+## Rules a check cannot hold
+
+- No app that uses the engine is named or special-cased: not in code, data, profiles, tests, docs or commit messages.
+- A new dependency needs its reason in the commit message.
+- Treat every commit as public: no private data, nothing fetched. The check catches local paths.
+
+## This file
+
+Add a line when an agent got something wrong or had to learn it the hard way, in the same commit. Delete a line when it stops being true or when `tools/check.sh` can enforce it.

@@ -1,0 +1,26 @@
+[project]
+name = "trivium"
+version = "0.1.0"
+description = "Builds what an audience knows from open data: things, then statements, then questions."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["typer", "pydantic>=2", "duckdb>=2", "httpx", "pyyaml"]
+
+[project.scripts]
+trivium = "trivium.cli:app"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

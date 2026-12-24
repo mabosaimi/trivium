@@ -1,0 +1,102 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, model_validator
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Audience(Model):
+    languages: list[str]
+    wikis: list[str]
+    home: list[str] = []
+
+
+class FameSettings(Model):
+    months: int = 12
+    monthly_keep: int = 200_000
+    total_tolerance: float = 0.005
+    w_affinity: float = 0.25
+    w_home: float = 0.5
+    affinity_clamp: float = 3.0
+
+
+class ThingsSettings(Model):
+    keep: int = 20_000
+    candidates: int = 60_000
+
+
+class KindRow(Model):
+    kind: str
+    category: str
+    classes: list[str] = []
+    occupations: list[str] = []
+
+
+class Condition(Model):
+    property: str | None = None
+    under: list[str] | None = None
+    present: bool | None = None
+    living: bool | None = None
+    keywords: list[str] | None = None
+    any: list[Condition] | None = None
+    all: list[Condition] | None = None
+
+    @model_validator(mode="after")
+    def _one_form(self) -> Condition:
+        on_property = self.property is not None or self.under is not None or self.present is not None
+        others = [self.living, self.keywords, self.any, self.all]
+        if on_property + sum(v is not None for v in others) != 1:
+            raise ValueError("a condition takes exactly one of: property, living, keywords, any, all")
+        if on_property and (self.property is None or (self.under is None) == (self.present is None)):
+            raise ValueError("a property condition needs the property and either `under` or `present`")
+        return self
+
+
+class Purpose(Model):
+    weights: dict[str, float]
+
+
+class PoolDef(Model):
+    layer: Literal["things"]
+    purpose: str
+    size: int
+    categories: list[str] | None = None
+    min_per_category: int = 0
+    lang: str | None = None
+
+
+class Profile(Model):
+    name: str
+    audience: Audience
+    categories: list[str]
+    mapping: dict[str, str] = {}
+    kinds: list[KindRow] = []
+    exclude: list[str] = ["adult"]
+    exclusions: dict[str, Condition] = {}
+    fame: FameSettings = FameSettings()
+    things: ThingsSettings = ThingsSettings()
+    pools: dict[str, PoolDef] = {}
+    purposes: dict[str, Purpose] = {}
+
+    @model_validator(mode="after")
+    def _pools_fit(self) -> Profile:
+        for name, pool in self.pools.items():
+            unknown = [c for c in pool.categories or [] if c not in self.categories]
+            if unknown:
+                raise ValueError(f"pool {name}: categories not in the profile: {', '.join(unknown)}")
+            count = len(pool.categories or self.categories)
+            if pool.min_per_category * count > pool.size:
+                raise ValueError(
+                    f"pool {name}: {count} categories at {pool.min_per_category} each do not fit in {pool.size}"
+                )
+        return self
+
+
+def load_profile(path: Path) -> Profile:
+    return Profile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))

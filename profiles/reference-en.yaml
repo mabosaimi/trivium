@@ -1,0 +1,10 @@
+name: reference-en
+audience:
+  languages: [en]
+  wikis: [en.wikipedia]
+  home: []
+categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food]
+exclude: [adult]
+things: { keep: 20000, candidates: 60000 }
+pools:
+  names: { layer: things, purpose: known, size: 2000 }
