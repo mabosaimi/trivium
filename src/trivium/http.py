@@ -12,6 +12,8 @@ CHUNK = 1024 * 1024
 # Requests a minute. Wikimedia allows 10 with no contact in the User-Agent and 200 with one.
 ANONYMOUS = 8
 KNOWN = 150
+# The token is Wikimedia's. No other host is sent it.
+TOKEN_HOSTS = ("wikipedia.org", "wikidata.org", "wikimedia.org")
 
 
 class HttpError(Exception):
@@ -52,10 +54,10 @@ class Http:
         identity = f" ({contact})" if contact else ""
         self.user_agent = f"trivium-bot/{__version__}{identity} httpx/{httpx.__version__}"
         self.per_minute = per_minute or (KNOWN if contact or token else ANONYMOUS)
-        headers = {"User-Agent": self.user_agent}
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
-        self._client = httpx.Client(headers=headers, transport=transport, follow_redirects=True, timeout=60)
+        self._token = token
+        self._client = httpx.Client(
+            headers={"User-Agent": self.user_agent}, transport=transport, follow_redirects=True, timeout=60
+        )
         self._sleep = sleep
         self._clock = clock
         self._last: float | None = None
@@ -101,12 +103,17 @@ class Http:
             attempt += 1
             if not stream:
                 self._pace()
+            request = self._client.build_request("GET", url, params=params)
+            host = request.url.host
+            if self._token and any(host == known or host.endswith(f".{known}") for known in TOKEN_HOSTS):
+                request.headers["Authorization"] = f"Bearer {self._token}"
             try:
-                response = self._client.send(
-                    self._client.build_request("GET", url, params=params), stream=stream
-                )
-            except httpx.TimeoutException:
-                failure, wait = HttpError(f"timed out: {url}"), 2.0**attempt
+                response = self._client.send(request, stream=stream)
+            except httpx.TransportError as error:
+                # A stream's reader starts the file again itself, so only a slow start is retried here.
+                if stream and not isinstance(error, httpx.TimeoutException):
+                    raise
+                failure, wait = HttpError(f"no answer: {url}"), 2.0**attempt
             else:
                 status = response.status_code
                 if status < 400:

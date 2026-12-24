@@ -43,6 +43,12 @@ def test_an_audience_needs_a_language_and_a_wiki(tmp_path, part):
         load_profile(profile_file(tmp_path, audience={**BASE["audience"], part: []}))
 
 
+@pytest.mark.parametrize("wiki", ["ar.wikipedia.org", "example.org/x#", "AR.wikipedia"])
+def test_a_wiki_is_named_as_the_dumps_name_it(tmp_path, wiki):
+    with pytest.raises(ValueError, match="audience.wikis"):
+        load_profile(profile_file(tmp_path, audience={**BASE["audience"], "wikis": [wiki]}))
+
+
 def test_a_layer_not_built_yet_is_an_error(tmp_path):
     with pytest.raises(ValueError, match="questions"):
         load_profile(profile_file(tmp_path, pools={"q": {**POOL, "layer": "questions"}}))

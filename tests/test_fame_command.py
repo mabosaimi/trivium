@@ -236,6 +236,13 @@ def test_the_download_stops_once_the_wikis_are_read(tmp_path, monkeypatch):
     assert s.con.execute(f"select bytes_read from {s.table('pageview_months')}").fetchone() == (len(first),)
 
 
+def test_a_dropped_qrank_download_is_tried_again(tmp_path):
+    h, sent, _ = client([httpx.ReadError("dropped"), httpx.Response(200, content=QRANK)])
+    s = State(tmp_path / "state")
+    load_qrank(h, s, date(2026, 12, 24))
+    assert len(sent) == 2 and s.exists("qrank_meta")
+
+
 def test_qrank_is_loaded_once_a_month(tmp_path):
     h, sent, _ = client(lambda r: httpx.Response(200, content=QRANK), per_minute=6000)
     s = State(tmp_path / "state")

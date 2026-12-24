@@ -1,11 +1,14 @@
 import logging
 from datetime import date
 
+import httpx
+
 from trivium.http import Http
 from trivium.state import State, quote
 
 QRANK_URL = "https://qrank.toolforge.org/download/qrank.csv.gz"
 QRANK = {"qid": "VARCHAR", "qrank": "BIGINT"}
+DOWNLOADS = 3
 META = {"fetched_on": "DATE", "total": "BIGINT"}
 
 log = logging.getLogger(__name__)
@@ -21,9 +24,15 @@ def load_qrank(http: Http, state: State, today: date, max_age_days: int = 30) ->
     state.root.mkdir(parents=True, exist_ok=True)
     download = state.root / "qrank.csv.gz"
     try:
-        with download.open("wb") as out:
-            for chunk in http.stream(QRANK_URL):
-                out.write(chunk)
+        for attempt in range(1, DOWNLOADS + 1):
+            try:
+                with download.open("wb") as out:
+                    for chunk in http.stream(QRANK_URL):
+                        out.write(chunk)
+                break
+            except httpx.TransportError:
+                if attempt == DOWNLOADS:
+                    raise
         items = state.write(
             "qrank",
             f"select Entity as qid, QRank as qrank from read_csv({quote(str(download))}, header = true, "

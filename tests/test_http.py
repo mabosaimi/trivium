@@ -96,8 +96,9 @@ def test_gives_up_after_five_tries():
     assert len(sent) == 5 and slept == [2, 4, 8, 16] and e.value.status == 500
 
 
-def test_a_timeout_is_tried_again():
-    h, sent, slept = client([httpx.ReadTimeout("slow"), httpx.Response(200, json=OK)], per_minute=6000)
+@pytest.mark.parametrize("failure", [httpx.ReadTimeout("slow"), httpx.ReadError("dropped")])
+def test_a_request_that_got_no_answer_is_tried_again(failure):
+    h, sent, slept = client([failure, httpx.Response(200, json=OK)], per_minute=6000)
     assert h.get_json("https://example.org/a") == OK and len(sent) == 2 and slept == [2]
 
 
@@ -116,10 +117,18 @@ def test_an_api_error_carries_its_code():
     assert e.value.code == "no-such-entity" and e.value.data["id"] == "Q999999999999"
 
 
-def test_token_is_sent_as_bearer():
-    h, sent, _ = client([httpx.Response(200, json=OK)], token="abc")
-    h.get_json("https://example.org/a")
-    assert sent[0].headers["Authorization"] == "Bearer abc"
+def test_the_token_goes_to_wikimedia_only():
+    h, sent, _ = client(lambda r: httpx.Response(200, json=OK), token="abc")
+    hosts = [
+        "ar.wikipedia.org",
+        "www.wikidata.org",
+        "wikimedia.org",
+        "qrank.toolforge.org",
+        "notwikipedia.org",
+    ]
+    for host in hosts:
+        h.get_json(f"https://{host}/a")
+    assert [r.headers.get("Authorization") for r in sent] == ["Bearer abc"] * 3 + [None, None]
 
 
 def test_redirects_are_followed():

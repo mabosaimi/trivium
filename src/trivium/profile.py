@@ -1,19 +1,23 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+# A wiki as the page view files name it. The name becomes a host, so nothing else is taken.
+Wiki = Annotated[str, StringConstraints(pattern=r"^[a-z0-9-]+\.wikipedia$")]
+
+
 class Audience(Model):
     languages: list[str] = Field(min_length=1)
-    wikis: list[str] = Field(min_length=1)
+    wikis: list[Wiki] = Field(min_length=1)
     home: list[str] = []
 
 
