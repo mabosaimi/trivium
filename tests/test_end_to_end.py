@@ -47,6 +47,12 @@ def test_the_arabic_release(tmp_path):
     assert by["wd:Q76796"]["fame_parts"]["raw"] == pytest.approx(4.658539, abs=1e-4)
 
 
+def test_a_mirror_in_the_environment_does_not_reach_the_offline_run(tmp_path, monkeypatch):
+    monkeypatch.setenv("TRIVIUM_DUMPS", "https://mirror.example/wikimedia")
+    result, _ = run(tmp_path)
+    assert result.exit_code == 0, result.output
+
+
 def test_why_each_candidate_was_dropped(tmp_path):
     run(tmp_path)
     s = State(tmp_path / "state")

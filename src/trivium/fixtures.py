@@ -22,7 +22,8 @@ class FixtureTransport(httpx.BaseTransport):
 
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         host, path, params = request.url.host, request.url.path, request.url.params
-        if host == "dumps.wikimedia.org" and (found := DUMP.search(path)):
+        # By its path alone: the files may be asked from a mirror.
+        if found := DUMP.search(path):
             return self._file(self.root / "dumps" / f"pageviews-{found[1]}-user.bz2")
         if host == "wikimedia.org" and (found := TOTAL.search(path)):
             return self._file(self.root / "totals" / found[1] / f"{found[2]}.json")

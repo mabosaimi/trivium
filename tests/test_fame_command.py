@@ -344,6 +344,30 @@ def test_a_file_out_of_order_needs_a_full_scan(tmp_path, monkeypatch):
     assert stored_months(state) == ["2026-11"]
 
 
+def test_the_files_can_come_from_a_mirror(tmp_path, monkeypatch):
+    asked = []
+    good = serve()
+
+    def reply(request):
+        asked.append(str(request.url))
+        if request.url.host == "mirror.example":
+            return httpx.Response(200, content=DUMP)
+        return good(request)
+
+    mirror = "https://mirror.example/wikimedia"
+    result, state = fame(tmp_path, monkeypatch, reply, 1, "--dumps", mirror)
+    assert result.exit_code == 0, result.output
+    assert f"{mirror}/other/pageview_complete/monthly/2026/2026-11/pageviews-202611-user.bz2" in asked
+    assert not any("dumps.wikimedia.org" in url for url in asked)
+    # The month still stood against Wikimedia's own total, or it would not be stored.
+    assert stored_months(state) == ["2026-11"]
+
+
+def test_a_mirror_is_an_https_address(tmp_path, monkeypatch):
+    result, state = fame(tmp_path, monkeypatch, serve(), 1, "--dumps", "ftp://mirror.example/wikimedia")
+    assert result.exit_code == 2 and stored_months(state) == []
+
+
 def test_with_no_contact_it_says_how_slowly_it_runs(tmp_path, monkeypatch):
     result, _ = fame(tmp_path, monkeypatch, serve(), 1, per_minute=None)
     assert "8 requests a minute" in result.output.splitlines()[0]

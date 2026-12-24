@@ -10,7 +10,8 @@ import httpx
 from trivium.http import Http, HttpError
 from trivium.state import State, quote
 
-DUMP_URL = "https://dumps.wikimedia.org/other/pageview_complete/monthly/{y}/{y}-{m}/pageviews-{y}{m}-user.bz2"
+DUMPS = "https://dumps.wikimedia.org"
+DUMP_PATH = "/other/pageview_complete/monthly/{y}/{y}-{m}/pageviews-{y}{m}-user.bz2"
 TOTAL_URL = (
     "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/{wiki}/all-access/user/monthly/"
     "{y}{m}0100/{ny}{nm}0100"
@@ -263,6 +264,7 @@ def load_month(
     keep: int,
     tolerance: float,
     stop_early: bool = True,
+    dumps: str = DUMPS,
 ) -> bool:
     """Stores a month for the wikis that lack it. False when the file is not published yet."""
     missing = missing_wikis(state, wikis, month)
@@ -270,7 +272,8 @@ def load_month(
         return True
     year, number = month.split("-")
     try:
-        read = _download(http, state, DUMP_URL.format(y=year, m=number), missing, month, stop_early)
+        url = dumps.rstrip("/") + DUMP_PATH.format(y=year, m=number)
+        read = _download(http, state, url, missing, month, stop_early)
         if read is None:
             return False
         months, size = read

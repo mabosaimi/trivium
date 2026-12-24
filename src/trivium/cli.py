@@ -21,6 +21,7 @@ from trivium.outputs.review import write_review
 from trivium.pools import build_pools
 from trivium.profile import Profile, load_profile
 from trivium.sources.pageviews import (
+    DUMPS,
     DumpOrderError,
     IncompleteMonth,
     load_month,
@@ -45,6 +46,14 @@ Now = Annotated[
 Contact = Annotated[
     str | None,
     typer.Option("--contact", envvar="TRIVIUM_CONTACT", help="An https:// address for the User-Agent."),
+]
+Dumps = Annotated[
+    str,
+    typer.Option(
+        "--dumps",
+        envvar="TRIVIUM_DUMPS",
+        help="A mirror of dumps.wikimedia.org to read the page view files from.",
+    ),
 ]
 Fixtures = Annotated[
     Path | None,
@@ -141,8 +150,11 @@ def fame(
     max_new_months: Annotated[int | None, typer.Option(help="Stop after this many new months.")] = None,
     contact: Contact = None,
     fixtures: Fixtures = None,
+    dumps: Dumps = DUMPS,
 ) -> None:
     """Loads monthly page views, checked against Wikimedia's totals, and the global ranking."""
+    if not dumps.startswith("https://"):
+        raise typer.BadParameter("a mirror is an https:// address", param_hint="--dumps")
     settings = _profile(profile)
     today = _moment(now).date()
     http = _connect(contact, fixtures)
@@ -164,6 +176,7 @@ def fame(
                 settings.fame.monthly_keep,
                 settings.fame.total_tolerance,
                 stop_early=not full_scan,
+                dumps=dumps,
             ):
                 loaded += 1
             elif month == window[-1]:
@@ -292,9 +305,10 @@ def run(
     max_new_months: Annotated[int | None, typer.Option(help="Stop after this many new months.")] = None,
     contact: Contact = None,
     fixtures: Fixtures = None,
+    dumps: Dumps = DUMPS,
 ) -> None:
     """Runs every step in order: fame, things, pools, the checks and the release, then the review sheet."""
-    fame(profile, state, now, full_scan, max_new_months, contact, fixtures)
+    fame(profile, state, now, full_scan, max_new_months, contact, fixtures, dumps)
     things(profile, state, now, candidates, keep, contact, fixtures)
     pools(profile, state)
     # The release runs the checks itself and writes nothing when one fails.
