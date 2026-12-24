@@ -4,6 +4,23 @@ import httpx
 
 from trivium.http import Http
 
+# One month's file in miniature: ar.wikipedia among its neighbours, with page 7087 under three titles.
+SAMPLE = [
+    line.encode()
+    for line in [
+        "aa.wikipedia Main_Page 1 desktop 5 A5",
+        "ar.wikibooks كتاب 3 desktop 9 A9",
+        "ar.wikipedia - 7087 mobile-web 15 A15",
+        "ar.wikipedia الجزيرة_(قناة) 7087 desktop 17549 A1",
+        "ar.wikipedia الجزيرة_(قناة) 7087 mobile-web 100 A1",
+        "ar.wikipedia خاص:بحث null desktop 527648 A1",
+        "ar.wikipedia قناة_الجزيرة 7087 mobile-web 7344 A1",
+        "ar.wikipedia مصر 1299 desktop 40 A1",
+        "ar.wikiquote اقتباس 9 desktop 4 A4",
+        "en.wikipedia Main_Page 15580374 desktop 99 A99",
+    ]
+]
+
 
 def client(
     replies: Sequence[httpx.Response | Exception] | Callable[[httpx.Request], httpx.Response], **kw

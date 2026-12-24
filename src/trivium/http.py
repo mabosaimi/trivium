@@ -9,6 +9,9 @@ TRIES = 5
 LONGEST_WAIT = 300.0
 LAG_BUDGET = 1800.0
 CHUNK = 1024 * 1024
+# Requests a minute. Wikimedia allows 10 with no contact in the User-Agent and 200 with one.
+ANONYMOUS = 8
+KNOWN = 150
 
 
 class HttpError(Exception):
@@ -48,7 +51,7 @@ class Http:
             raise ValueError("the contact is an https:// address, never an email")
         identity = f" ({contact})" if contact else ""
         self.user_agent = f"trivium-bot/{__version__}{identity} httpx/{httpx.__version__}"
-        self.per_minute = per_minute or (150 if contact or token else 8)
+        self.per_minute = per_minute or (KNOWN if contact or token else ANONYMOUS)
         headers = {"User-Agent": self.user_agent}
         if token:
             headers["Authorization"] = f"Bearer {token}"

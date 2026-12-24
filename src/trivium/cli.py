@@ -1,15 +1,123 @@
+import logging
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Annotated
+
+import httpx
 import typer
 
 from trivium import __version__
+from trivium.http import ANONYMOUS, Http, HttpError
+from trivium.profile import load_profile
+from trivium.sources.pageviews import (
+    DumpOrderError,
+    IncompleteMonth,
+    load_month,
+    missing_wikis,
+    months_before,
+)
+from trivium.sources.qrank import load_qrank
+from trivium.state import State
 
 app = typer.Typer(no_args_is_help=True)
+
+ProfileFile = Annotated[Path, typer.Option("--profile", help="The profile to build for.")]
+StateFolder = Annotated[Path, typer.Option("--state", help="The folder of tables kept between runs.")]
+Now = Annotated[
+    datetime | None,
+    typer.Option("--now", formats=["%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d"], help="Build as of this UTC time."),
+]
+Contact = Annotated[
+    str | None,
+    typer.Option("--contact", envvar="TRIVIUM_CONTACT", help="An https:// address for the User-Agent."),
+]
+
+
+class _Echo(logging.Handler):
+    def emit(self, record: logging.LogRecord) -> None:
+        typer.echo(self.format(record))
 
 
 @app.callback()
 def main() -> None:
     """Builds what an audience knows from open data."""
+    log = logging.getLogger("trivium")
+    if not log.handlers:
+        log.addHandler(_Echo())
+        log.setLevel(logging.INFO)
 
 
 @app.command()
 def version() -> None:
     typer.echo(f"trivium {__version__}")
+
+
+def make_http(contact: str | None) -> Http:
+    return Http(contact=contact, token=os.environ.get("WIKIMEDIA_TOKEN") or None)
+
+
+def _connect(contact: str | None) -> Http:
+    try:
+        http = make_http(contact)
+    except ValueError as error:
+        raise typer.BadParameter(str(error), param_hint="--contact") from error
+    if http.per_minute == ANONYMOUS:
+        typer.echo(f"No contact and no token: {ANONYMOUS} requests a minute.")
+    return http
+
+
+@contextmanager
+def _one_line(command: str) -> Iterator[None]:
+    """Ends the command with one line, not a traceback, when a source lets it down."""
+    try:
+        yield
+    except (HttpError, httpx.TransportError, IncompleteMonth, DumpOrderError) as error:
+        typer.echo(f"{command} failed: {error}", err=True)
+        raise typer.Exit(1) from error
+
+
+def _moment(now: datetime | None) -> datetime:
+    return now.replace(tzinfo=UTC) if now else datetime.now(UTC)
+
+
+@app.command()
+def fame(
+    profile: ProfileFile,
+    state: StateFolder,
+    now: Now = None,
+    full_scan: Annotated[bool, typer.Option("--full-scan", help="Read each file to its end.")] = False,
+    max_new_months: Annotated[int | None, typer.Option(help="Stop after this many new months.")] = None,
+    contact: Contact = None,
+) -> None:
+    """Loads monthly page views, checked against Wikimedia's totals, and the global ranking."""
+    settings = load_profile(profile)
+    today = _moment(now).date()
+    http = _connect(contact)
+    store = State(state)
+    window = months_before(today, settings.fame.months)
+    loaded = 0
+    with _one_line("fame"):
+        for month in reversed(window):
+            if loaded == max_new_months:
+                break
+            wikis = missing_wikis(store, settings.audience.wikis, month)
+            if not wikis:
+                continue
+            if load_month(
+                http,
+                store,
+                wikis,
+                month,
+                settings.fame.monthly_keep,
+                settings.fame.total_tolerance,
+                stop_early=not full_scan,
+            ):
+                loaded += 1
+            elif month == window[-1]:
+                typer.echo(f"{month} is not out yet.")
+            else:
+                raise IncompleteMonth(f"{month}: Wikimedia has no file for this month")
+        load_qrank(http, store, today)

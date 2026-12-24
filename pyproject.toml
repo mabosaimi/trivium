@@ -22,5 +22,8 @@ exclude-newer = "7 days"
 [tool.ruff]
 line-length = 110
 
+[tool.ruff.lint]
+extend-select = ["T20"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

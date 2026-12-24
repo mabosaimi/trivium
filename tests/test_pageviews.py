@@ -1,24 +1,9 @@
 import bz2
 
 import pytest
+from helpers import SAMPLE
 
 from trivium.sources.pageviews import DumpOrderError, IncompleteMonth, bz2_lines, read_month
-
-SAMPLE = [
-    line.encode()
-    for line in [
-        "aa.wikipedia Main_Page 1 desktop 5 A5",
-        "ar.wikibooks كتاب 3 desktop 9 A9",
-        "ar.wikipedia - 7087 mobile-web 15 A15",
-        "ar.wikipedia الجزيرة_(قناة) 7087 desktop 17549 A1",
-        "ar.wikipedia الجزيرة_(قناة) 7087 mobile-web 100 A1",
-        "ar.wikipedia خاص:بحث null desktop 527648 A1",
-        "ar.wikipedia قناة_الجزيرة 7087 mobile-web 7344 A1",
-        "ar.wikipedia مصر 1299 desktop 40 A1",
-        "ar.wikiquote اقتباس 9 desktop 4 A4",
-        "en.wikipedia Main_Page 15580374 desktop 99 A99",
-    ]
-]
 
 
 def test_groups_by_page_id_and_folds_redirect_titles():
@@ -26,6 +11,7 @@ def test_groups_by_page_id_and_folds_redirect_titles():
     assert (m.wiki, m.month) == ("ar.wikipedia", "2026-11")
     assert m.pages == {7087: (25008, "الجزيرة_(قناة)"), 1299: (40, "مصر")}
     assert m.total_views == 552696  # 25008 + 40 + the 527648 with no page ID
+    assert m.rows == 6
 
 
 def test_a_page_seen_only_without_a_title_has_none():
@@ -98,7 +84,7 @@ def test_a_broken_row_is_skipped():
         SAMPLE[7],
     ]
     [m] = read_month(rows, ["ar.wikipedia"], "2026-11")
-    assert m.pages == {1299: (40, "مصر")} and m.total_views == 40
+    assert m.pages == {1299: (40, "مصر")} and m.total_views == 40 and m.rows == 1
 
 
 def test_a_wiki_that_never_appears_comes_back_empty():
@@ -124,3 +110,8 @@ def test_truncated_stream_raises():
 def test_no_bytes_at_all_is_incomplete():
     with pytest.raises(IncompleteMonth):
         list(bz2_lines([]))
+
+
+def test_damaged_data_is_incomplete():
+    with pytest.raises(IncompleteMonth):
+        list(bz2_lines([b"BZh91AY&SY this is not a bzip2 block"]))
