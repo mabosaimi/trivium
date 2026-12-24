@@ -11,6 +11,7 @@ import typer
 
 from trivium import __version__
 from trivium.http import ANONYMOUS, Http, HttpError
+from trivium.pools import build_pools
 from trivium.profile import load_profile
 from trivium.sources.pageviews import (
     DumpOrderError,
@@ -164,3 +165,14 @@ def things(
     finally:
         store.log_run("things", ok, counts, began, datetime.now(UTC))
     typer.echo("things: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))
+
+
+@app.command()
+def pools(profile: ProfileFile, state: StateFolder) -> None:
+    """Fills the profile's pools from the things table."""
+    settings = load_profile(profile)
+    try:
+        counts = build_pools(State(state), settings)
+    except ValueError as error:
+        raise typer.BadParameter(str(error), param_hint="--profile") from error
+    typer.echo("pools: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))
