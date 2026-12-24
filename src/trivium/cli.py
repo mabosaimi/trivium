@@ -8,12 +8,14 @@ from typing import Annotated
 
 import httpx
 import typer
+import yaml
+from pydantic import ValidationError
 
 from trivium import __version__
 from trivium.checks import KEPT, run_checks
 from trivium.http import ANONYMOUS, Http, HttpError
 from trivium.pools import build_pools
-from trivium.profile import load_profile
+from trivium.profile import Profile, load_profile
 from trivium.sources.pageviews import (
     DumpOrderError,
     IncompleteMonth,
@@ -92,6 +94,18 @@ def _one_line(command: str) -> Iterator[None]:
         raise typer.Exit(1) from error
 
 
+def _profile(path: Path) -> Profile:
+    try:
+        return load_profile(path)
+    except ValidationError as error:
+        faults = (
+            f"{'.'.join(map(str, fault['loc'])) or 'profile'}: {fault['msg']}" for fault in error.errors()
+        )
+        raise typer.BadParameter(f"{path}: {'; '.join(faults)}", param_hint="--profile") from error
+    except (OSError, yaml.YAMLError) as error:
+        raise typer.BadParameter(f"{path}: {error}", param_hint="--profile") from error
+
+
 def _moment(now: datetime | None) -> datetime:
     return now.replace(tzinfo=UTC) if now else datetime.now(UTC)
 
@@ -106,7 +120,7 @@ def fame(
     contact: Contact = None,
 ) -> None:
     """Loads monthly page views, checked against Wikimedia's totals, and the global ranking."""
-    settings = load_profile(profile)
+    settings = _profile(profile)
     today = _moment(now).date()
     http = _connect(contact)
     store = State(state)
@@ -146,7 +160,7 @@ def things(
     contact: Contact = None,
 ) -> None:
     """Names, sorts and screens each wiki's most-read pages into the things the audience knows."""
-    settings = load_profile(profile)
+    settings = _profile(profile)
     try:
         rules = load_rules(settings)
     except ValueError as error:
@@ -178,7 +192,7 @@ def things(
 @app.command()
 def pools(profile: ProfileFile, state: StateFolder) -> None:
     """Fills the profile's pools from the things table."""
-    settings = load_profile(profile)
+    settings = _profile(profile)
     with _one_line("pools"):
         try:
             counts = build_pools(State(state), settings)
@@ -190,7 +204,7 @@ def pools(profile: ProfileFile, state: StateFolder) -> None:
 @app.command()
 def check(profile: ProfileFile, state: StateFolder) -> None:
     """Runs the checks a release must pass. Each prints the rows it should not have found."""
-    settings = load_profile(profile)
+    settings = _profile(profile)
     with _one_line("check"):
         try:
             failures = run_checks(State(state), settings)
