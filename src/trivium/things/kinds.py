@@ -39,7 +39,14 @@ def classify(
         return Dropped("internal")
     if thing.is_human:
         named = thing.values("P106")
-        row = next((row for row in rows if any(refs.under(job, row.occupations) for job in named)), None)
+        covered = [sum(refs.under(job, row.occupations) for job in named) for row in rows]
+        row = next((row for row, count in zip(rows, covered, strict=True) if count), None)
+        if row and row.group:
+            # Rows in a group compete: the one covering most of the occupations wins, the earlier among equals.
+            rivals = [
+                (count, -order) for order, count in enumerate(covered) if rows[order].group == row.group
+            ]
+            row = rows[-max(rivals)[1]]
     else:
         named = classes
         near = [

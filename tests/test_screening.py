@@ -162,7 +162,19 @@ def test_texts_are_read_once_for_every_rule(tmp_path):
 
 def test_only_the_rules_a_profile_names_apply(tmp_path):
     assert out(WEBCAM_MODEL, "سكس", profile=custom(tmp_path, exclude=[])) is None
-    assert list(load_rules(AR)) == ["adult", "adult-words"]
+    assert list(load_rules(AR)) == ["adult", "adult-words", "adult-items", "search-bait"]
+
+
+def test_a_rule_can_name_items():
+    rule = Condition(items=["Q3100749"])
+    assert matches(rule, facts(qid="Q3100749"), [], REFS) and not matches(rule, facts(qid="Q31007"), [], REFS)
+
+
+def test_what_the_first_real_build_let_through():
+    # An obscene word in a book's title, and an adult channel whose facts say only "specialty channel".
+    assert out(facts(), "نواضر الأيك في معرفة النيك") == "adult-words"
+    assert out(facts(qid="Q3100749", P31=["Q561068"]), "إكس إكس إل") == "adult-items"
+    assert out(facts(), "نيك جوناس") is None
 
 
 def test_an_unknown_rule_name_is_an_error(tmp_path):

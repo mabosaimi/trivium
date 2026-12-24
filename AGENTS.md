@@ -33,6 +33,8 @@ Code that talks to a source also runs once against the real one, into a scratch 
 - An entry point in `pyproject.toml` exists only after `uv sync`.
 - `docs/contract/` is generated. After changing `contract.py`, run `uv run trivium schema --out docs/contract`.
 - A MediaWiki reply over the size limit leaves whole entries out and says so only under `warnings`. Compare what came back with what was asked, as `wikidata._ask` does.
+- Tests build their profiles from `profiles/reference-ar.yaml`. Changing its fame weights or rule names moves expected values in `tests/test_build.py`, `tests/test_profile.py` and `tests/test_screening.py`.
+- A change to `kinds.yaml` is judged on real data, not by reasoning: rebuild a scratch state with `--keep` at the candidate count and diff the kinds before and after. Each order of rows fixes some people and breaks others.
 - Ruff sorts an import of a module that does not exist yet among the third-party ones. Tests come first here, so run `uv run ruff check --fix` again once the module is written.
 
 ## This file

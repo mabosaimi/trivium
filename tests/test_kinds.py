@@ -49,6 +49,14 @@ def test_a_person_by_occupation_in_table_order():
 
 def test_politics_before_entertainment():
     assert kind(facts(P31=["Q5"], P106=["Q33999", "Q82955"])) == Kept("politician", "politics")
+    # However many acting occupations: the group's count never beats an earlier row outside it.
+    assert kind(facts(P31=["Q5"], P106=["Q33999", "Q10800557", "Q82955"])) == Kept("politician", "politics")
+
+
+def test_rows_in_a_group_go_by_the_most_occupations():
+    # An actor who also sang is an actor, though singer is the earlier row.
+    assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999", "Q10800557"])) == Kept("actor", "film-tv")
+    assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999"])) == Kept("singer", "music")
 
 
 def test_an_occupation_through_a_subclass():

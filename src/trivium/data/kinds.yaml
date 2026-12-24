@@ -1,27 +1,31 @@
 # Kinds of thing and the category each falls in. Row order is priority.
+# People rows that share a `group` are the exception: the row covering most of the occupations wins,
+# the earlier among equals. Footballers, clerics and politicians stay ahead of the group whatever else they did.
 # Every ID was checked against its English label on 2026-12-24.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
   # Wikimedia category, disambiguation page, list article, project page, internal item, portal
 people:
   - { kind: footballer,       category: football,      occupations: [Q937857] }           # association football player
   - { kind: football-coach,   category: football,      occupations: [Q628099] }           # association football coach
-  - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622] } # athlete, racing driver
-  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115] }
-      # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint
-  - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141] }   # politician, monarch, aristocrat
-  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834] } # singer, musician, composer
-  - { kind: actor,            category: film-tv,       occupations: [Q33999] }
-  - { kind: director,         category: film-tv,       occupations: [Q2526255] }          # film director
-  - { kind: tv-host,          category: film-tv,       occupations: [Q947873, Q44508716] } # television presenter, television personality
-  - { kind: comedian,         category: film-tv,       occupations: [Q245068] }
-  - { kind: creator,          category: celebrities,   occupations: [Q17125263, Q2906862, Q2045208, Q57414145] }
+  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458], classes: [Q20643955] }
+      # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint,
+      # companions of the Prophet, muhaddith; and the class human biblical figure, which is not marked human
+  - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498] } # politician, monarch, aristocrat, governor, ruler
+  - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], group: count } # athlete, racing driver
+  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834], group: count } # singer, musician, composer
+  - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
+  - { kind: director,         category: film-tv,       occupations: [Q2526255], group: count }          # film director
+  - { kind: tv-host,          category: film-tv,       occupations: [Q947873, Q44508716], group: count } # television presenter, television personality
+  - { kind: comedian,         category: film-tv,       occupations: [Q245068], group: count }
+  - { kind: creator,          category: celebrities,   occupations: [Q17125263, Q2906862, Q2045208, Q57414145], group: count }
       # YouTuber, influencer, Internet celebrity, online streamer
-  - { kind: model,            category: celebrities,   occupations: [Q4610556] }
-  - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182] } # writer, poet, philosopher
-  - { kind: painter,          category: arts,          occupations: [Q1028181] }
-  - { kind: businessperson,   category: tech-business, occupations: [Q43845] }
+  - { kind: model,            category: celebrities,   occupations: [Q4610556], group: count }
+  - { kind: military-leader,  category: history,       occupations: [Q1402561, Q47064, Q1250916], group: count } # military leader, military personnel, warrior
+  - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182], group: count } # writer, poet, philosopher
+  - { kind: painter,          category: arts,          occupations: [Q1028181], group: count }
+  - { kind: businessperson,   category: tech-business, occupations: [Q43845], group: count }
   # Last among people: a profession from a degree is listed for many who are known for something else.
-  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631] } # scientist, inventor, astronaut, physician
+  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631], group: count } # scientist, inventor, astronaut, physician
 things:
   - { kind: country,          category: geography,     classes: [Q6256, Q3624078] }       # country, sovereign state
   - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972] } # city, city or town, human settlement
@@ -32,20 +36,27 @@ things:
   - { kind: sea,              category: geography,     classes: [Q165, Q9430] }           # sea, ocean
   - { kind: desert,           category: geography,     classes: [Q8514] }
   - { kind: continent,        category: geography,     classes: [Q5107] }
+  - { kind: region,           category: geography,     classes: [Q82794] }
   - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506] }
       # tourist attraction, monument, archaeological site, museum
   - { kind: former-country,   category: history,       classes: [Q3024240, Q48349] }      # historical country, empire
-  - { kind: war,              category: history,       classes: [Q198] }
+  - { kind: war,              category: history,       classes: [Q198, Q645883] }         # war, military operation
+  - { kind: dynasty,          category: history,       classes: [Q164950] }
   - { kind: battle,           category: history,       classes: [Q178561] }
+  - { kind: religion,         category: religion,      classes: [Q9174, Q13414953] }      # religion, religious denomination
+  - { kind: political-party,  category: politics,      classes: [Q7278] }
+  - { kind: armed-organization, category: politics,      classes: [Q17149090, Q17127659] }  # armed organization, terrorist organization
   - { kind: football-club,    category: football,      classes: [Q476028] }
   - { kind: national-football-team, category: football, classes: [Q6979593] }
   - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437] }   # association football league, competition
+  - { kind: sport,            category: sport,         classes: [Q31629] }                # type of sport
   - { kind: stadium,          category: sport,         classes: [Q483110] }
   - { kind: sports-team,      category: sport,         classes: [Q12973014, Q847017] }    # sports team, sports club
   - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109] }    # sports competition, sports league
   - { kind: film,             category: film-tv,       classes: [Q11424] }
   - { kind: film-series,      category: film-tv,       classes: [Q24856] }
   - { kind: tv-series,        category: film-tv,       classes: [Q5398426] }
+  - { kind: tv-channel,       category: film-tv,       classes: [Q2001305, Q1616075] }    # television channel, television station
   - { kind: fictional-character, category: film-tv,    classes: [Q95074] }
   - { kind: anime,            category: anime-games,   classes: [Q63952888] }             # anime television series
   - { kind: manga,            category: anime-games,   classes: [Q21198342] }             # manga series

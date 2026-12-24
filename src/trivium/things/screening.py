@@ -56,6 +56,8 @@ def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Ref
         # A keyword with no word in it would be part of every text.
         wanted = [found for keyword in cond.keywords if (found := words(keyword))]
         return any(keyword <= text for keyword in wanted for text in seen)
+    if cond.items is not None:
+        return thing.qid in cond.items
     if cond.living is not None:
         return thing.is_human and thing.has("P570") != cond.living
     if cond.present is not None:

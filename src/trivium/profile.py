@@ -36,6 +36,7 @@ class KindRow(Model):
     category: str
     classes: list[str] = []
     occupations: list[str] = []
+    group: str | None = None
 
 
 class Condition(Model):
@@ -44,15 +45,16 @@ class Condition(Model):
     present: bool | None = None
     living: bool | None = None
     keywords: list[str] | None = None
+    items: list[str] | None = None
     any: list[Condition] | None = None
     all: list[Condition] | None = None
 
     @model_validator(mode="after")
     def _one_form(self) -> Condition:
         on_property = self.property is not None or self.under is not None or self.present is not None
-        others = [self.living, self.keywords, self.any, self.all]
+        others = [self.living, self.keywords, self.items, self.any, self.all]
         if on_property + sum(v is not None for v in others) != 1:
-            raise ValueError("a condition takes exactly one of: property, living, keywords, any, all")
+            raise ValueError("a condition takes exactly one of: property, living, keywords, items, any, all")
         if on_property and (self.property is None or (self.under is None) == (self.present is None)):
             raise ValueError("a property condition needs the property and either `under` or `present`")
         return self

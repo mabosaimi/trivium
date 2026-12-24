@@ -22,7 +22,7 @@ def profile_file(tmp_path: Path, **changes) -> Path:
 def test_loads_the_arabic_reference_profile():
     p = load_profile(Path("profiles/reference-ar.yaml"))
     assert p.audience.wikis == ["ar.wikipedia"] and len(p.audience.home) == 22
-    assert (p.fame.months, p.fame.w_affinity, p.fame.w_home) == (12, 0.25, 0.5)
+    assert (p.fame.months, p.fame.w_affinity, p.fame.w_home) == (12, 0.05, 0.15)
     assert (p.things.keep, p.things.candidates) == (20_000, 60_000)
     assert p.pools["names"].purpose == "known" and p.pools["names"].size == 2000
     assert p.exclusions["adult-words"].keywords[0] == "جنس"

@@ -37,6 +37,14 @@ release-0001/
 
 The files are described in `docs/design.md` §11, and their JSON Schemas are in `docs/contract/`.
 
+## Measured
+
+From the first real build, Arabic, December 2026 (`docs/reviews/2026-12-things-ar.md`):
+
+- Twelve months of Arabic Wikipedia page views: 736 MB read of about 48 GB, 39 minutes, every month equal to Wikimedia's own total.
+- 2,000 candidate pages to a things table: 26 minutes with no account. A rebuild after a rule change fetches nothing.
+- Of those pages' views, 47% are kept things, 21% fall below the cut of 800, 13% are kinds not mapped, 15% are not things at all, and 4% are screened out.
+
 ## Working on it
 
 `tools/check.sh` formats, lints and runs the tests. `AGENTS.md` has the rules for changes.

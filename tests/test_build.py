@@ -334,8 +334,9 @@ def test_fame_blends_views_affinity_and_home(tmp_path):
     s = seed(tmp_path, [riyadh, elsewhere], total_views=10_000)
     build(s, profile())
     # 1% of what the audience reads against 0.5% of what the world reads: affinity 1.
+    # The reference profile weighs it 0.05 and home 0.15, on top of log10(101).
     assert rows(s, "things", "fame_parts") == [
-        ({"views": 100.0, "affinity": 1.0, "home": True, "raw": 2.754321},)
+        ({"views": 100.0, "affinity": 1.0, "home": True, "raw": 2.204321},)
     ]
 
 
@@ -372,7 +373,7 @@ def test_fame_and_its_parts_are_rounded_to_six_places(tmp_path):
     s = seed(tmp_path, [first, city(12, [20, 20, 20]), city(13, [10, 10, 10])], total_views=10_000)
     build(s, profile())
     assert rows(s, "things", "fame, fame_parts.affinity, fame_parts.raw", "fame desc") == [
-        (1.0, 1.584963, 2.575218),
+        (1.0, 1.584963, 2.258225),
         (0.666667, 0.0, 1.322219),
         (0.333333, 0.0, 1.041393),
     ]
