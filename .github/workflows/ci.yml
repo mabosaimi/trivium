@@ -1,6 +1,8 @@
 name: ci
 on:
   push:
+    # Not the tags: a release makes one, with nothing new to test at it.
+    branches: ["**"]
   pull_request:
 permissions: { contents: read }
 jobs:
