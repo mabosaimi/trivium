@@ -1,0 +1,194 @@
+# trivium: architecture
+
+What is built, on one page. [design.md](design.md) says why, and what comes next.
+
+## The whole engine
+
+trivium is a chain of commands over one folder of Parquet tables, the state. Each command reads some tables and writes others, so each can be run alone and run again. A profile, one YAML file, says who the audience is and what to keep. Every command reads it.
+
+```mermaid
+flowchart LR
+  subgraph sources["Sources"]
+    dumps["Page view dumps"]
+    totals["Wikimedia's totals"]
+    qrank["QRank"]
+    wiki["Each wiki's API"]
+    wikidata["Wikidata API"]
+  end
+
+  subgraph engine["trivium, over one state folder"]
+    fame(["fame"])
+    views[("pageviews<br/>qrank")]
+    things(["things"])
+    known[("things<br/>dropped")]
+    pools(["pools"])
+    filled[("pools")]
+    release(["release<br/>checks first"])
+    sample(["sample"])
+    later["statements, questions<br/>designed, not built"]
+  end
+
+  folder["release-NNNN/<br/>for any app"]
+  sheet["review-NNNN.md<br/>for a person"]
+
+  dumps --> fame
+  totals --> fame
+  qrank --> fame
+  fame --> views --> things
+  wiki --> things
+  wikidata --> things
+  things --> known --> pools --> filled --> release --> folder
+  known --> release
+  known --> sample
+  filled --> sample
+  sample --> sheet
+  known -.-> later
+
+  classDef planned stroke-dasharray: 5 5
+  class later planned
+```
+
+Rounded boxes are commands and cylinders are tables in the state.
+
+| Source | Gives | Read by |
+| --- | --- | --- |
+| Page view dumps | The views of every page of every wiki, one file a month. | [pageviews.py](../src/trivium/sources/pageviews.py) |
+| Wikimedia's totals | A wiki's total views in a month. Each file read is checked against it. | [pageviews.py](../src/trivium/sources/pageviews.py) |
+| QRank | The views of every Wikidata item across all wikis: what the world reads. | [qrank.py](../src/trivium/sources/qrank.py) |
+| Each wiki's API | What a page ID is: its title, its namespace and its Wikidata item. | [wiki.py](../src/trivium/sources/wiki.py) |
+| Wikidata API | An item's names and claims, and the items those claims point at. | [wikidata.py](../src/trivium/sources/wikidata.py) |
+
+## Commands
+
+`fame`, `things` and `run` take `--fixtures <folder>` to read their sources from files, not from the network.
+
+| Command | What it does |
+| --- | --- |
+| `fame` | Loads each month of page views the state lacks, and the world ranking. |
+| `things` | Takes each wiki's most-read pages, finds what each one is, and sorts them into things kept and pages dropped. |
+| `pools` | Fills the profile's pools from the things. |
+| `check` | Runs the checks a release must pass and prints the rows that fail. |
+| `release` | Runs the same checks, then writes the next numbered release if anything changed. |
+| `sample` | Writes the review sheet: what was kept, what was dropped and why. |
+| `run` | Runs `fame`, `things`, `pools`, `release` and `sample` in order. |
+| `schema` | Writes the JSON Schema of each shape in the contract. |
+| `version` | Prints the version. |
+
+## Inside `things`
+
+One step picks the candidates, three fetch what is known of them, and one judges. Each fetching step keeps what it fetched, so a rerun fetches only what is new or has changed.
+
+```mermaid
+flowchart TD
+  views[("pageviews")] --> pick["candidates<br/>each wiki's most-read pages"]
+  pick -- candidates --> resolve["resolve_pages<br/>what each page is"]
+  wiki["The wiki's API"] --> resolve
+  resolve -- pages --> sync["sync_entities<br/>each item's names and claims"]
+  wikidata["Wikidata API"] --> sync
+  sync -- "entities, claims" --> follow["sync_refs<br/>what the claims point at"]
+  wikidata --> follow
+  follow -- refs --> build["build_things<br/>judges each candidate"]
+  ranking[("qrank")] --> build
+  build --> things[("things")]
+  build --> dropped[("dropped")]
+```
+
+The label on an arrow is the table a step writes for the steps after it.
+
+`build_things` puts the pages of one item together, from every wiki, and adds up their views. Then each item meets the same questions in the same order. The first "no" drops it, and the reason is stored with each of its pages.
+
+```mermaid
+flowchart TD
+  page(["a candidate page"]) --> article["build.py<br/>An article with an item?"]
+  article -- no --> r1["missing-page<br/>not-article<br/>no-item"]
+  article -- yes --> kind["kinds.py<br/>A kind in a category<br/>the profile lists?"]
+  kind -- no --> r2["internal<br/>unmapped-kind<br/>category-not-listed"]
+  kind -- yes --> name["names.py<br/>A name in one of<br/>the profile's languages?"]
+  name -- no --> r3["no-name"]
+  name -- yes --> screen["screening.py<br/>Clear of every<br/>exclusion rule?"]
+  screen -- no --> r4["excluded:rule"]
+  screen -- yes --> cut["fame.py<br/>In the top things.keep<br/>by score?"]
+  cut -- no --> r5["below-cut"]
+  cut -- yes --> things[("things")]
+
+  classDef reason stroke-dasharray: 3 3
+  class r1,r2,r3,r4,r5 reason
+```
+
+Dashed boxes are the reasons, as the `dropped` table stores them.
+
+The score is `log10(1 + median monthly views) + w_affinity × affinity + w_home × home`. Affinity is how much more the audience reads a thing than the world does. Home is whether the thing belongs to one of the profile's home countries. The things kept are ranked by the score, and a thing's `fame` is its place in that ranking: 1.0 for the best known, falling evenly to the last.
+
+## State
+
+One Parquet file per table, read and written with DuckDB. A write goes to a new file that then replaces the old one, so a run that dies leaves the last good table.
+
+| Table | Written by | Read by | Holds |
+| --- | --- | --- | --- |
+| `pageviews/<wiki>/<month>` | `fame` | `things` | One wiki's most-viewed pages in one month: page ID, views, title. |
+| `pageview_months` | `fame` | `fame`, `things`, `release` | Each wiki and month loaded: total views, pages seen, pages kept. |
+| `qrank` | `fame` | `things` | QRank's views of every Wikidata item. |
+| `qrank_meta` | `fame` | `fame`, `things` | When QRank was fetched, and its total. |
+| `candidates` | `things` | `things`, `sample` | Each wiki's most-read pages, with their views month by month. |
+| `pages` | `things` | `things` | Title, namespace and Wikidata ID of each page asked about. |
+| `entities` | `things` | `things` | Each item: revision, labels, aliases, the languages held, the day last checked. |
+| `claims` | `things` | `things` | The items' claims, one a row, with the first and last day each was seen. |
+| `refs` | `things` | `things` | What is read of an item a claim points at: label, classes, country, ISO code. |
+| `things` | `things` | `pools`, `check`, `release`, `sample` | What is kept: ID, kind, category, regions, fame and its parts, names. |
+| `dropped` | `things` | `sample` | Every candidate page not kept, with the reason. |
+| `runs` | `things` | none | A log: each run of the command, whether it finished, and its counts. |
+| `pools/<name>` | `pools` | `check`, `release`, `sample` | One pool: item IDs and weights. |
+| `releases` | `release` | `release`, `sample` | Each release: number, time, content hash, count. |
+| `released_things` | `release` | `release` | The hash of each thing's row in the last release, to tell what changed. |
+
+## Outputs
+
+- `release-NNNN/` is what an app reads. The [README](../README.md) lists its files, and [contract.py](../src/trivium/contract.py) holds their shapes. A release is written whole or not at all, and never written over.
+- `review-NNNN.md` is the review sheet. It is for reading, not for publishing.
+
+Both are output forms: entry points of the group `trivium.outputs` in [pyproject.toml](../pyproject.toml). A form from another package is found the same way, but no command runs one yet.
+
+## Code
+
+Under [src/trivium/](../src/trivium/):
+
+- [cli.py](../src/trivium/cli.py): the commands. A failed one ends with one line, not a traceback.
+- [profile.py](../src/trivium/profile.py): the profile's shape and defaults.
+- [state.py](../src/trivium/state.py): the state folder: read a table, write one, merge rows into one.
+- [http.py](../src/trivium/http.py): the one client every source uses: a pace, retries, and a token kept to Wikimedia's hosts.
+- [fixtures.py](../src/trivium/fixtures.py): answers for every source from a folder of files, for `--fixtures`.
+- `sources/`
+  - [pageviews.py](../src/trivium/sources/pageviews.py): reads a month's file as it downloads and stops after the last wiki asked for.
+  - [qrank.py](../src/trivium/sources/qrank.py): downloads QRank again when the stored copy is a month old.
+  - [wiki.py](../src/trivium/sources/wiki.py): asks a wiki about the pages it has not resolved in the last month.
+  - [wikidata.py](../src/trivium/sources/wikidata.py): fetches an item again only when its revision moved, and keeps the history of its claims.
+- `things/`
+  - [build.py](../src/trivium/things/build.py): picks the candidates and judges them.
+  - [facts.py](../src/trivium/things/facts.py): an item, and the items its claims point at, as the judging reads them.
+  - [kinds.py](../src/trivium/things/kinds.py): an item's kind and category, by the rows of [kinds.yaml](../src/trivium/data/kinds.yaml).
+  - [names.py](../src/trivium/things/names.py): the name in each language and the spellings to accept.
+  - [screening.py](../src/trivium/things/screening.py): the exclusion rules: the built-in ones in [exclusions.yaml](../src/trivium/data/exclusions.yaml) and the profile's own.
+  - [fame.py](../src/trivium/things/fame.py): the score.
+- [pools.py](../src/trivium/pools.py): fills a pool by its purpose. The built-in purposes are in [purposes.yaml](../src/trivium/data/purposes.yaml).
+- [checks.py](../src/trivium/checks.py): runs each SQL file in [checks/things/](../src/trivium/checks/things/). A check passes when it returns no rows.
+- `outputs/`
+  - [\_\_init\_\_.py](../src/trivium/outputs/__init__.py): finds the output forms installed.
+  - [release.py](../src/trivium/outputs/release.py): writes the release folder.
+  - [review.py](../src/trivium/outputs/review.py): writes the review sheet.
+- [contract.py](../src/trivium/contract.py): the shapes an app reads. Their JSON Schemas are in [docs/contract/](contract/).
+- [\_\_init\_\_.py](../src/trivium/__init__.py): the version.
+
+Around it:
+
+- [profiles/](../profiles/): the reference profiles.
+- [fixtures/](../fixtures/): a small frozen sample of every source, built by [make_fixture.py](../tools/make_fixture.py) from [world.yaml](../fixtures/world.yaml). The tests run on it.
+- [examples/quiz-cli/](../examples/quiz-cli/): a quiz in the terminal that reads a release with the standard library alone.
+- [tools/check.sh](../tools/check.sh): format, lint, two guards and the tests. [CI](../.github/workflows/ci.yml) runs the same script.
+
+## Not built
+
+Statements and questions, layers 2 and 3 ([design.md](design.md) §7 to §9). Each is to add its files and its pools to the same release.
+
+## Keeping this page true
+
+[tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. Nothing checks the diagrams: change them in the commit that changes what they show.

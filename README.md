@@ -2,7 +2,7 @@
 
 trivium builds the list of things an audience knows: people, places, clubs, films and more, ranked by how much that audience reads about them. The ranking comes from Wikimedia's monthly page views, and the names, kinds and countries come from Wikidata. Each build is checked and published as a numbered release that any app can read as plain files.
 
-Early. The design is in `docs/design.md`.
+Early. [docs/architecture.md](docs/architecture.md) maps what is built, and [docs/design.md](docs/design.md) says why.
 
 ## Three layers
 
@@ -36,18 +36,20 @@ Without `--fixtures` the same command reads the live sources. A first real build
 
 ```
 release-0001/
-  manifest.json                          release number, format version, counts, pools
-  things.parquet    things.jsonl.gz      the things, best known first
-  pools/<name>.parquet   .jsonl.gz       one file per pool: item IDs and weights
-  credits.json                           sources and licences
-  changes.json                           IDs added, changed and removed since the last release
+  manifest.json            release number, format version, counts, pools
+  things.parquet           the things, best known first
+  things.jsonl.gz          the same rows as JSON Lines
+  pools/<name>.parquet     one pool: item IDs and weights
+  pools/<name>.jsonl.gz    the same rows as JSON Lines
+  credits.json             sources and licences
+  changes.json             IDs added, changed and removed since the last release
 ```
 
-The files are described in `docs/design.md` §11, and their JSON Schemas are in `docs/contract/`.
+The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/).
 
 ## Measured
 
-From the first real build, Arabic, December 2026 (`docs/reviews/2026-12-things-ar.md`):
+From the first real build, Arabic, December 2026 ([the review](docs/reviews/2026-12-things-ar.md)):
 
 - Twelve months of Arabic Wikipedia page views: 736 MB read of about 48 GB, 39 minutes, every month equal to Wikimedia's own total.
 - 2,000 candidate pages to a things table: 26 minutes with no account. A rebuild after a rule change fetches nothing.
@@ -55,4 +57,4 @@ From the first real build, Arabic, December 2026 (`docs/reviews/2026-12-things-a
 
 ## Working on it
 
-`tools/check.sh` formats, lints and runs the tests. `AGENTS.md` has the rules for changes.
+[tools/check.sh](tools/check.sh) formats, lints and runs the tests. [AGENTS.md](AGENTS.md) has the rules for changes.
