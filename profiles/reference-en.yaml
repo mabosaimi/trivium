@@ -4,7 +4,16 @@ audience:
   wikis: [en.wikipedia]
   home: []
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food]
-exclude: [adult]
+exclude: [adult, adult-words, adult-items]
+exclusions:
+  # Read for another reason than the thing: an adult search lands on a film series and a beer of that name.
+  adult-words:
+    keywords: [xxx, xxxx]
+  # Adult, with nothing in the facts to say so: a video site.
+  adult-items:
+    items: [Q57013596]
+# The wiki is its audience's own, so its views already say what that audience reads, and the lean is light.
+fame: { w_affinity: 0.05 }
 things: { keep: 20000, candidates: 60000 }
 pools:
   names: { layer: things, purpose: known, size: 2000 }

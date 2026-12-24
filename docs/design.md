@@ -180,7 +180,7 @@ Later, real answers correct fame. How often people get questions about a kind of
 
 A profile should name wikis whose readers are mostly its audience. A wiki read all over the world says little about one country.
 
-The two weights are the profile's. A wiki read almost only by its audience already measures what that audience reads, so affinity and the home boost should weigh little there: the Arabic reference profile sets 0.05 and 0.15, against defaults of 0.25 and 0.5 (`docs/reviews/2026-12-things-ar.md`).
+The two weights are the profile's. A wiki read almost only by its audience already measures what that audience reads, so affinity and the home boost should weigh little there. Both reference profiles set affinity to 0.05, and the Arabic one sets the home boost to 0.15, against defaults of 0.25 and 0.5 (`docs/reviews/`).
 
 **Screening.** Raw popularity is not a list of good subjects. The most-read Arabic Wikipedia articles in November 2026 were heavy with adult topics, a school portal, and people in that month's news. A thing is used only if:
 - its kind maps to one of the profile's categories (below);
