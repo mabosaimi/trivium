@@ -3,7 +3,7 @@ audience:
   languages: [en]
   wikis: [en.wikipedia]
   home: []
-categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food]
+categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food, crime]
 exclude: [adult, adult-words, adult-items]
 exclusions:
   # Read for another reason than the thing: an adult search lands on a film series and a beer of that name.

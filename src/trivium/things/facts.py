@@ -62,10 +62,19 @@ class Refs:
             self._reached[key] = reach
         return self._reached[key]
 
-    def distance(self, qid: str, targets: Collection[str], depth: int = 4) -> int | None:
-        """The steps from the item to the nearest target, 0 for the item itself, None when it reaches none."""
-        reach = self._reach(qid, depth)
-        return min((reach[target] for target in targets if target in reach), default=None)
+    def distance(
+        self, qid: str, targets: Collection[str], depth: int = 4, apart: Collection[str] | None = None
+    ) -> int | None:
+        """The steps from the item to the nearest target, 0 for the item itself.
 
-    def under(self, qid: str, targets: Collection[str], depth: int = 4) -> bool:
-        return self.distance(qid, targets, depth) is not None
+        None when it reaches no target, or reaches a class set apart in fewer steps.
+        """
+        reach = self._reach(qid, depth)
+        steps = min((reach[target] for target in targets if target in reach), default=None)
+        away = min((reach[cls] for cls in apart or () if cls in reach), default=None)
+        return None if steps is None or (away is not None and away < steps) else steps
+
+    def under(
+        self, qid: str, targets: Collection[str], depth: int = 4, apart: Collection[str] | None = None
+    ) -> bool:
+        return self.distance(qid, targets, depth, apart) is not None

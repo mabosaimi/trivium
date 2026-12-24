@@ -202,7 +202,7 @@ A first build reads twelve monthly files. Each file is about 4 GB and, as measur
 
 **Categories.**
 - Each profile has a short fixed list of its own.
-- A mapping table, kept as data so a profile can extend it, maps kinds of thing to categories. A thing's kind comes from Wikidata's "instance of", followed up its "subclass of" chain. People are all one kind, so they are mapped by occupation. Creative works also use genre.
+- A mapping table, kept as data so a profile can extend it, maps kinds of thing to categories. A thing's kind comes from Wikidata's "instance of", followed up its "subclass of" chain, and the nearest row of the table wins. People are all one kind, so they are mapped by occupation: each occupation counts for the row nearest to it. A row can leave out what the chain files under it and the row does not mean: to Wikidata a philanthropist is an activist, and a teacher a scientist. Creative works also use genre.
 - **Region** is a separate label from the thing's country links. A question about a Saudi football club is both sport and Saudi.
 - Prose facts and ready-made questions get categories from their source (Wikipedia categories, or a column in the file).
 

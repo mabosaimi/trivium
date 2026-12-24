@@ -1,31 +1,48 @@
 # Kinds of thing and the category each falls in. Row order is priority.
-# People rows that share a `group` are the exception: the row covering most of the occupations wins,
+# An occupation counts for the row nearest to it in the class tree, and for each of two equally near.
+# People rows that share a `group` are the exception to the order: the row covering most of the occupations wins,
 # the earlier among equals. Footballers, clerics and politicians stay ahead of the group whatever else they did.
-# Every ID was checked against its English label on 2026-12-24.
+# A row's `except` names classes that take a value back out of it, where they are nearer to the value than the row.
+# Every ID was checked against its English label on 2026-12-25.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
   # Wikimedia category, disambiguation page, list article, project page, internal item, portal
 people:
   - { kind: footballer,       category: football,      occupations: [Q937857] }           # association football player
   - { kind: football-coach,   category: football,      occupations: [Q628099] }           # association football coach
-  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458], classes: [Q20643955] }
+  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458, Q6090396, Q2892720], classes: [Q20643955] }
       # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint,
-      # companions of the Prophet, muhaddith; and the class human biblical figure, which is not marked human
+      # companions of the Prophet, muhaddith, Qur'anic exegete, Sufi; and the class human biblical figure, which is not
+      # marked human
   - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498] } # politician, monarch, aristocrat, governor, ruler
   - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], group: count } # athlete, racing driver
-  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834], group: count } # singer, musician, composer
+  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
   - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
-  - { kind: director,         category: film-tv,       occupations: [Q2526255], group: count }          # film director
-  - { kind: tv-host,          category: film-tv,       occupations: [Q947873, Q44508716], group: count } # television presenter, television personality
-  - { kind: comedian,         category: film-tv,       occupations: [Q245068], group: count }
-  - { kind: creator,          category: celebrities,   occupations: [Q17125263, Q2906862, Q2045208, Q57414145], group: count }
-      # YouTuber, influencer, Internet celebrity, online streamer
+  - { kind: director,         category: film-tv,       occupations: [Q2526255, Q3455803, Q1414443], group: count } # film director, director, filmmaker
+  # Ahead of businessperson: Wikidata files the producer under entrepreneur.
+  - { kind: producer,         category: film-tv,       occupations: [Q47541952], group: count }
+  - { kind: screenwriter,     category: film-tv,       occupations: [Q28389], group: count }
+  # The television presenter and the stand-up comedian have a second parent each, actor and presenter.
+  # Naming them here leaves each to its own row.
+  - { kind: tv-host,          category: film-tv,       occupations: [Q947873, Q13590141, Q44508716], group: count } # television presenter, presenter, television personality
+  - { kind: comedian,         category: film-tv,       occupations: [Q245068, Q18545066], group: count } # comedian, stand-up comedian
+  - { kind: creator,          category: celebrities,   occupations: [Q17125263, Q2906862, Q2045208, Q57414145, Q15077007], group: count }
+      # YouTuber, influencer, Internet celebrity, online streamer, podcaster
   - { kind: model,            category: celebrities,   occupations: [Q4610556], group: count }
   - { kind: military-leader,  category: history,       occupations: [Q1402561, Q47064, Q1250916], group: count } # military leader, military personnel, warrior
   - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182], group: count } # writer, poet, philosopher
   - { kind: painter,          category: arts,          occupations: [Q1028181], group: count }
-  - { kind: businessperson,   category: tech-business, occupations: [Q43845], group: count }
+  - { kind: photographer,     category: arts,          occupations: [Q33231], group: count }
+  # Wikidata files the philanthropist under activist, through benefactor.
+  - { kind: activist,         category: politics,      occupations: [Q15253558], except: [Q4887411], group: count }
+  - { kind: chef,             category: food,          occupations: [Q3499072], group: count }
+  # The terrorist is an activist to Wikidata as well, and the drug lord a businessperson.
+  - { kind: criminal,         category: crime,         occupations: [Q2159907, Q12414919, Q2543769], group: count } # criminal, terrorist, drug lord
+  # The business oligarch is named: as an oligarch it is a ruler, two steps up.
+  - { kind: businessperson,   category: tech-business, occupations: [Q43845, Q2006045], group: count }
   # Last among people: a profession from a degree is listed for many who are known for something else.
-  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631], group: count } # scientist, inventor, astronaut, physician
+  # A teacher is an academic, and so a scientist, to Wikidata: the row leaves teachers out.
+  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631, Q270141], except: [Q37226], group: count }
+      # scientist, inventor, astronaut, physician, polymath
 things:
   - { kind: country,          category: geography,     classes: [Q6256, Q3624078] }       # country, sovereign state
   - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972] } # city, city or town, human settlement

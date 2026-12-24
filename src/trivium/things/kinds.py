@@ -1,3 +1,4 @@
+from collections import Counter
 from collections.abc import Collection
 from importlib import resources
 from typing import NamedTuple
@@ -30,6 +31,28 @@ def load_kinds(profile: Profile) -> tuple[list[KindRow], set[str]]:
     return rows, set(data["internal"])
 
 
+def _nearest(job: str, rows: list[KindRow], refs: Refs) -> list[int]:
+    """The places in the table of the rows nearest to an occupation: one row, or several equally near."""
+    steps = {
+        order: found
+        for order, row in enumerate(rows)
+        if (found := refs.distance(job, row.occupations, apart=row.except_)) is not None
+    }
+    return [order for order, found in steps.items() if found == min(steps.values())]
+
+
+def _by_count(covered: Counter[int], rows: list[KindRow]) -> KindRow | None:
+    """The first row that covers an occupation, or of a group the row that covers most."""
+    if not covered:
+        return None
+    first = rows[min(covered)]
+    if not first.group:
+        return first
+    # Rows in a group compete: the one covering most of the occupations wins, the earlier among equals.
+    rivals = [order for order in covered if rows[order].group == first.group]
+    return rows[max(rivals, key=lambda order: (covered[order], -order))]
+
+
 def classify(
     thing: ThingFacts, rows: list[KindRow], internal: set[str], refs: Refs, categories: Collection[str]
 ) -> Kept | Dropped:
@@ -38,22 +61,15 @@ def classify(
     if any(refs.under(cls, internal) for cls in classes):
         return Dropped("internal")
     if thing.is_human:
-        named = thing.values("P106")
-        covered = [sum(refs.under(job, row.occupations) for job in named) for row in rows]
-        row = next((row for row, count in zip(rows, covered, strict=True) if count), None)
-        if row and row.group:
-            # Rows in a group compete: the one covering most of the occupations wins, the earlier among equals.
-            rivals = [
-                (count, -order) for order, count in enumerate(covered) if rows[order].group == row.group
-            ]
-            row = rows[-max(rivals)[1]]
+        named = list(dict.fromkeys(thing.values("P106")))
+        row = _by_count(Counter(order for job in named for order in _nearest(job, rows, refs)), rows)
     else:
         named = classes
         near = [
             (steps, order)
             for order, row in enumerate(rows)
             for cls in classes
-            if (steps := refs.distance(cls, row.classes)) is not None
+            if (steps := refs.distance(cls, row.classes, apart=row.except_)) is not None
         ]
         # The nearest class wins, and the earlier row among equals.
         row = rows[min(near)[1]] if near else None

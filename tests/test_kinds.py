@@ -59,6 +59,29 @@ def test_rows_in_a_group_go_by_the_most_occupations():
     assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999"])) == Kept("singer", "music")
 
 
+def test_an_occupation_counts_for_the_row_nearest_to_it():
+    # A business oligarch is an oligarch, and so a ruler, two steps up. The businessperson row names it.
+    assert kind(facts(P31=["Q5"], P106=["Q2006045"])) == Kept("businessperson", "tech-business")
+
+
+def test_an_occupation_as_near_to_two_rows_counts_for_both():
+    # A military physician is one step from each row. Counted for the earlier one alone, the two rows would tie.
+    assert kind(facts(P31=["Q5"], P106=["Q4002666", "Q39631"])) == Kept("scientist", "science")
+
+
+def test_a_row_leaves_out_what_is_nearer_to_its_exception():
+    # A philanthropist is an activist three steps up, through benefactor.
+    assert kind(facts(P31=["Q5"], P106=["Q12362622"])) == Dropped("unmapped-kind", "philanthropist")
+    assert kind(facts(P31=["Q5"], P106=["Q8359428"])) == Kept("activist", "politics")
+
+
+def test_a_row_of_classes_takes_an_exception_too(tmp_path):
+    row = {"kind": "show", "category": "film-tv", "classes": ["Q5398426"], "except": ["Q21191019"]}
+    profile = custom(tmp_path, kinds=[row])
+    assert kind(facts(P31=["Q21191019"]), profile) == Kept("tv-series", "film-tv")
+    assert kind(facts(P31=["Q5398426"]), profile) == Kept("show", "film-tv")
+
+
 def test_an_occupation_through_a_subclass():
     assert kind(facts(P31=["Q5"], P106=["Q10800557"])) == Kept("actor", "film-tv")
 
@@ -193,7 +216,7 @@ def test_every_built_in_row_is_well_formed():
     kinds = [row.kind for row in rows]
     assert len(set(kinds)) == len(kinds) > 50
     for row in rows:
-        ids = row.classes + row.occupations
+        ids = row.classes + row.occupations + (row.except_ or [])
         assert row.kind and row.category and ids and all(re.fullmatch("Q[0-9]+", i) for i in ids), row
     assert internal == {"Q4167836", "Q4167410", "Q13406463", "Q14204246", "Q17442446", "Q4663903"}
 

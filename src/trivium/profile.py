@@ -42,6 +42,8 @@ class KindRow(Model):
     category: str
     classes: list[str] = []
     occupations: list[str] = []
+    # Classes that take a value back out of the row, when they are nearer to the value than the row is.
+    except_: list[str] | None = Field(None, alias="except")
     group: str | None = None
 
 
