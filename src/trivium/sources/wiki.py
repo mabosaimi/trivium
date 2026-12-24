@@ -1,3 +1,4 @@
+import logging
 from collections.abc import Sequence
 from datetime import date, timedelta
 
@@ -16,6 +17,8 @@ PAGES = {
 KEY = ["wiki", "page_id"]
 BATCH = 50
 SAVE_EVERY = 20
+
+log = logging.getLogger(__name__)
 
 
 def api_url(wiki: str) -> str:
@@ -82,9 +85,9 @@ def resolve_pages(
                     "resolved_on": today,
                 }
             )
-        if number % SAVE_EVERY == 0:
+        done = start + len(batch)
+        if number % SAVE_EVERY == 0 or done == len(wanted):
             state.merge("pages", rows, PAGES, KEY)
             rows = []
-    if rows:
-        state.merge("pages", rows, PAGES, KEY)
+            log.info("%s pages: %s of %s", wiki, f"{done:,}", f"{len(wanted):,}")
     return len(wanted)
