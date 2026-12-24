@@ -1,5 +1,7 @@
 import bz2
+import itertools
 import logging
+import shutil
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -18,8 +20,10 @@ TOTAL_URL = (
 )
 DOWNLOADS = 3
 VIEWS = {"page_id": "BIGINT", "views": "BIGINT", "title": "VARCHAR"}
-# The month being read. It is gone once the month is stored.
+# The month being read, as a folder of pieces. It is gone once the month is stored.
 READING = "reading"
+# Rows in a piece. Each piece is text on disk before it is a table, and a big wiki's month is gigabytes of it.
+PIECE = 2_000_000
 STAGED = {"wiki": "VARCHAR", "page_id": "BIGINT", "title": "VARCHAR", "views": "BIGINT", "rows": "BIGINT"}
 MONTHS = {
     "wiki": "VARCHAR",
@@ -140,20 +144,31 @@ def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = 
         yield _run(name, *run)
 
 
+def _reading(state: State) -> str:
+    """SQL that reads every piece of the month being read."""
+    pieces = sorted((state.root / READING).glob("*.parquet"))
+    return f"read_parquet([{', '.join(quote(str(piece)) for piece in pieces)}])"
+
+
 def stage_month(
     state: State, lines: Iterable[bytes], wikis: Sequence[str], month: str, stop_early: bool = True
 ) -> list[MonthViews]:
-    """Puts the wanted wikis' rows in the table `reading` and adds each wiki up.
+    """Puts the wanted wikis' rows in `reading`, a piece at a time, and adds each wiki up.
 
     The rows go to disk as they are read. A big wiki has tens of millions of pages in a month, more than
     fit in memory as Python objects.
     """
-    state.write(READING, read_month(lines, wikis, stop_early), STAGED)
+    # A read that died left its pieces here, and they are not this month's.
+    shutil.rmtree(state.root / READING, ignore_errors=True)
+    rows = read_month(lines, wikis, stop_early)
+    piece = 0
+    while state.write(f"{READING}/{piece:04d}", itertools.islice(rows, PIECE), STAGED) == PIECE:
+        piece += 1
     found = {
         wiki: counts
         for wiki, *counts in state.con.execute(
             "select wiki, cast(sum(views) as bigint), cast(sum(rows) as bigint), count(distinct page_id) "
-            f"from {state.table(READING)} group by wiki"
+            f"from {_reading(state)} group by wiki"
         ).fetchall()
     }
     return [MonthViews(wiki, month, *found.get(wiki, (0, 0, 0))) for wiki in wikis]
@@ -161,7 +176,7 @@ def stage_month(
 
 def top_pages(state: State, wiki: str, keep: int) -> str:
     """SQL for the most-viewed pages of a wiki in `reading`, each under its most-viewed title."""
-    reading = state.table(READING)
+    reading = _reading(state)
     return f"""
         with page as (
             select page_id, cast(sum(views) as bigint) as views from {reading}
@@ -308,7 +323,7 @@ def load_month(
             )
         state.write("pageview_months", rows, MONTHS)
     finally:
-        state.path(READING).unlink(missing_ok=True)
+        shutil.rmtree(state.root / READING, ignore_errors=True)
     for line in lines:
         log.info(line)
     return True

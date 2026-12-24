@@ -4,6 +4,7 @@ import tracemalloc
 import pytest
 from helpers import SAMPLE
 
+from trivium.sources import pageviews
 from trivium.sources.pageviews import (
     DumpOrderError,
     IncompleteMonth,
@@ -128,6 +129,34 @@ def test_a_broken_row_is_skipped(tmp_path):
 def test_a_wiki_that_never_appears_comes_back_empty(tmp_path):
     [(m, pages)] = read(tmp_path, SAMPLE, wikis=["zz.wikipedia"])
     assert pages == {} and (m.total_views, m.rows, m.pages) == (0, 0, 0)
+
+
+def test_a_month_staged_in_pieces_adds_up_the_same(tmp_path, monkeypatch):
+    rows = [
+        b"ar.wikipedia A 1 desktop 10 A1",
+        b"ar.wikipedia B 2 desktop 20 A1",
+        b"ar.wikipedia C 3 desktop 30 A1",
+        b"ar.wikipedia D 1 desktop 40 A1",
+    ]
+    # Four rows in pieces of two: the last piece is full, and the one after it is empty.
+    monkeypatch.setattr(pageviews, "PIECE", 2)
+    [(m, pages)] = read(tmp_path, rows)
+    assert (m.total_views, m.rows, m.pages) == (100, 4, 3)
+    assert pages == {1: (50, "D"), 2: (20, "B"), 3: (30, "C")}
+
+
+def test_a_month_adds_up_nothing_left_from_a_read_that_died(tmp_path, monkeypatch):
+    monkeypatch.setattr(pageviews, "PIECE", 1)
+    # Three pieces from the read that died, and the next read writes over the first two only.
+    died = [
+        b"ar.wikipedia A 1 desktop 10 A1",
+        b"ar.wikipedia B 2 desktop 20 A1",
+        b"ar.wikipedia D 4 desktop 40 A1",
+    ]
+    stage_month(State(tmp_path), died, ["ar.wikipedia"], "2026-10")
+    [(m, pages)] = read(tmp_path, [b"ar.wikipedia C 3 desktop 30 A1"])
+    assert (m.total_views, m.rows, m.pages) == (30, 1, 1)
+    assert pages == {3: (30, "C")}
 
 
 def test_a_month_is_read_without_holding_its_pages(tmp_path):
