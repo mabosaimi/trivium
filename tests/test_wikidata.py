@@ -107,11 +107,11 @@ def cut_to(limit, reply):
     return wrapped
 
 
-def sync(state, day, *entities, qids=None, reply=None, **kw):
+def sync(state, day, *entities, qids=None, reply=None, languages=("ar",), **kw):
     """Syncs against a fake holding `entities`. Returns the counts and the requests sent."""
     h, sent, _ = client(reply or wikidata(*entities), per_minute=6000)
     wanted = qids or [entity["id"] for entity in entities]
-    return sync_entities(h, state, wanted, ["ar"], day, **kw), sent
+    return sync_entities(h, state, wanted, languages, day, **kw), sent
 
 
 def refs_sync(state, day, *entities, reply=None, **kw):
@@ -317,6 +317,7 @@ def test_a_new_item_skips_the_revision_request(tmp_path):
             "2026-12-20T10:00:00Z",
             '{"ar":"شخص تجريبي","mul":"Test Person"}',
             '{"ar":["تجريبي"]}',
+            ["ar", "mul"],
             D1,
             D1,
         )
@@ -397,6 +398,31 @@ def test_a_claim_that_left_does_not_come_back_on_a_quiet_week(tmp_path):
     sync(s, date(2027, 1, 7), changed)
     last_seen = dict(claims_of(s, "property, last_seen"))
     assert last_seen["P18"] == D1 and last_seen["P31"] == date(2027, 1, 7)
+
+
+def test_a_claim_that_comes_back_starts_its_history_again(tmp_path):
+    s = State(tmp_path)
+    sync(s, D1, ENTITY)
+    without, back = copy.deepcopy(ENTITY), copy.deepcopy(ENTITY)
+    without["lastrevid"], back["lastrevid"] = 101, 102
+    del without["claims"]["P18"]
+    sync(s, D2, without)
+    d3 = date(2027, 1, 7)
+    sync(s, d3, back)
+    seen = {prop: (first, last) for prop, _, first, last in claims_of(s)}
+    assert seen["P18"] == (d3, d3) and seen["P31"] == (D1, d3)
+
+
+def test_an_item_stored_without_a_language_is_fetched_again(tmp_path):
+    s = State(tmp_path)
+    sync(s, D1, ENTITY)
+    # The same day, so the revision is not asked: the item is fetched for the language alone.
+    counts, sent = sync(s, D1, ENTITY, languages=["en"])
+    assert counts == {"checked": 1, "fetched": 1, "gone": 0}
+    # What the first profile reads is kept.
+    assert [request.url.params["languages"] for request in sent] == ["ar|en|mul"]
+    counts, sent = sync(s, D1, ENTITY)
+    assert counts == {"checked": 1, "fetched": 0, "gone": 0} and sent == []
 
 
 def test_claims_saved_ahead_of_their_item_still_advance(tmp_path):

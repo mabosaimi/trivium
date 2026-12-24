@@ -15,6 +15,7 @@ ENTITIES = {
     "modified": "VARCHAR",
     "labels": "VARCHAR",
     "aliases": "VARCHAR",
+    "languages": "VARCHAR[]",
     "fetched_on": "DATE",
     "checked_on": "DATE",
 }
@@ -42,7 +43,7 @@ BATCH = 50
 SAVE_REFS_EVERY = 1000
 # The datatypes later steps read, and the value type each is stored as.
 KEPT = {"wikibase-item": "item", "quantity": "quantity", "time": "time"}
-DETAILS = ["lastrevid", "modified", "labels", "aliases"]
+DETAILS = ["lastrevid", "modified", "labels", "aliases", "languages"]
 INCOMING = {name: kind for name, kind in CLAIMS.items() if kind != "DATE"}
 TOUCHED = {"qid": "VARCHAR", **{name: ENTITIES[name] for name in DETAILS}, "fetched": "BOOLEAN"}
 
@@ -98,11 +99,14 @@ def revisions(http: Http, qids: Sequence[str]) -> dict[str, int]:
 
 def fetch_entities(http: Http, qids: Sequence[str], languages: Sequence[str]) -> Iterator[dict]:
     """Yields each item that exists, in full."""
-    wanted = list(dict.fromkeys([*languages, "mul"]))
-    for _, found in _batches(http, qids, "info|labels|aliases|claims", wanted):
+    for _, found in _batches(http, qids, "info|labels|aliases|claims", _with_shared(languages)):
         for qid, entity in found.items():
             # A merged item comes back with its new ID inside. It is kept under the ID asked.
             yield {**entity, "id": qid}
+
+
+def _with_shared(languages: Collection[str]) -> list[str]:
+    return list(dict.fromkeys([*languages, "mul"]))
 
 
 def _value(snak: dict) -> tuple[str, str | dict] | None:
@@ -169,9 +173,12 @@ def _fold(state: State, today: date) -> None:
     # Seen today: a claim that came in again, or a current claim of an item confirmed unchanged.
     # Claims are written first, so a run that died in between left them dated after their item: hence >=.
     seen = "i.qid is not null or (not t.fetched and c.last_seen >= e.checked_on)"
+    # A claim that left and came back starts again, or a value put back after a revert would read as never gone.
+    back = "i.qid is not null and c.last_seen < e.checked_on"
     state.write(
         "claims",
-        f"select {old}, c.first_seen, case when {seen} then {day} else c.last_seen end as last_seen "
+        f"select {old}, case when {back} then {day} else c.first_seen end as first_seen, "
+        f"case when {seen} then {day} else c.last_seen end as last_seen "
         f"from {claims} as c left join {incoming} as i {same} "
         f"left join {touched} as t on t.qid = c.qid left join {entities} as e on e.qid = c.qid "
         f"union all select {new}, {day}, {day} from {incoming} as i anti join {claims} as c {same}",
@@ -200,7 +207,7 @@ def _save(
         # Claim rows go to disk as they arrive. The item rows are few and wait here.
         for entity in fetch_entities(http, fetch, languages):
             row, found = compact(entity)
-            touched.append({**row, "fetched": True})
+            touched.append({**row, "languages": list(languages), "fetched": True})
             yield from found
 
     try:
@@ -222,26 +229,33 @@ def sync_entities(
     save_every: int = 2000,
 ) -> dict[str, int]:
     """Brings the items and their claims up to today. Counts the items checked, fetched and gone."""
-    stored: dict[str, tuple[int, date]] = {}
+    stored: dict[str, tuple[int, date, set[str]]] = {}
     if state.exists("entities"):
-        rows = state.con.sql(f"select qid, lastrevid, checked_on from {state.table('entities')}").fetchall()
-        stored = {qid: (revision, checked) for qid, revision, checked in rows}
+        rows = state.con.sql(
+            f"select qid, lastrevid, checked_on, languages from {state.table('entities')}"
+        ).fetchall()
+        stored = {qid: (revision, checked, set(held or [])) for qid, revision, checked, held in rows}
+    needed = set(_with_shared(languages))
+    # A fetch replaces the stored names, so it asks for every language the state holds as well.
+    asked = sorted(needed.union(*(held for _, _, held in stored.values())))
     counts = {"checked": 0, "fetched": 0, "gone": 0}
     wanted = list(dict.fromkeys(qids))
     confirmed: list[str] = []
     for start in range(0, len(wanted), save_every):
         chunk = wanted[start : start + save_every]
         fresh = [qid for qid in chunk if qid not in stored]
+        # Stored for a profile with other languages: its names in ours were never fetched.
+        lacking = [qid for qid in chunk if qid in stored and not needed <= stored[qid][2]]
         # An item already checked today needs no second look: a rerun picks up where the last run died.
-        due = [qid for qid in chunk if qid in stored and stored[qid][1] < today]
+        due = [qid for qid in chunk if qid in stored and qid not in lacking and stored[qid][1] < today]
         latest = revisions(http, due)
         unchanged = [qid for qid in due if latest.get(qid) == stored[qid][0]]
-        changed = [qid for qid in due if qid in latest and latest[qid] != stored[qid][0]]
+        changed = [qid for qid in due if qid in latest and latest[qid] != stored[qid][0]] + lacking
         confirmed += unchanged
-        counts["checked"] += len(chunk) - len(fresh) - len(due) + len(unchanged)
-        counts["gone"] += len(due) - len(unchanged) - len(changed)
+        counts["checked"] += len(chunk) - len(fresh) - len(lacking) - len(due) + len(unchanged)
+        counts["gone"] += len(due) - len(unchanged) - (len(changed) - len(lacking))
         if fresh or changed:
-            came = _save(http, state, fresh + changed, confirmed, languages, today)
+            came = _save(http, state, fresh + changed, confirmed, asked, today)
             confirmed = []
             counts["checked"] += len(came)
             counts["fetched"] += len(came)
