@@ -7,12 +7,13 @@ Run it from the folder that holds `state/` and `out/`. `gh` needs `GH_TOKEN`. Wi
 `HF_TOKEN` set, the newest release is also copied to that Hugging Face dataset, or to its branch
 `HF_REVISION`.
 
-A kept state holds the tables and the last release folder, so keeping it is the step that counts.
-Whatever fails after it, the next run restores the folder and finishes the job: it makes the GitHub
-release that is missing and copies the newest again. A failure before it leaves the last kept state.
+A kept state holds the tables, the last release folder and every folder GitHub has no release of, so
+keeping it is the step that counts. Whatever fails after it, the next run restores the folders and
+finishes the job: it makes the GitHub releases that are missing, copies the newest again and logs
+what `releases.log` lacks. A failure before it leaves the last kept state.
 
-`publish` prints what goes in the release log: a line for each GitHub release it makes, or one that
-says nothing changed.
+`publish` prints what goes in the release log: a line for each of the profile's GitHub releases the
+log lacks, and one that says nothing changed when the run made none.
 """
 
 import json
@@ -26,6 +27,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 CARD = Path(__file__).resolve().parent.parent / "docs" / "dataset-card.md"
+LOG = Path("releases.log")
 # The GitHub release that holds the kept states. It stays a draft, which only people who can write to
 # the repo can download: a state lists the pages that were dropped, adult titles among them.
 STATE = "state"
@@ -75,14 +77,14 @@ def restore(profile: str) -> None:
     say(f"{profile}: restored {whole[-1]}")
 
 
-def keep(profile: str, releases: list[dict], last: list[Path]) -> None:
-    """Uploads the state and the last release folder as one file. That one and the one before it stay."""
+def keep(profile: str, releases: list[dict], folders: list[Path]) -> None:
+    """Uploads the state and these release folders as one file. That one and the one before it stay."""
     before = states(releases, profile)
     name = f"state-{profile}-{max((number for number, *_ in before), default=0) + 1:04d}.tar.gz"
     with tempfile.TemporaryDirectory() as scratch:
         packed = Path(scratch) / name
         with tarfile.open(packed, "w:gz", compresslevel=1) as tar:
-            for path in (Path("state") / profile, *last):
+            for path in (Path("state") / profile, *folders):
                 tar.add(path)
         if not any(release["tag_name"] == STATE for release in releases):
             run("gh", "release", "create", STATE, "--draft", "--title", STATE, "--notes", STATE_NOTES)
@@ -98,33 +100,52 @@ def manifest_of(folder: Path) -> dict:
     return json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 
 
+def on_github(tag: str) -> dict:
+    """The manifest of a release GitHub has."""
+    return json.loads(run("gh", "release", "download", tag, "--pattern", "manifest.json", "--output", "-"))
+
+
+def line(profile: str, manifest: dict) -> str:
+    """A release as the log has it."""
+    made = f"{manifest['built_at'][:10]} {profile} {manifest['release']:04d} {manifest['content_hash']}"
+    return f"{made} things={manifest['counts']['things']}"
+
+
 def published(profile: str, folder: Path, releases: list[dict]) -> bool:
     """Whether GitHub has this release. Stops the run when it has another under the same number."""
     manifest = manifest_of(folder)
     tag = f"{profile}-{manifest['release']:04d}"
     if not any(release["tag_name"] == tag and not release["draft"] for release in releases):
         return False
-    there = json.loads(run("gh", "release", "download", tag, "--pattern", "manifest.json", "--output", "-"))
-    if there["content_hash"] != manifest["content_hash"]:
+    if on_github(tag)["content_hash"] != manifest["content_hash"]:
         sys.exit(f"{tag} is on GitHub with other content, and a release is never written over")
     return True
+
+
+def unlogged(profile: str, releases: list[dict]) -> list[str]:
+    """The lines of the profile's GitHub releases that the log lacks: a run made them and then failed."""
+    rows = LOG.read_text(encoding="utf-8").splitlines() if LOG.exists() else []
+    logged = {tuple(row.split()[1:3]) for row in rows}
+    tag = re.compile(rf"{re.escape(profile)}-(\d{{4}})")
+    made = sorted(release["tag_name"] for release in releases if not release["draft"])
+    lacking = [name for name in made if (match := tag.fullmatch(name)) and (profile, match[1]) not in logged]
+    return [line(profile, on_github(name)) for name in lacking]
 
 
 def release(profile: str, folder: Path) -> str:
     """Makes the GitHub release of a release folder. Returns its line for the log."""
     manifest = manifest_of(folder)
-    number = f"{manifest['release']:04d}"
-    line = f"{manifest['built_at'][:10]} {profile} {number} {manifest['content_hash']}"
-    line += f" things={manifest['counts']['things']}"
-    commit = os.environ.get("GITHUB_SHA")
+    number, notes = f"{manifest['release']:04d}", line(profile, manifest)
+    about = ["--title", f"{profile} {number}", "--notes", notes]
+    if commit := os.environ.get("GITHUB_SHA"):
+        about += ["--target", commit]
     with tempfile.TemporaryDirectory() as scratch:
         packed = Path(scratch) / f"{profile}-{folder.name}.tar.gz"
         with tarfile.open(packed, "w:gz") as tar:
             tar.add(folder, arcname=folder.name)
         files = [str(packed), str(folder / "manifest.json")]
-        about = ["--title", f"{profile} {number}", "--notes", line, *(["--target", commit] if commit else [])]
         run("gh", "release", "create", f"{profile}-{number}", *files, *about)
-    return line
+    return notes
 
 
 def mirror(profile: str, folder: Path) -> None:
@@ -146,7 +167,9 @@ def publish(profile: str) -> None:
     releases = listing()
     folders = sorted((Path("out") / profile).glob("release-[0-9][0-9][0-9][0-9]"))
     new = [folder for folder in folders if not published(profile, folder, releases)]
-    keep(profile, releases, folders[-1:])
+    keep(profile, releases, sorted({*new, *folders[-1:]}))
+    for lost in unlogged(profile, releases):
+        sys.stdout.write(lost + "\n")
     for folder in new:
         sys.stdout.write(release(profile, folder) + "\n")
         sys.stdout.flush()

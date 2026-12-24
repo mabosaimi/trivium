@@ -40,6 +40,9 @@ jobs:
           --state state/${{ matrix.profile }}
           --out out/${{ matrix.profile }}
           --max-new-months 4
+      - name: catch up with the branch
+        # Publish reads the log, and an earlier job or run may have added to it.
+        run: git pull --ff-only origin "$GITHUB_REF_NAME"
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,7 +51,6 @@ jobs:
         run: uv run --no-sync python tools/publish.py publish ${{ matrix.profile }} > "$RUNNER_TEMP/published"
       - name: log it
         run: |
-          git pull --ff-only origin "$GITHUB_REF_NAME"
           cat "$RUNNER_TEMP/published" >> releases.log
           git add releases.log
           git diff --cached --quiet && exit 0

@@ -104,6 +104,12 @@ def seed(hub: Path, tag: str, held: dict[str, bytes], draft: bool = False, cut_s
     )
 
 
+def log(work: Path, result: subprocess.CompletedProcess) -> None:
+    """What the workflow does with the lines of a publish that passed."""
+    with (work / "releases.log").open("a") as lines:
+        lines.write(result.stdout)
+
+
 def kept(profile: str, mark: str) -> bytes:
     """A kept state whose only table holds `mark`."""
     packed = io.BytesIO()
@@ -126,6 +132,7 @@ def test_a_release_is_published_once(work, hub, tmp_path):
         packed.extractall(tmp_path, filter="data")
     assert files(tmp_path / "release-0001") == files(folder)
 
+    log(work, first)
     again = tool(work, hub, "publish")
     assert again.returncode == 0, again.stderr
     assert re.fullmatch(r"\d{4}-\d\d-\d\d ar unchanged \(0001\)\n", again.stdout)
@@ -153,6 +160,8 @@ def test_the_kept_state_is_a_draft(work, hub):
 
 def test_restore_brings_back_every_table_and_the_last_release(work, hub, fresh):
     assert tool(work, hub, "publish").returncode == 0
+    # A run that changed nothing keeps a state too, and the release it stands on goes with it.
+    assert tool(work, hub, "publish").returncode == 0
     result = tool(fresh, hub, "restore")
     assert result.returncode == 0, result.stderr
     assert files(fresh / "state") == files(work / "state")
@@ -164,11 +173,31 @@ def test_the_next_run_finishes_a_publish_that_stopped_halfway(work, hub, fresh):
 
     assert tool(fresh, hub, "restore").returncode == 0
     build(fresh, "--keep", "11")
+    # It stops at the same place again, now with two releases that GitHub lacks.
+    assert tool(fresh, hub, "publish", FAKE_FAILS="release create ar-0001").returncode != 0
+    shutil.rmtree(fresh)
+    fresh.mkdir()
+
+    assert tool(fresh, hub, "restore").returncode == 0
     result = tool(fresh, hub, "publish")
     assert result.returncode == 0, result.stderr
     assert [line.split()[2] for line in result.stdout.splitlines()] == ["0001", "0002"]
     assert assets(hub, "ar-0001") == RELEASE
     assert files(hub / "dataset" / "main" / "ar" / "latest") == files(fresh / "out" / "ar" / "release-0002")
+
+
+def test_the_next_run_finishes_one_that_stopped_after_the_release(work, hub):
+    made = json.loads((work / "out" / "ar" / "release-0001" / "manifest.json").read_text())
+    stopped = tool(work, hub, "publish", FAKE_FAILS="upload someone/things")
+    # The release is made, and the workflow logs nothing of a publish that failed.
+    assert stopped.returncode != 0 and assets(hub, "ar-0001") == RELEASE
+
+    result = tool(work, hub, "publish")
+    assert result.returncode == 0, result.stderr
+    lost, unchanged = result.stdout.splitlines()
+    assert lost == f"2026-12-24 ar 0001 {made['content_hash']} things=12"
+    assert unchanged.endswith("ar unchanged (0001)")
+    assert files(hub / "dataset" / "main" / "ar" / "latest") == files(work / "out" / "ar" / "release-0001")
 
 
 def test_the_first_run_has_no_state_to_restore(hub, fresh):
