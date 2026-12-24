@@ -30,7 +30,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
-- English is not built yet: a month of English Wikipedia does not fit the reader's memory as it stands (Arabic peaks at 1.1 GB).
+- English has not been run live. Reading a month of page views keeps every page of the wiki in memory (1.1 GB for Arabic), and English Wikipedia is several times larger.
 
 ## What a release holds
 
