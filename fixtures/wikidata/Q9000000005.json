@@ -1,0 +1,37 @@
+{
+ "aliases": {},
+ "claims": {
+  "P31": [
+   {
+    "mainsnak": {
+     "datatype": "wikibase-item",
+     "datavalue": {
+      "type": "wikibase-entityid",
+      "value": {
+       "entity-type": "item",
+       "id": "Q486972",
+       "numeric-id": 486972
+      }
+     },
+     "property": "P31",
+     "snaktype": "value"
+    },
+    "rank": "normal",
+    "type": "statement"
+   }
+  ]
+ },
+ "id": "Q9000000005",
+ "labels": {
+  "ar": {
+   "language": "ar",
+   "value": "قرية مخترعة"
+  },
+  "en": {
+   "language": "en",
+   "value": "Invented Village"
+  }
+ },
+ "lastrevid": 1,
+ "modified": "2026-12-24T00:00:00Z"
+}

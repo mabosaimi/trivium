@@ -37,6 +37,8 @@ NEIGHBOURS = [
     ("ar.wikiquote", "اقتباس", 9, 4),
     ("zu.wikipedia", "Ikhasi_Elikhulu", 1, 7),
 ]
+# The share of a page's views that came from phones, unless the world gives another.
+MOBILE = 0.8
 QRANK_TOTAL = 10**12
 FILLER = "Q9999999999"
 
@@ -116,6 +118,15 @@ class Recorder(httpx.BaseTransport):
         return httpx.Response(response.status_code, headers=headers, content=body)
 
 
+def by_device(wiki: str, title: str, page_id: int, views: int, mobile: float) -> str:
+    """A title's rows as the real file has them: one for each way it was read."""
+    phones = round(views * mobile)
+    parts = (("desktop", views - phones), ("mobile-web", phones))
+    return "".join(
+        f"{wiki} {title} {page_id} {access} {count} A{count}\n" for access, count in parts if count
+    )
+
+
 def titles_and_pages(http: Http, qids: list[str], wikis: list[str]) -> dict[str, dict[str, dict]]:
     """For each wiki, each item's page: {qid: {page_id, ns, title}}."""
     sites = {wiki: wiki.split(".")[0] + "wiki" for wiki in wikis}
@@ -146,18 +157,20 @@ def main() -> None:
     http = Http(transport=recorder)
     pages = titles_and_pages(http, [item["qid"] for item in items], wikis)
 
-    # One row for each title of each page: (wiki, title, page ID, views by month).
-    rows: list[tuple[str, str, int, list[int]]] = []
+    # One row for each title of each page: (wiki, title, page ID, views by month, share from phones).
+    rows: list[tuple[str, str, int, list[int], float]] = []
     views_of: dict[str, list[int]] = {}
     for item in items:
         for wiki, views in item["views"].items():
             page = pages[wiki][item["qid"]]
             by_title = views if isinstance(views, dict) else {page["title"].replace(" ", "_"): views}
-            rows += [(wiki, title, page["page_id"], monthly) for title, monthly in by_title.items()]
+            share = item.get("mobile", MOBILE)
+            rows += [(wiki, title, page["page_id"], monthly, share) for title, monthly in by_title.items()]
             if wiki == "ar.wikipedia":
                 views_of[item["qid"]] = [sum(month) for month in zip(*by_title.values(), strict=True)]
     for page in invented["pages"]:
-        rows.append((page["wiki"], page["title"].replace(" ", "_"), page["page_id"], page["views"]))
+        title = page["title"].replace(" ", "_")
+        rows.append((page["wiki"], title, page["page_id"], page["views"], page.get("mobile", MOBILE)))
         if page.get("qid") in invented["items"]:
             views_of[page["qid"]] = page["views"]
 
@@ -165,20 +178,20 @@ def main() -> None:
         shutil.rmtree(ROOT / old, ignore_errors=True)
     totals: dict[str, list[int]] = {wiki: [] for wiki in wikis}
     for slot, month in enumerate(months):
-        lines = [(wiki, title, page_id, views) for wiki, title, page_id, views in NEIGHBOURS]
+        lines = [(*neighbour, 0.0) for neighbour in NEIGHBOURS]
         lines += [
-            (wiki, title, page_id, monthly[slot]) for wiki, title, page_id, monthly in rows if monthly[slot]
+            (wiki, title, page_id, monthly[slot], share)
+            for wiki, title, page_id, monthly, share in rows
+            if monthly[slot]
         ]
         # The real file is in byte order of the wiki, and a title's rows sit together.
         lines.sort(key=lambda line: (line[0].encode(), line[1].encode()))
-        text = "".join(
-            f"{wiki} {title} {page_id} desktop {views} A{views}\n" for wiki, title, page_id, views in lines
-        )
+        text = "".join(by_device(*line) for line in lines)
         name = f"pageviews-{month.replace('-', '')}-user.bz2"
         (ROOT / "dumps").mkdir(exist_ok=True)
         (ROOT / "dumps" / name).write_bytes(bz2.compress(text.encode()))
         for wiki in wikis:
-            total = sum(views for line_wiki, _, _, views in lines if line_wiki == wiki)
+            total = sum(views for line_wiki, _, _, views, _ in lines if line_wiki == wiki)
             totals[wiki].append(total)
             dump_json(
                 ROOT / "totals" / wiki / f"{month.replace('-', '')}.json", {"items": [{"views": total}]}

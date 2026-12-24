@@ -49,6 +49,11 @@ def test_a_wiki_is_named_as_the_dumps_name_it(tmp_path, wiki):
         load_profile(profile_file(tmp_path, audience={**BASE["audience"], "wikis": [wiki]}))
 
 
+def test_a_share_is_a_part_of_one_not_a_percentage(tmp_path):
+    with pytest.raises(ValueError, match="fame.min_mobile_share"):
+        load_profile(profile_file(tmp_path, fame={"min_mobile_share": 5}))
+
+
 def test_a_layer_not_built_yet_is_an_error(tmp_path):
     with pytest.raises(ValueError, match="questions"):
         load_profile(profile_file(tmp_path, pools={"q": {**POOL, "layer": "questions"}}))

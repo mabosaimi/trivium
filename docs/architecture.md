@@ -52,7 +52,7 @@ Rounded boxes are commands and cylinders are tables in the state.
 
 | Source | Gives | Read by |
 | --- | --- | --- |
-| Page view dumps | The views of every page of every wiki, one file a month. | [pageviews.py](../src/trivium/sources/pageviews.py) |
+| Page view dumps | The views of every page of every wiki, by device, one file a month. | [pageviews.py](../src/trivium/sources/pageviews.py) |
 | Wikimedia's totals | A wiki's total views in a month. Each file read is checked against it. | [pageviews.py](../src/trivium/sources/pageviews.py) |
 | QRank | The views of every Wikidata item across all wikis: what the world reads. | [qrank.py](../src/trivium/sources/qrank.py) |
 | Each wiki's API | What a page ID is: its title, its namespace and its Wikidata item. | [wiki.py](../src/trivium/sources/wiki.py) |
@@ -95,13 +95,15 @@ flowchart TD
 
 The label on an arrow is the table a step writes for the steps after it.
 
-`build_things` puts the pages of one item together, from every wiki, and adds up their views. Then each item meets the same questions in the same order. The first "no" drops it, and the reason is stored with each of its pages.
+The first two questions are asked of a page. `build_things` then puts the pages of one item together, from every wiki, adds up their views, and asks the rest of the item. The first "no" drops it, and the reason is stored with each of its pages.
 
 ```mermaid
 flowchart TD
   page(["a candidate page"]) --> article["build.py<br/>An article with an item?"]
   article -- no --> r1["missing-page<br/>not-article<br/>no-item"]
-  article -- yes --> kind["kinds.py<br/>A kind in a category<br/>the profile lists?"]
+  article -- yes --> people["build.py<br/>Enough of its views<br/>from phones?"]
+  people -- no --> r0["automated"]
+  people -- yes --> kind["kinds.py<br/>A kind in a category<br/>the profile lists?"]
   kind -- no --> r2["internal<br/>unmapped-kind<br/>category-not-listed"]
   kind -- yes --> name["names.py<br/>A name in one of<br/>the profile's languages?"]
   name -- no --> r3["no-name"]
@@ -112,10 +114,10 @@ flowchart TD
   cut -- yes --> things[("things")]
 
   classDef reason stroke-dasharray: 3 3
-  class r1,r2,r3,r4,r5 reason
+  class r0,r1,r2,r3,r4,r5 reason
 ```
 
-Dashed boxes are the reasons, as the `dropped` table stores them.
+Dashed boxes are the reasons, as the `dropped` table stores them. A page with almost no views from phones is read by programs, not people.
 
 The score is `log10(1 + median monthly views) + w_affinity × affinity + w_home × home`. Affinity is how much more the audience reads a thing than the world does. Home is whether the thing belongs to one of the profile's home countries. The things kept are ranked by the score, and a thing's `fame` is its place in that ranking: 1.0 for the best known, falling evenly to the last.
 
@@ -125,12 +127,12 @@ One Parquet file per table, read and written with DuckDB. A write goes to a new 
 
 | Table | Written by | Read by | Holds |
 | --- | --- | --- | --- |
-| `pageviews/<wiki>/<month>` | `fame` | `things` | One wiki's most-viewed pages in one month: page ID, views, title. |
+| `pageviews/<wiki>/<month>` | `fame` | `things` | One wiki's most-viewed pages in one month: page ID, views, the views from phones, title. |
 | `pageview_months` | `fame` | `fame`, `things`, `release` | Each wiki and month loaded: total views, pages seen, pages kept. |
 | `qrank` | `fame` | `things` | QRank's views of every Wikidata item. |
 | `qrank_meta` | `fame` | `fame`, `things` | When QRank was fetched, and its total. |
-| `candidates` | `things` | `things`, `sample` | Each wiki's most-read pages, with their views month by month. |
-| `pages` | `things` | `things` | Title, namespace and Wikidata ID of each page asked about. |
+| `candidates` | `things` | `things`, `sample` | Each wiki's most-read pages, with their views month by month and the share from phones. |
+| `pages` | `things` | `things`, `sample` | Title, namespace and Wikidata ID of each page asked about. |
 | `entities` | `things` | `things` | Each item: revision, labels, aliases, the languages held, the day last checked. |
 | `claims` | `things` | `things` | The items' claims, one a row, with the first and last day each was seen. |
 | `refs` | `things` | `things` | What is read of an item a claim points at: label, classes, country, ISO code. |

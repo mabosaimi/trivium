@@ -3,6 +3,7 @@
 #
 # views: per wiki, one list of monthly views under the page's own title, or a map of title to list.
 # affinity: how much more the Arabic audience reads the item than the world does, as the fame blend measures it.
+# mobile: the share of a page's views that came from phones. 0.8 unless given.
 months: ["2026-09", "2026-10", "2026-11"]
 items:
   - qid: Q851       # Saudi Arabia
@@ -55,8 +56,12 @@ invented:
     Q9000000001:    # an adult performer who is also listed as a YouTuber
       labels: { ar: "شخصية مخترعة", en: "Invented Person" }
       claims: { P31: [Q5], P106: [Q488111, Q17125263] }
+    Q9000000005:    # a village that only programs read
+      labels: { ar: "قرية مخترعة", en: "Invented Village" }
+      claims: { P31: [Q486972] }
   pages:
     - { wiki: ar.wikipedia, page_id: 990000003, ns: 0, title: "شخصية مخترعة", qid: Q9000000001, views: [105000, 105000, 105000] }
+    - { wiki: ar.wikipedia, page_id: 990000005, ns: 0, title: "قرية مخترعة", qid: Q9000000005, views: [200000, 210000, 205000], mobile: 0.01 }
     - { wiki: ar.wikipedia, page_id: 990000004, ns: 14, title: "تصنيف:صفحات مخترعة", qid: Q9000000004, views: [90000, 92000, 95000] }
     - { wiki: ar.wikipedia, page_id: 990000001, ns: 0, title: "مقالة بلا عنصر", qid: null, views: [5000, 5000, 5000] }
     # A page ID the wiki does not know.

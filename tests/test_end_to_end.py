@@ -69,6 +69,7 @@ def test_why_each_candidate_was_dropped(tmp_path):
         "Q5296": "internal",
         "Q9000000001": "excluded:adult",
         "Q9000000004": "not-article",
+        "Q9000000005": "automated",
     }
     by_page = dict(
         s.con.sql(f"select page_id, reason from {s.table('dropped')} where qid is null").fetchall()
@@ -97,7 +98,7 @@ def test_a_second_run_fetches_nothing_and_releases_nothing(tmp_path):
     assert result.exit_code == 0 and "unchanged since release 0001" in result.output and len(folders) == 1
     s = State(tmp_path / "state")
     runs = s.con.sql(f"select counts from {s.table('runs')} where command = 'things'").fetchall()
-    assert [json.loads(counts)["fetched"] for (counts,) in runs] == [20, 0]
+    assert [json.loads(counts)["fetched"] for (counts,) in runs] == [21, 0]
 
 
 def test_the_english_release(tmp_path):

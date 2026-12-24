@@ -28,6 +28,8 @@ class FameSettings(Model):
     w_affinity: float = 0.25
     w_home: float = 0.5
     affinity_clamp: float = 3.0
+    # A page with a smaller share of its views from phones is taken to be read by programs.
+    min_mobile_share: float = Field(0.05, ge=0, le=1)
 
 
 class ThingsSettings(Model):

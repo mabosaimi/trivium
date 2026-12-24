@@ -19,12 +19,20 @@ TOTAL_URL = (
     "{y}{m}0100/{ny}{nm}0100"
 )
 DOWNLOADS = 3
-VIEWS = {"page_id": "BIGINT", "views": "BIGINT", "title": "VARCHAR"}
+# `mobile` is the part of `views` that came from the mobile site and the apps.
+VIEWS = {"page_id": "BIGINT", "views": "BIGINT", "title": "VARCHAR", "mobile": "BIGINT"}
 # The month being read, as a folder of pieces. It is gone once the month is stored.
 READING = "reading"
 # Rows in a piece. Each piece is text on disk before it is a table, and a big wiki's month is gigabytes of it.
 PIECE = 2_000_000
-STAGED = {"wiki": "VARCHAR", "page_id": "BIGINT", "title": "VARCHAR", "views": "BIGINT", "rows": "BIGINT"}
+STAGED = {
+    "wiki": "VARCHAR",
+    "page_id": "BIGINT",
+    "title": "VARCHAR",
+    "views": "BIGINT",
+    "mobile": "BIGINT",
+    "rows": "BIGINT",
+}
 MONTHS = {
     "wiki": "VARCHAR",
     "month": "VARCHAR",
@@ -77,13 +85,14 @@ def bz2_lines(chunks: Iterable[bytes]) -> Iterator[bytes]:
         yield tail
 
 
-def _run(wiki: str, key: tuple[bytes, bytes] | None, views: int, rows: int) -> dict:
+def _run(wiki: str, key: tuple[bytes, bytes] | None, views: int, mobile: int, rows: int) -> dict:
     page, title = key or (None, b"-")
     return {
         "wiki": wiki,
         "page_id": None if page is None else int(page),
         "title": None if title == b"-" else title.decode(errors="replace"),
         "views": views,
+        "mobile": mobile,
         "rows": rows,
     }
 
@@ -122,24 +131,27 @@ def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = 
         if name is None:
             continue
         match line.split(b" "):
-            case [_, title, page, _, views, _] if views.isdigit():
+            case [_, title, page, access, views, _] if views.isdigit():
                 if page == b"null":
                     key = None
                 elif page.isdigit():
                     key = (page, title)
                 else:
                     continue
-            case [_, _, _, views, _] if views.isdigit():
+            case [_, _, access, views, _] if views.isdigit():
                 key = None
             case _:
                 continue
+        seen = int(views)
+        mobile = seen if access.startswith(b"mobile") else 0
         if run is not None and run[0] == key:
-            run[1] += int(views)
-            run[2] += 1
+            run[1] += seen
+            run[2] += mobile
+            run[3] += 1
         else:
             if run is not None:
                 yield _run(name, *run)
-            run = [key, int(views), 1]
+            run = [key, seen, mobile, 1]
     if run is not None:
         yield _run(name, *run)
 
@@ -179,10 +191,10 @@ def top_pages(state: State, wiki: str, keep: int) -> str:
     reading = _reading(state)
     return f"""
         with page as (
-            select page_id, cast(sum(views) as bigint) as views from {reading}
-            where wiki = {quote(wiki)} and page_id is not null group by page_id
+            select page_id, cast(sum(views) as bigint) as views, cast(sum(mobile) as bigint) as mobile
+            from {reading} where wiki = {quote(wiki)} and page_id is not null group by page_id
         ),
-        top as materialized (select page_id, views from page order by views desc, page_id limit {int(keep)}),
+        top as materialized (select * from page order by views desc, page_id limit {int(keep)}),
         titled as (
             select r.page_id, r.title, sum(r.views) as seen
             from {reading} as r semi join top as t using (page_id)
@@ -190,7 +202,7 @@ def top_pages(state: State, wiki: str, keep: int) -> str:
             group by r.page_id, r.title
         ),
         named as (select page_id, first(title order by seen desc, title) as title from titled group by page_id)
-        select t.page_id, t.views, coalesce(n.title, '') as title
+        select t.page_id, t.views, coalesce(n.title, '') as title, t.mobile
         from top as t left join named as n using (page_id)
         order by t.views desc, t.page_id
     """

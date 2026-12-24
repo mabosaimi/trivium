@@ -64,7 +64,7 @@ A thing has a name only in its profile's languages. A name is never borrowed fro
 
 `raw = log10(1 + views) + w_affinity × affinity + w_home × home`
 
-- `views`: the views of the thing's page in the middle month of the months read, so a month in the news does not count as fame. Wikimedia's count of human readers.
+- `views`: the median of the thing's monthly views over the months read, so a month in the news does not count as fame. Wikimedia's count of human readers.
 - `affinity`: how much more the audience reads the thing than the world does, in doublings, held between -3 and 3. What the world reads is QRank's figure.
 - `home`: whether the thing belongs to one of the profile's home countries.
 
@@ -72,7 +72,7 @@ The two weights are the profile's. Things are ranked by `raw`, and `fame` is a t
 
 ## What is left out
 
-Pages that are not things, kinds that no category covers, things with no name in the language, and adult topics. The screening reads what Wikidata says a thing is, so it misses what Wikidata does not say. Report what slipped through at the [engine's repo](https://github.com/mabosaimi/trivium/issues).
+Pages that are not things, pages that programs read and people do not, kinds that no category covers, things with no name in the language, and adult topics. The screening reads what Wikidata says a thing is, so it misses what Wikidata does not say. Report what slipped through at the [engine's repo](https://github.com/mabosaimi/trivium/issues).
 
 ## Sources
 

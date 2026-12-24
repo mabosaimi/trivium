@@ -128,6 +128,7 @@ def test_every_reason_for_dropping(tmp_path):
             ),
             page(19, [8, 8, 8], title="كلب (جنس)", facts=facts("Q19", **CITY)),
             page(20, [1, 1, 1], facts=facts("Q20", **CITY)),
+            page(21, [800, 800, 800], mobile=0.01, facts=facts("Q21", **CITY)),
         ],
     )
     p = profile(categories=["geography"], exclude=["adult", "adult-words"], keep=1, wikis=BOTH)
@@ -143,6 +144,7 @@ def test_every_reason_for_dropping(tmp_path):
         18: "no-name",
         19: "excluded:adult-words",
         20: "below-cut",
+        21: "automated",
     }
     assert rows(s, "things", "id, fame, regions") == [("wd:Q11", 1.0, ["SA"])]
     assert counts == {"kept": 1, **dict.fromkeys(reasons(s).values(), 1)}
@@ -336,6 +338,42 @@ def test_the_audience_is_every_wiki_of_the_profile_together(tmp_path):
     s = seed(tmp_path, [riyadh, page(21, [700, 700, 700], wiki="en.wikipedia")], total_views=10_000)
     build(s, profile(wikis=BOTH))
     assert rows(s, "things", "fame_parts.affinity") == [(0.0,)]
+
+
+def test_a_page_read_by_programs_adds_nothing_to_its_thing(tmp_path):
+    riyadh = facts("Q11", **CITY)
+    s = seed(
+        tmp_path,
+        [
+            page(11, [10, 10, 10], facts=riyadh),
+            page(21, [900, 900, 900], wiki="en.wikipedia", qid="Q11", mobile=0.02),
+        ],
+    )
+    build(s, profile(wikis=BOTH))
+    assert rows(s, "things", "fame_parts.views") == [(10.0,)]
+    assert rows(s, "dropped", "page_id, views, reason, detail") == [(21, 900.0, "automated", "2% mobile")]
+
+
+def test_a_page_is_judged_by_the_month_its_views_come_from(tmp_path):
+    # Programs read it in one month of three. The median month is people's, and so are its views.
+    s = seed(tmp_path, [city(11, [100, 100, 100_000], mobile=[0.8, 0.8, 0])])
+    assert build(s, profile()) == {"kept": 1}
+    assert rows(s, "things", "fame_parts.views") == [(100.0,)]
+
+
+def test_between_two_middle_months_both_are_judged(tmp_path):
+    # Of an even number of months the views are the mean of the middle two, so the two are judged as one:
+    # programs that read most of the pair drop the page, and programs that read a small part do not.
+    pages = [city(11, [100, 100_000], mobile=[0.8, 0]), city(12, [100, 300], mobile=[0.8, 0])]
+    s = seed(tmp_path, pages, months=MONTHS[:2])
+    candidates(s, profile(), MONTHS[:2])
+    build_things(s, profile(), MONTHS[:2])
+    assert reasons(s) == {11: "automated"}
+
+
+def test_the_least_share_from_phones_comes_from_the_profile(tmp_path):
+    s = seed(tmp_path, [city(11, [1000, 1000, 1000], mobile=0.02)])
+    assert build(s, profile(fame={"min_mobile_share": 0.01})) == {"kept": 1}
 
 
 def test_the_weights_and_the_clamp_come_from_the_profile(tmp_path):

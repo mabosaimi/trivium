@@ -39,6 +39,7 @@ def test_the_sheet_has_its_sections(tmp_path):
         "## Summary",
         "## Top 100",
         "## By category",
+        "## Most read on phones",
         "## Dropped",
         "## Kinds to map next",
         "## Pools",
@@ -58,6 +59,15 @@ def test_the_summary_counts_pages_and_their_share_of_the_views(tmp_path):
         "| kept | 4 | 105,474 | 17.7% |",
         "| excluded:adult-words | 1 | 362,637 | 61.0% |",
         "| unmapped-kind | 1 | 126,579 | 21.3% |",
+    ]
+
+
+def test_the_kept_things_most_read_on_phones_come_first(tmp_path):
+    assert section(sheet(tmp_path), "Most read on phones")[-4:] == [
+        "| هيفاء وهبي | music | 97% | 21,511 |",
+        "| جدة | geography | 90% | 24,924 |",
+        "| فيروز | music | 90% | 19,361 |",
+        "| مصر | geography | 85% | 39,678 |",
     ]
 
 

@@ -7,10 +7,11 @@ from pathlib import Path
 from trivium.outputs.release import RELEASES
 from trivium.pools import POOL
 from trivium.profile import Profile
+from trivium.sources.wiki import PAGES
 from trivium.state import State
 from trivium.things.build import DROPPED
 
-TOP, PER_FIFTH, DROPPED_SHOWN, KINDS_SHOWN, POOL_SHOWN = 100, 30, 60, 40, 40
+TOP, PER_FIFTH, PHONES_SHOWN, DROPPED_SHOWN, KINDS_SHOWN, POOL_SHOWN = 100, 30, 40, 60, 40, 40
 
 
 def _cell(value) -> str:
@@ -90,6 +91,33 @@ def write_review(state: State, profile: Profile, out: Path, now: datetime) -> Pa
         if least:
             lines += ["Least known", "", *_table(header, map(shown, _sample(least, PER_FIFTH)))]
 
+    by_id = {thing["id"]: thing for thing in things}
+    phones = state.con.execute(
+        f"""
+        select 'wd:' || p.qid, max_by(c.mobile, c.views) as share
+        from {candidates} as c anti join {dropped} as d using (wiki, page_id)
+        join {state.table("pages", PAGES)} as p using (wiki, page_id)
+        group by p.qid order by share desc, max(c.views) desc, p.qid limit {PHONES_SHOWN}
+        """
+    ).fetchall()
+    rows = (
+        (
+            by_id[item]["name"],
+            by_id[item]["category"],
+            f"{share:.0%}",
+            f"{by_id[item]['fame_parts']['views']:,.0f}",
+        )
+        for item, share in phones
+        if item in by_id
+    )
+    lines += [
+        "## Most read on phones",
+        "",
+        "A page read almost only on phones is often an adult search. The kept things with the largest share:",
+        "",
+        *_table(["name", "category", "mobile", "views"], rows),
+    ]
+
     most = state.con.execute(
         f"select title, reason, detail, views from {dropped} order by views desc, wiki, page_id limit {DROPPED_SHOWN}"
     ).fetchall()
@@ -110,7 +138,6 @@ def write_review(state: State, profile: Profile, out: Path, now: datetime) -> Pa
     lines += ["## Kinds to map next", "", *_table(["class", "pages", "views", "examples"], rows)]
 
     lines += ["## Pools", ""]
-    by_id = {thing["id"]: thing for thing in things}
     for name, pool in profile.pools.items():
         held = _rows(
             state,

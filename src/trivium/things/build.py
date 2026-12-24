@@ -20,6 +20,8 @@ CANDIDATES = {
     "title": "VARCHAR",
     "views": "DOUBLE",
     "monthly": "BIGINT[]",
+    # The share of its views that came from phones, in the month its views are taken from.
+    "mobile": "DOUBLE",
 }
 DROPPED = {
     "wiki": "VARCHAR",
@@ -61,14 +63,17 @@ def candidates(state: State, profile: Profile, months: Sequence[str], limit: int
     """Stores each wiki's most-read pages by their median month. Returns how many."""
     top = profile.things.candidates if limit is None else limit
     read = " union all ".join(
-        f"select {quote(wiki)} as wiki, {slot} as slot, page_id, views, title "
+        f"select {quote(wiki)} as wiki, {slot} as slot, page_id, views, title, mobile "
         f"from {state.table(f'pageviews/{wiki}/{month}')}"
         for wiki in _wikis(profile)
         for slot, month in enumerate(months)
     )
-    monthly = ", ".join(
-        f"coalesce(sum(views) filter (where slot = {slot}), 0)" for slot in range(len(months))
+    monthly, phones = (
+        ", ".join(f"coalesce(sum({column}) filter (where slot = {slot}), 0)" for slot in range(len(months)))
+        for column in ("views", "mobile")
     )
+    # Where the median month sits among the months in order of views. Of an even number it is the middle two.
+    low, high = (len(months) + 1) // 2, (len(months) + 2) // 2
     return state.write(
         "candidates",
         f"""
@@ -79,10 +84,16 @@ def candidates(state: State, profile: Profile, months: Sequence[str], limit: int
             from titled group by wiki, page_id
         ),
         counted as (
-            select wiki, page_id, cast([{monthly}] as BIGINT[]) as monthly from read group by wiki, page_id
+            select wiki, page_id, cast([{monthly}] as BIGINT[]) as monthly, cast([{phones}] as BIGINT[]) as phones
+            from read group by wiki, page_id
         ),
-        ranked as (select wiki, page_id, list_median(monthly) as views, monthly from counted)
-        select wiki, page_id, title, views, monthly
+        ranked as (
+            select wiki, page_id, list_median(monthly) as views, monthly,
+                list_sort(list_zip(monthly, phones)) as sorted
+            from counted
+        )
+        select wiki, page_id, title, views, monthly,
+            (sorted[{low}][2] + sorted[{high}][2]) / (sorted[{low}][1] + sorted[{high}][1]) as mobile
         from ranked join named using (wiki, page_id)
         where views > 0
         qualify row_number() over (partition by wiki order by views desc, page_id) <= {int(top)}
@@ -146,24 +157,26 @@ def _audience(state: State, profile: Profile, months: Sequence[str]) -> float:
     return total / len(months)
 
 
-def _others(state: State) -> list[dict]:
-    """A `dropped` row for each candidate that is not an article with an item."""
+def _others(state: State, least: float) -> list[dict]:
+    """A `dropped` row for each candidate that is not an article with an item, or is read by programs."""
     rows = state.con.execute(
         f"""
         select c.wiki, c.page_id, coalesce(p.title, c.title), p.qid, c.views,
-            case when coalesce(p.missing, true) then 'missing-page'
+            case when {ARTICLE} then 'automated'
+                when coalesce(p.missing, true) then 'missing-page'
                 when p.ns <> 0 then 'not-article' else 'no-item' end,
-            ''
+            case when {ARTICLE} then printf('%.0f%% mobile', 100 * c.mobile) else '' end
         from {state.table("candidates")} as c
         left join {state.table("pages", PAGES)} as p using (wiki, page_id)
-        where not {ARTICLE}
-        """
+        where not {ARTICLE} or c.mobile < ?
+        """,
+        [least],
     ).fetchall()
     return [dict(zip(DROPPED, row, strict=True)) for row in rows]
 
 
-def _items(state: State, properties: set[str]) -> Iterator[tuple]:
-    """Each item among the candidates: its pages, most-viewed first, and what is stored of it."""
+def _items(state: State, properties: set[str], least: float) -> Iterator[tuple]:
+    """Each item among the candidates people read: its pages, most-viewed first, and what is stored of it."""
     entities = state.table("entities", ENTITIES)
     # The state does not keep the order of an item's claims, so they are read in one that never changes.
     cursor = state.con.cursor().execute(
@@ -172,7 +185,7 @@ def _items(state: State, properties: set[str]) -> Iterator[tuple]:
             select c.wiki, c.page_id, p.title, c.title as dump_title, c.views, c.monthly, p.qid
             from {state.table("candidates")} as c
             join {state.table("pages", PAGES)} as p using (wiki, page_id)
-            where {ARTICLE}
+            where {ARTICLE} and c.mobile >= ?
         ),
         item as (
             select qid, list({{'wiki': wiki, 'page_id': page_id, 'title': title, 'dump_title': dump_title,
@@ -194,7 +207,8 @@ def _items(state: State, properties: set[str]) -> Iterator[tuple]:
         left join {entities} as e on e.qid = i.qid
         left join fact as f on f.qid = i.qid
         left join {state.table("qrank", QRANK)} as q on q.qid = i.qid
-        """
+        """,
+        [least],
     )
     while rows := cursor.fetchmany(1000):
         yield from rows
@@ -244,9 +258,10 @@ def build_things(
             for page in pages
         ]
 
-    dropped = _others(state)
+    dropped = _others(state, fame.min_mobile_share)
     found: list[tuple[dict, list[dict]]] = []
-    for qid, pages, stored, labels, aliases, claims, qrank in _items(state, READ | rule_properties(rules)):
+    items = _items(state, READ | rule_properties(rules), fame.min_mobile_share)
+    for qid, pages, stored, labels, aliases, claims, qrank in items:
         if not stored:
             dropped += rows(pages, qid, Dropped("no-item", qid))
             continue

@@ -22,7 +22,7 @@ def read(tmp_path, rows, wikis=("ar.wikipedia",), **options):
     pages = [
         {
             page: (views, title)
-            for page, views, title in state.con.execute(top_pages(state, wiki, 1000)).fetchall()
+            for page, views, title, _ in state.con.execute(top_pages(state, wiki, 1000)).fetchall()
         }
         for wiki in wikis
     ]
@@ -50,6 +50,22 @@ def test_the_title_is_picked_by_its_views_on_every_device(tmp_path):
     ]
     [(_, pages)] = read(tmp_path, rows)
     assert pages == {5: (210, "A")}
+
+
+def test_a_page_s_views_from_phones_are_counted_apart(tmp_path):
+    rows = [
+        b"ar.wikipedia A 5 desktop 60 A1",
+        b"ar.wikipedia A 5 mobile-app 5 A1",
+        b"ar.wikipedia A 5 mobile-web 50 A1",
+        b"ar.wikipedia B 5 mobile-web 100 A1",
+        b"ar.wikipedia C 6 desktop 7 A1",
+    ]
+    state = State(tmp_path)
+    stage_month(state, rows, ["ar.wikipedia"], "2026-11")
+    assert state.con.execute(top_pages(state, "ar.wikipedia", 10)).fetchall() == [
+        (5, 215, "A", 155),
+        (6, 7, "C", 0),
+    ]
 
 
 def test_a_title_keeps_its_views_when_another_page_sits_between_its_rows(tmp_path):

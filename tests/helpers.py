@@ -158,6 +158,10 @@ def reference(**over) -> dict:
     return data
 
 
+def _share(mobile: float | list[float], slot: int) -> float:
+    return mobile[slot] if isinstance(mobile, list) else mobile
+
+
 def seed(
     tmp_path: Path,
     pages: list[dict],
@@ -167,7 +171,9 @@ def seed(
 ) -> State:
     """A state as the earlier steps would leave it, holding these pages.
 
-    A page is {wiki, page_id, title, views, ns, qid, missing, facts, qrank}, with an optional dump_title.
+    A page is {wiki, page_id, title, views, ns, qid, missing, facts, qrank}, with an optional dump_title
+    and an optional `mobile`, the share of its views that came from phones, as one number or one a month:
+    all of them unless given.
     Each wiki's monthly total is `total_views`, or else the views of its pages added up.
     """
     state = State(tmp_path / "state")
@@ -179,6 +185,7 @@ def seed(
                     "page_id": page["page_id"],
                     "views": page["views"][slot],
                     "title": page.get("dump_title", page["title"].replace(" ", "_")),
+                    "mobile": round(page["views"][slot] * _share(page.get("mobile", 1), slot)),
                 }
                 for page in pages
                 if page["wiki"] == name and page["views"][slot]
@@ -310,6 +317,8 @@ FOUND = [
     ("Q651785", 83408, "هيفاء وهبي", "singer", "music", "LB", 21511, 5.582681, []),
     ("Q3247658", 1521, "فيروز", "singer", "music", "LB", 19361, 5.53695, ["نهاد حداد", "نهاد وديع حداد"]),
 ]
+# The share of a page's views that came from phones, where it is not nine in ten.
+PHONES = {83408: 0.97, 400490: 0.85}
 LEFT_OUT = [
     ("Q149892", 819886, "كلب (جنس)", 362637, "excluded:adult-words", ""),
     ("Q101081443", 7898683, "منصة مدرستي", 126579, "unmapped-kind", "platform as a service"),
@@ -367,10 +376,25 @@ def good(
             "title": title.replace(" ", "_"),
             "views": float(views),
             "monthly": [views] * 3,
+            "mobile": PHONES.get(page_id, 0.9),
         }
         for page_id, title, views in read
     ]
     state.write("candidates", candidates, build.CANDIDATES)
+    known = [(qid, page_id, title) for qid, page_id, title, *_ in [*FOUND, *LEFT_OUT]]
+    pages = [
+        {
+            "wiki": "ar.wikipedia",
+            "page_id": page_id,
+            "ns": 0,
+            "title": title,
+            "qid": qid,
+            "missing": False,
+            "resolved_on": TODAY,
+        }
+        for qid, page_id, title in known
+    ]
+    state.write("pages", pages, wiki.PAGES)
     dropped = [
         {
             "wiki": "ar.wikipedia",
