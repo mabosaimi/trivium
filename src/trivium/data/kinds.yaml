@@ -1,0 +1,70 @@
+# Kinds of thing and the category each falls in. Row order is priority.
+# Every ID was checked against its English label on 2026-12-24.
+internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
+  # Wikimedia category, disambiguation page, list article, project page, internal item, portal
+people:
+  - { kind: footballer,       category: football,      occupations: [Q937857] }           # association football player
+  - { kind: football-coach,   category: football,      occupations: [Q628099] }           # association football coach
+  - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622] } # athlete, racing driver
+  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115] }
+      # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint
+  - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141] }   # politician, monarch, aristocrat
+  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834] } # singer, musician, composer
+  - { kind: actor,            category: film-tv,       occupations: [Q33999] }
+  - { kind: director,         category: film-tv,       occupations: [Q2526255] }          # film director
+  - { kind: tv-host,          category: film-tv,       occupations: [Q947873, Q44508716] } # television presenter, television personality
+  - { kind: comedian,         category: film-tv,       occupations: [Q245068] }
+  - { kind: creator,          category: celebrities,   occupations: [Q17125263, Q2906862, Q2045208, Q57414145] }
+      # YouTuber, influencer, Internet celebrity, online streamer
+  - { kind: model,            category: celebrities,   occupations: [Q4610556] }
+  - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182] } # writer, poet, philosopher
+  - { kind: painter,          category: arts,          occupations: [Q1028181] }
+  - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631] } # scientist, inventor, astronaut, physician
+  - { kind: businessperson,   category: tech-business, occupations: [Q43845] }
+things:
+  - { kind: country,          category: geography,     classes: [Q6256, Q3624078] }       # country, sovereign state
+  - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972] } # city, city or town, human settlement
+  - { kind: island,           category: geography,     classes: [Q23442] }
+  - { kind: mountain,         category: geography,     classes: [Q8502] }
+  - { kind: river,            category: geography,     classes: [Q4022] }
+  - { kind: lake,             category: geography,     classes: [Q23397] }
+  - { kind: sea,              category: geography,     classes: [Q165, Q9430] }           # sea, ocean
+  - { kind: desert,           category: geography,     classes: [Q8514] }
+  - { kind: continent,        category: geography,     classes: [Q5107] }
+  - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506] }
+      # tourist attraction, monument, archaeological site, museum
+  - { kind: former-country,   category: history,       classes: [Q3024240, Q48349] }      # historical country, empire
+  - { kind: war,              category: history,       classes: [Q198] }
+  - { kind: battle,           category: history,       classes: [Q178561] }
+  - { kind: football-club,    category: football,      classes: [Q476028] }
+  - { kind: national-football-team, category: football, classes: [Q6979593] }
+  - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437] }   # association football league, competition
+  - { kind: stadium,          category: sport,         classes: [Q483110] }
+  - { kind: sports-team,      category: sport,         classes: [Q12973014, Q847017] }    # sports team, sports club
+  - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109] }    # sports competition, sports league
+  - { kind: film,             category: film-tv,       classes: [Q11424] }
+  - { kind: film-series,      category: film-tv,       classes: [Q24856] }
+  - { kind: tv-series,        category: film-tv,       classes: [Q5398426] }
+  - { kind: fictional-character, category: film-tv,    classes: [Q95074] }
+  - { kind: anime,            category: anime-games,   classes: [Q63952888] }             # anime television series
+  - { kind: manga,            category: anime-games,   classes: [Q21198342] }             # manga series
+  - { kind: video-game,       category: anime-games,   classes: [Q7889] }
+  - { kind: video-game-series, category: anime-games,  classes: [Q7058673] }
+  - { kind: band,             category: music,         classes: [Q215380] }               # musical group
+  - { kind: song,             category: music,         classes: [Q7366] }
+  - { kind: album,            category: music,         classes: [Q482994] }
+  - { kind: website,          category: tech-business, classes: [Q35127, Q3220391, Q559856] } # website, social networking service, online video platform
+  - { kind: app,              category: tech-business, classes: [Q620615, Q7397] }        # mobile app, software
+  - { kind: company,          category: tech-business, classes: [Q4830453, Q783794] }     # business, company
+  - { kind: brand,            category: tech-business, classes: [Q431289] }
+  - { kind: car-maker,        category: cars,          classes: [Q786820, Q10429667] }    # automobile manufacturer, car brand
+  - { kind: car,              category: cars,          classes: [Q3231690] }              # car model
+  - { kind: element,          category: science,       classes: [Q11344] }                # chemical element
+  - { kind: planet,           category: science,       classes: [Q634] }
+  - { kind: species,          category: science,       classes: [Q16521] }                # taxon
+  - { kind: disease,          category: science,       classes: [Q12136] }
+  - { kind: book,             category: arts,          classes: [Q7725634, Q571] }        # literary work, book
+  - { kind: painting,         category: arts,          classes: [Q3305213] }
+  - { kind: dish,             category: food,          classes: [Q746549, Q2095] }        # dish, food
+# The city row takes towns and other settlements too. Riyadh is both "city in Saudi Arabia" and
+# "human settlement" directly, so a separate settlement row would win on distance and rename it.

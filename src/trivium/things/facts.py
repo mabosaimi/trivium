@@ -1,0 +1,71 @@
+from collections.abc import Collection, Iterable
+from dataclasses import dataclass
+
+
+@dataclass
+class ThingFacts:
+    """One item as later steps read it. `claims` maps a property to (value type, value, rank), current claims only."""
+
+    qid: str
+    labels: dict[str, str]
+    aliases: dict[str, list[str]]
+    claims: dict[str, list[tuple[str, str, str]]]
+
+    def values(self, prop: str) -> list[str]:
+        """The item values of the best rank: the preferred claims if any, else the normal ones."""
+        claims = self.claims.get(prop, [])
+        best = [claim for claim in claims if claim[2] == "preferred"]
+        best = best or [claim for claim in claims if claim[2] == "normal"]
+        return [value for value_type, value, _ in best if value_type == "item"]
+
+    def has(self, prop: str) -> bool:
+        """True when a claim that is not deprecated gives a value, known or unknown."""
+        claims = self.claims.get(prop, [])
+        return any(value_type != "novalue" and rank != "deprecated" for value_type, _, rank in claims)
+
+    @property
+    def is_human(self) -> bool:
+        return "Q5" in self.values("P31")
+
+
+class Refs:
+    """The refs table in memory: what is known of the items that claims point at."""
+
+    def __init__(self, rows: Iterable[dict]):
+        self._rows = {row["qid"]: row for row in rows}
+        self._reached: dict[tuple[str, int], dict[str, int]] = {}
+
+    def _links(self, qid: str, key: str) -> list[str]:
+        return self._rows.get(qid, {}).get(key) or []
+
+    def label(self, qid: str) -> str:
+        return self._rows.get(qid, {}).get("label") or qid
+
+    def iso2(self, qid: str) -> str | None:
+        return self._rows.get(qid, {}).get("iso2")
+
+    def countries(self, qid: str) -> list[str]:
+        return list(self._links(qid, "p17"))
+
+    def _reach(self, qid: str, depth: int) -> dict[str, int]:
+        """Every class the item is or falls under, with the steps to it."""
+        key = (qid, depth)
+        if key not in self._reached:
+            reach: dict[str, int] = {}
+            # One optional "instance of" step, then up to `depth` "subclass of" steps.
+            for start, taken in [(qid, 0), *((parent, 1) for parent in self._links(qid, "p31"))]:
+                level = {start}
+                for steps in range(taken, taken + depth + 1):
+                    for node in level:
+                        reach[node] = min(steps, reach.get(node, steps))
+                    level = {parent for node in level for parent in self._links(node, "p279")}
+            self._reached[key] = reach
+        return self._reached[key]
+
+    def distance(self, qid: str, targets: Collection[str], depth: int = 4) -> int | None:
+        """The steps from the item to the nearest target, 0 for the item itself, None when it reaches none."""
+        reach = self._reach(qid, depth)
+        return min((reach[target] for target in targets if target in reach), default=None)
+
+    def under(self, qid: str, targets: Collection[str], depth: int = 4) -> bool:
+        return self.distance(qid, targets, depth) is not None

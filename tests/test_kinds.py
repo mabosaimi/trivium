@@ -1,0 +1,209 @@
+import re
+from pathlib import Path
+
+import yaml
+from helpers import NONE, REFS, SOME, facts
+
+from trivium.profile import load_profile
+from trivium.things.facts import Refs, ThingFacts
+from trivium.things.kinds import Dropped, Kept, classify, load_kinds
+
+REFERENCE = Path("profiles/reference-ar.yaml")
+MECCA = ["Q116291701", "Q692581", "Q486972"]
+
+
+def kind(thing, profile=None, refs=REFS):
+    p = profile or load_profile(REFERENCE)
+    rows, internal = load_kinds(p)
+    return classify(thing, rows, internal, refs, p.categories)
+
+
+def custom(tmp_path, **changes):
+    """The reference profile with some keys replaced."""
+    path = tmp_path / "profile.yaml"
+    base = yaml.safe_load(REFERENCE.read_text(encoding="utf-8"))
+    path.write_text(yaml.safe_dump({**base, **changes}, allow_unicode=True), encoding="utf-8")
+    return load_profile(path)
+
+
+def test_a_city_through_a_subclass():
+    assert kind(facts(P31=["Q110571169"])) == Kept("city", "geography")
+
+
+def test_mecca_is_a_city():
+    assert kind(facts(P31=MECCA)) == Kept("city", "geography")
+
+
+def test_the_nearest_class_beats_table_order():
+    # Television series is two steps up and earlier in the table.
+    assert kind(facts(P31=["Q63952888"])) == Kept("anime", "anime-games")
+
+
+def test_a_football_club_is_not_a_sports_team():
+    assert kind(facts(P31=["Q476028"])) == Kept("football-club", "football")
+
+
+def test_a_person_by_occupation_in_table_order():
+    assert kind(facts(P31=["Q5"], P106=["Q4610556", "Q33999", "Q937857"])) == Kept("footballer", "football")
+
+
+def test_politics_before_entertainment():
+    assert kind(facts(P31=["Q5"], P106=["Q33999", "Q82955"])) == Kept("politician", "politics")
+
+
+def test_an_occupation_through_a_subclass():
+    assert kind(facts(P31=["Q5"], P106=["Q10800557"])) == Kept("actor", "film-tv")
+
+
+def test_an_entrepreneur_is_a_businessperson():
+    assert kind(facts(P31=["Q5"], P106=["Q131524"])) == Kept("businessperson", "tech-business")
+
+
+def test_an_unmapped_kind_names_its_class():
+    assert kind(facts(P31=["Q1153767"])) == Dropped("unmapped-kind", "platform as a service")
+    assert kind(facts(P31=["Q999", "Q1153767"])) == Dropped("unmapped-kind", "Q999")
+
+
+def test_a_person_with_no_mapped_occupation():
+    assert kind(facts(P31=["Q5"])) == Dropped("unmapped-kind", "")
+    assert kind(facts(P31=["Q5"], P106=["Q3346582", "Q1"])) == Dropped(
+        "unmapped-kind", "UNHCR Goodwill Ambassador"
+    )
+
+
+def test_wikimedia_pages_are_internal():
+    assert kind(facts(P31=["Q4167836"])) == Dropped("internal")
+
+
+def test_internal_through_a_subclass_and_ahead_of_any_kind():
+    lists = Refs([{"qid": "Q100", "label": "list of films", "p279": ["Q13406463"]}])
+    assert kind(facts(P31=["Q100"]), refs=lists) == Dropped("internal")
+    assert kind(facts(P31=["Q11424", "Q13406463"])) == Dropped("internal")
+
+
+def test_no_instance_of_at_all():
+    assert kind(facts()) == Dropped("unmapped-kind", "")
+
+
+def test_a_deprecated_occupation_is_ignored():
+    assert kind(facts(P31=["Q5"], P106=["Q33999"], deprecated={"P106": ["Q82955"]})) == Kept(
+        "actor", "film-tv"
+    )
+
+
+def test_a_person_is_classified_by_occupation_alone():
+    assert kind(facts(P31=["Q5", "Q515"], P106=["Q33999"])) == Kept("actor", "film-tv")
+    assert kind(facts(P31=["Q5", "Q515"])) == Dropped("unmapped-kind", "")
+
+
+def test_a_thing_is_classified_by_class_alone():
+    assert kind(facts(P31=["Q215380"], P106=["Q937857"])) == Kept("band", "music")
+    assert kind(facts(P106=["Q937857"])) == Dropped("unmapped-kind", "")
+
+
+def test_a_profile_renames_a_category(tmp_path):
+    profile = custom(tmp_path, categories=["celebs"], mapping={"singer": "celebs"})
+    assert kind(facts(P31=["Q5"], P106=["Q177220"]), profile) == Kept("singer", "celebs")
+
+
+def test_a_category_the_profile_does_not_list(tmp_path):
+    profile = custom(tmp_path, categories=["celebs"], mapping={"singer": "celebs"})
+    assert kind(facts(P31=["Q110571169"]), profile) == Dropped("category-not-listed", "geography")
+
+
+def test_a_profile_row_comes_first(tmp_path):
+    row = {"kind": "holy-city", "category": "geography", "classes": ["Q692581"]}
+    assert kind(facts(P31=MECCA), custom(tmp_path, kinds=[row])) == Kept("holy-city", "geography")
+
+
+def test_a_mapping_reaches_a_profile_row(tmp_path):
+    row = {"kind": "holy-city", "category": "geography", "classes": ["Q692581"]}
+    profile = custom(tmp_path, kinds=[row], mapping={"holy-city": "religion"})
+    assert kind(facts(P31=MECCA), profile) == Kept("holy-city", "religion")
+
+
+def test_under_takes_one_instance_step_then_subclasses():
+    assert REFS.under("Q1476165", {"Q82955"}) and REFS.distance("Q1476165", {"Q82955"}) == 3
+    assert REFS.distance("Q12251224", {"Q2478141"}) == 3 and REFS.under("Q31711", {"Q2006518"})
+    assert not REFS.under("Q3346582", {"Q82955"}) and REFS.distance("Q515", {"Q515"}) == 0
+    assert REFS.distance("Q3346582", {"Q82955"}) is None
+
+
+def test_the_instance_step_comes_first_and_only_once():
+    refs = Refs(
+        [{"qid": "A", "p279": ["B"], "p31": ["M"]}, {"qid": "B", "p31": ["C"]}, {"qid": "M", "p31": ["N"]}]
+    )
+    assert refs.distance("A", {"M"}) == 1 and refs.distance("A", {"B"}) == 1
+    assert not refs.under("A", {"C"}) and not refs.under("A", {"N"})
+
+
+def test_the_walk_stops_at_the_depth():
+    chain = [{"qid": f"Q{n}", "p279": [f"Q{n + 1}"]} for n in range(1, 9)]
+    refs = Refs([{"qid": "Q0", "p31": ["Q1"]}, *chain])
+    assert refs.distance("Q1", {"Q5"}) == 4 and not refs.under("Q1", {"Q6"})
+    assert refs.distance("Q1", {"Q6"}, depth=5) == 5 and not refs.under("Q1", {"Q3"}, depth=1)
+    # The instance step does not use up a subclass step.
+    assert refs.distance("Q0", {"Q5"}) == 5 and not refs.under("Q0", {"Q6"})
+
+
+def test_the_shortest_way_and_the_nearest_target_count():
+    assert REFS.distance("Q488111", {"Q33999"}) == 1
+    assert REFS.distance("Q110571169", {"Q7930989", "Q515"}) == 1
+
+
+def test_a_loop_of_subclasses_ends():
+    loop = Refs([{"qid": "A", "p279": ["B"]}, {"qid": "B", "p279": ["A"]}])
+    assert loop.distance("A", {"B"}) == 1 and not loop.under("A", {"C"})
+
+
+def test_what_refs_know_of_an_item():
+    assert REFS.label("Q851") == "Saudi Arabia" and REFS.label("Q1") == "Q1"
+    assert REFS.iso2("Q851") == "SA" and REFS.iso2("Q515") is None and REFS.iso2("Q1") is None
+    assert (
+        REFS.countries("Q255633") == ["Q851"] and REFS.countries("Q851") == [] and REFS.countries("Q1") == []
+    )
+
+
+def test_a_stored_row_with_nothing_in_it_reads_as_empty():
+    refs = Refs([{"qid": "A", "label": None, "p31": None, "p279": None, "p17": None, "iso2": None}])
+    assert refs.label("A") == "A" and refs.countries("A") == [] and refs.iso2("A") is None
+    assert not refs.under("A", {"B"}) and refs.distance("A", {"A"}) == 0
+
+
+def test_values_are_the_item_values_of_the_best_rank():
+    claims = {
+        "P27": [("item", "Q1", "normal"), ("item", "Q2", "preferred"), ("item", "Q3", "deprecated")],
+        "P106": [("item", "Q4", "normal"), ("item", "Q5", "deprecated"), ("somevalue", "", "normal")],
+        "P569": [("time", '{"precision":11,"time":"+1987-06-24T00:00:00Z"}', "normal")],
+        "P19": [("somevalue", "", "preferred"), ("item", "Q6", "normal")],
+    }
+    thing = ThingFacts("Q9", {}, {}, claims)
+    assert thing.values("P27") == ["Q2"] and thing.values("P106") == ["Q4"]
+    assert thing.values("P569") == [] and thing.values("P19") == [] and thing.values("P999") == []
+
+
+def test_has_means_a_value_known_or_unknown():
+    thing = facts(P570=[SOME], P40=[NONE], P97=["Q1"], deprecated={"P39": ["Q2"]})
+    assert thing.has("P570") and thing.has("P97")
+    assert not thing.has("P40") and not thing.has("P39") and not thing.has("P999")
+
+
+def test_a_human_is_an_instance_of_human():
+    assert facts(P31=["Q515", "Q5"]).is_human and not facts(P31=["Q515"]).is_human
+    assert not facts(deprecated={"P31": ["Q5"]}).is_human
+
+
+def test_every_built_in_row_is_well_formed():
+    rows, internal = load_kinds(load_profile(REFERENCE))
+    kinds = [row.kind for row in rows]
+    assert len(set(kinds)) == len(kinds) > 50
+    for row in rows:
+        ids = row.classes + row.occupations
+        assert row.kind and row.category and ids and all(re.fullmatch("Q[0-9]+", i) for i in ids), row
+    assert internal == {"Q4167836", "Q4167410", "Q13406463", "Q14204246", "Q17442446", "Q4663903"}
+
+
+def test_the_reference_profiles_list_every_built_in_category():
+    for name in ("reference-ar", "reference-en"):
+        profile = load_profile(Path(f"profiles/{name}.yaml"))
+        assert {row.category for row in load_kinds(profile)[0]} == set(profile.categories)
