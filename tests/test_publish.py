@@ -200,6 +200,13 @@ def test_the_next_run_finishes_one_that_stopped_after_the_release(work, hub):
     assert files(hub / "dataset" / "main" / "ar" / "latest") == files(work / "out" / "ar" / "release-0001")
 
 
+def test_an_archive_names_no_owner(work, hub):
+    assert tool(work, hub, "publish").returncode == 0
+    for tag, name in (("ar-0001", "ar-release-0001.tar.gz"), ("state", "state-ar-0001.tar.gz")):
+        with tarfile.open(hub / "assets" / tag / name) as packed:
+            assert {(m.uid, m.gid, m.uname, m.gname) for m in packed} == {(0, 0, "", "")}
+
+
 def test_the_first_run_has_no_state_to_restore(hub, fresh):
     result = tool(fresh, hub, "restore")
     assert result.returncode == 0, result.stderr

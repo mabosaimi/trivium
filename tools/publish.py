@@ -77,6 +77,13 @@ def restore(profile: str) -> None:
     say(f"{profile}: restored {whole[-1]}")
 
 
+def nameless(member: tarfile.TarInfo) -> tarfile.TarInfo:
+    """A file's owner goes into an archive with it, and a release packed by hand is public all the same."""
+    member.uid = member.gid = 0
+    member.uname = member.gname = ""
+    return member
+
+
 def keep(profile: str, releases: list[dict], folders: list[Path]) -> None:
     """Uploads the state and these release folders as one file. That one and the one before it stay."""
     before = states(releases, profile)
@@ -85,7 +92,7 @@ def keep(profile: str, releases: list[dict], folders: list[Path]) -> None:
         packed = Path(scratch) / name
         with tarfile.open(packed, "w:gz", compresslevel=1) as tar:
             for path in (Path("state") / profile, *folders):
-                tar.add(path)
+                tar.add(path, filter=nameless)
         if not any(release["tag_name"] == STATE for release in releases):
             run("gh", "release", "create", STATE, "--draft", "--title", STATE, "--notes", STATE_NOTES)
         run("gh", "release", "upload", STATE, str(packed))
@@ -142,7 +149,7 @@ def release(profile: str, folder: Path) -> str:
     with tempfile.TemporaryDirectory() as scratch:
         packed = Path(scratch) / f"{profile}-{folder.name}.tar.gz"
         with tarfile.open(packed, "w:gz") as tar:
-            tar.add(folder, arcname=folder.name)
+            tar.add(folder, arcname=folder.name, filter=nameless)
         files = [str(packed), str(folder / "manifest.json")]
         run("gh", "release", "create", f"{profile}-{number}", *files, *about)
     return notes
