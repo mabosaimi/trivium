@@ -49,6 +49,13 @@ def keywords(rules: dict[str, Condition]) -> list[str]:
     return [keyword for rule in rules.values() for keyword in _alone(rule)]
 
 
+def _under(value: str, cond: Condition, refs: Refs) -> bool:
+    """True when the value falls under the condition's classes and no exception is nearer to it."""
+    steps = refs.distance(value, cond.under)
+    away = refs.distance(value, cond.except_) if cond.except_ else None
+    return steps is not None and (away is None or steps <= away)
+
+
 def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Refs) -> bool:
     if cond.any is not None:
         return any(_matches(part, thing, seen, refs) for part in cond.any)
@@ -64,7 +71,7 @@ def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Ref
         return thing.is_human and thing.has("P570") != cond.living
     if cond.present is not None:
         return thing.has(cond.property) == cond.present
-    return any(refs.under(value, cond.under) for value in thing.values(cond.property))
+    return any(_under(value, cond, refs) for value in thing.values(cond.property))
 
 
 def matches(cond: Condition, thing: ThingFacts, texts: Iterable[str], refs: Refs) -> bool:

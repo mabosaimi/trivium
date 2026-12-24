@@ -55,6 +55,20 @@ def test_an_actor_is_not_adult():
     assert out(facts(P31=["Q5"], P106=["Q10800557"])) is None
 
 
+def test_an_exception_takes_the_values_nearer_to_it():
+    # Wikidata files the erotic photography model under sex worker.
+    rule = Condition(property="P106", under=["Q852857"], **{"except": ["Q3286043"]})
+    assert not matches(rule, facts(P31=["Q5"], P106=["Q3286043"]), [], REFS)
+    # A webcam model is as near to the rule as to its exception, and the rule keeps it.
+    assert matches(rule, facts(P31=["Q5"], P106=["Q1027930"]), [], REFS)
+
+
+def test_erotica_is_a_rule_of_its_own(tmp_path):
+    only_adult = custom(tmp_path, exclude=["adult"])
+    for soft in (facts(P31=["Q5"], P106=["Q33999", "Q3286043"]), facts(P31=["Q11424"], P136=["Q599558"])):
+        assert out(soft) == "erotica" and out(soft, profile=only_adult) is None
+
+
 def test_a_deprecated_value_excludes_nothing():
     assert out(facts(P31=["Q5"], P106=["Q33999"], deprecated={"P106": ["Q488111"]})) is None
 
@@ -167,7 +181,7 @@ def test_texts_are_read_once_for_every_rule(tmp_path):
 
 def test_only_the_rules_a_profile_names_apply(tmp_path):
     assert out(WEBCAM_MODEL, "سكس", profile=custom(tmp_path, exclude=[])) is None
-    assert list(load_rules(AR)) == ["adult", "adult-words", "adult-items", "search-bait"]
+    assert list(load_rules(AR)) == ["adult", "erotica", "adult-words", "adult-items", "search-bait"]
 
 
 def test_a_rule_can_name_items():
@@ -197,8 +211,7 @@ def test_the_built_in_rules_are_well_formed():
         parts = (cond.any or []) + (cond.all or [])
         return [leaf for part in parts for leaf in leaves(part)] if parts else [cond]
 
-    rules = load_rules(load_profile(Path("profiles/reference-en.yaml")))
-    assert list(rules) == ["adult"]
-    for leaf in leaves(rules["adult"]):
+    rules = load_rules(AR)
+    for leaf in leaves(rules["adult"]) + leaves(rules["erotica"]):
         assert re.fullmatch("P[0-9]+", leaf.property) and leaf.under, leaf
-        assert all(re.fullmatch("Q[0-9]+", qid) for qid in leaf.under), leaf
+        assert all(re.fullmatch("Q[0-9]+", qid) for qid in [*leaf.under, *(leaf.except_ or [])]), leaf

@@ -4,7 +4,7 @@ audience:
   wikis: [ar.wikipedia]
   home: [DZ, BH, KM, DJ, EG, IQ, JO, KW, LB, LY, MR, MA, OM, PS, QA, SA, SO, SD, SY, TN, AE, YE]
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food]
-exclude: [adult, adult-words, adult-items, search-bait]
+exclude: [adult, erotica, adult-words, adult-items, search-bait]
 exclusions:
   adult-words:
     keywords: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx, النيك]

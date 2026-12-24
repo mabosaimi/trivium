@@ -46,6 +46,8 @@ class KindRow(Model):
 class Condition(Model):
     property: str | None = None
     under: list[str] | None = None
+    # Classes that take a value back out of `under`: the class tree files things in places a rule does not mean.
+    except_: list[str] | None = Field(None, alias="except")
     present: bool | None = None
     living: bool | None = None
     keywords: list[str] | None = None
@@ -61,6 +63,8 @@ class Condition(Model):
             raise ValueError("a condition takes exactly one of: property, living, keywords, items, any, all")
         if on_property and (self.property is None or (self.under is None) == (self.present is None)):
             raise ValueError("a property condition needs the property and either `under` or `present`")
+        if self.except_ is not None and self.under is None:
+            raise ValueError("`except` goes with `under`")
         return self
 
 

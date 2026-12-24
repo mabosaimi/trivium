@@ -2,9 +2,17 @@
 # Every ID was checked against its English label on 2026-12-24.
 adult:
   any:
-    - { property: P106, under: [Q852857, Q488111, Q3286043, Q728711] }
-        # sex worker, pornographic film actor, erotic photography model, Playboy Playmate
-    - { property: P136, under: [Q291, Q185529, Q599558, Q172067] }
-        # pornography, pornographic film, erotic film, hentai
+    - { property: P106, under: [Q852857, Q488111, Q1027930], except: [Q3286043] }
+        # sex worker, pornographic film actor, webcam model
+        # Wikidata files the erotic photography model under sex worker. That one is for `erotica`.
+    - { property: P136, under: [Q291, Q185529, Q172067] }
+        # pornography, pornographic film, hentai
     - { property: P31,  under: [Q291, Q185529, Q11074464, Q608] }
         # pornography, pornographic film, pornography website, human sexual behavior
+# Softer than `adult`: one such claim sits on many a film star's item.
+erotica:
+  any:
+    - { property: P106, under: [Q3286043] }
+        # erotic photography model, and the Playboy Playmate under it
+    - { property: P136, under: [Q599558] }
+        # erotic film
