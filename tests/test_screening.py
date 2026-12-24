@@ -71,6 +71,11 @@ def test_keyword_is_a_whole_word():
     assert words("كلب_(جنس)") == {"كلب", "جنس"}
 
 
+def test_arabic_letter_variants_are_one_spelling():
+    assert words("أفلام إباحية آلة جنسى") == words("افلام اباحيه اله جنسي")
+    assert out(facts(), "افلام اباحية") == "adult-words"
+
+
 def test_words_fold_width_ligatures_and_keep_digits():
     assert words("ＸＸＸ 7up ﬁlm-2024") == {"xxx", "7up", "film", "2024"}
     assert words("ﻻ") == {"لا"} and words(" (،) ") == set()
