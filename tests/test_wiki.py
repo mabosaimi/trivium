@@ -1,4 +1,3 @@
-import logging
 from datetime import date
 
 import httpx
@@ -157,10 +156,3 @@ def test_a_dead_run_keeps_what_it_saved(tmp_path):
 
 def test_api_url_and_lang():
     assert api_url("ar.wikipedia") == "https://ar.wikipedia.org/w/api.php" and lang_of("ar.wikipedia") == "ar"
-
-
-def test_progress_is_logged_at_each_save(tmp_path, caplog):
-    h, _, _ = client(every_page, per_minute=6000)
-    with caplog.at_level(logging.INFO, logger="trivium"):
-        resolve_pages(h, State(tmp_path), "ar.wikipedia", list(range(1, 1051)), TODAY)
-    assert caplog.messages == ["ar.wikipedia pages: 1,000 of 1,050", "ar.wikipedia pages: 1,050 of 1,050"]

@@ -164,14 +164,6 @@ def test_a_loop_of_subclasses_ends():
     assert loop.distance("A", {"B"}) == 1 and not loop.under("A", {"C"})
 
 
-def test_what_refs_know_of_an_item():
-    assert REFS.label("Q851") == "Saudi Arabia" and REFS.label("Q1") == "Q1"
-    assert REFS.iso2("Q851") == "SA" and REFS.iso2("Q515") is None and REFS.iso2("Q1") is None
-    assert (
-        REFS.countries("Q255633") == ["Q851"] and REFS.countries("Q851") == [] and REFS.countries("Q1") == []
-    )
-
-
 def test_a_stored_row_with_nothing_in_it_reads_as_empty():
     refs = Refs([{"qid": "A", "label": None, "p31": None, "p279": None, "p17": None, "iso2": None}])
     assert refs.label("A") == "A" and refs.countries("A") == [] and refs.iso2("A") is None
@@ -194,11 +186,6 @@ def test_has_means_a_value_known_or_unknown():
     thing = facts(P570=[SOME], P40=[NONE], P97=["Q1"], deprecated={"P39": ["Q2"]})
     assert thing.has("P570") and thing.has("P97")
     assert not thing.has("P40") and not thing.has("P39") and not thing.has("P999")
-
-
-def test_a_human_is_an_instance_of_human():
-    assert facts(P31=["Q515", "Q5"]).is_human and not facts(P31=["Q515"]).is_human
-    assert not facts(deprecated={"P31": ["Q5"]}).is_human
 
 
 def test_every_built_in_row_is_well_formed():

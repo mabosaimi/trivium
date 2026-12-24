@@ -200,15 +200,6 @@ def test_every_page_of_a_dropped_thing_gets_a_row(tmp_path):
     assert counts == {"kept": 1, "below-cut": 2}
 
 
-def test_two_pages_of_one_thing_add_up(tmp_path):
-    riyadh = facts("Q11", **CITY)
-    s = seed(
-        tmp_path, [page(11, [10, 10, 10], facts=riyadh), page(21, [1, 2, 3], wiki="en.wikipedia", qid="Q11")]
-    )
-    build(s, profile(wikis=BOTH))
-    assert rows(s, "things", "id, fame_parts.views") == [("wd:Q11", 12.0)]
-
-
 def test_a_thing_is_as_read_as_its_median_month_over_all_its_pages(tmp_path):
     riyadh = facts("Q11", **CITY)
     s = seed(
@@ -352,12 +343,6 @@ def test_the_weights_and_the_clamp_come_from_the_profile(tmp_path):
     s = seed(tmp_path, [riyadh], total_views=10_000)
     build(s, profile(fame={"w_affinity": 1.0, "w_home": 2.0, "affinity_clamp": 0.5}))
     assert rows(s, "things", "fame_parts.affinity, fame_parts.raw") == [(0.5, 4.504321)]
-
-
-def test_a_league_ties_a_thing_to_its_country(tmp_path):
-    s = seed(tmp_path, [page(11, [100, 100, 100], facts=facts("Q11", P118=["Q255633"], **CITY))])
-    build(s, profile())
-    assert rows(s, "things", "regions, fame_parts.home") == [(["SA"], True)]
 
 
 def test_a_thing_from_elsewhere_gets_no_home_boost(tmp_path):

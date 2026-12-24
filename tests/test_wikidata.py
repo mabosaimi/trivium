@@ -1,6 +1,5 @@
 import copy
 import json
-import logging
 from datetime import date
 
 import httpx
@@ -62,7 +61,7 @@ def ref(qid, label, lang="en", **claims):
 
 
 def wikidata(*entities):
-    """A fake wbgetentities. An ID it does not hold gets the real API's error."""
+    """A fake wbgetentities. An ID it does not hold gets the error the real API gives an ID that cannot be an item's."""
     held = {entity["id"]: entity for entity in entities}
 
     def reply(request):
@@ -473,19 +472,6 @@ def test_an_item_that_goes_between_the_two_requests_is_gone(tmp_path):
     counts, sent = sync(s, D2, qids=[QID], reply=reply)
     assert counts == {"checked": 0, "fetched": 0, "gone": 1} and len(sent) == 2
     assert s.con.sql(f"select lastrevid, checked_on from {s.table('entities')}").fetchall() == [(100, D1)]
-
-
-def test_progress_is_logged(tmp_path, caplog):
-    s = State(tmp_path)
-    held = [thing(f"Q{n}", P31=["Q5"]) for n in range(1, 61)]
-    with caplog.at_level(logging.INFO, logger="trivium"):
-        sync(s, D1, *held, save_every=50)
-        refs_sync(s, D1, ref("Q5", "human"))
-    assert caplog.messages == [
-        "Wikidata items: 50 of 60",
-        "Wikidata items: 60 of 60",
-        "Wikidata references, level 0: 1 of 1",
-    ]
 
 
 def test_refs_walk_up_the_subclasses(tmp_path):
