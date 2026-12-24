@@ -1,0 +1,52 @@
+name: reference
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: reference, cancel-in-progress: false }
+env:
+  GH_REPO: ${{ github.repository }}
+jobs:
+  profile:
+    strategy:
+      fail-fast: false
+      # One at a time: the builds would share Wikimedia's allowance, and each adds to the same log.
+      max-parallel: 1
+      matrix:
+        profile: [reference-ar, reference-en]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --group publish
+      - name: restore the last state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --no-sync python tools/publish.py restore ${{ matrix.profile }}
+      - name: build
+        env:
+          # The repo is the contact Wikimedia gets, so only while anyone can open it.
+          TRIVIUM_CONTACT: ${{ !github.event.repository.private && format('{0}/{1}', github.server_url, github.repository) || '' }}
+        # A first build takes its twelve months over three runs, to stay inside the time limit.
+        run: >
+          uv run --no-sync trivium run
+          --profile profiles/${{ matrix.profile }}.yaml
+          --state state/${{ matrix.profile }}
+          --out out/${{ matrix.profile }}
+          --max-new-months 4
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_DATASET: ${{ vars.HF_DATASET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run --no-sync python tools/publish.py publish ${{ matrix.profile }} > "$RUNNER_TEMP/published"
+      - name: log it
+        run: |
+          git pull --ff-only origin "$GITHUB_REF_NAME"
+          cat "$RUNNER_TEMP/published" >> releases.log
+          git add releases.log
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(release): ${{ matrix.profile }} $(date -u +%F)"
+          git push origin "HEAD:$GITHUB_REF_NAME"

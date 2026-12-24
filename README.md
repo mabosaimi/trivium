@@ -48,6 +48,16 @@ release-0001/
 
 The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/).
 
+## The reference run
+
+[reference.yml](.github/workflows/reference.yml) builds each profile in [profiles/](profiles/) on GitHub Actions and publishes what changed. It is started by hand.
+
+- A build that changed anything becomes a GitHub release, `reference-ar-0001` and on, never edited, and a line in `releases.log`.
+- The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page.
+- The state is kept between runs in a draft release named `state`, so a run fetches only what is new.
+
+[tools/publish.py](tools/publish.py) keeps the state and publishes, and says how the next run finishes one that stopped halfway.
+
 ## Measured
 
 From the first real build, Arabic, December 2026 ([the review](docs/reviews/2026-12-things-ar.md)):

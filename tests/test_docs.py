@@ -1,13 +1,18 @@
 import re
 from pathlib import Path
 
+import pytest
 import typer
+import yaml
 from typer.testing import CliRunner
 
 from trivium.cli import app
+from trivium.contract import Thing
+from trivium.outputs.release import CREDITS
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHITECTURE = ROOT / "docs" / "architecture.md"
+CARD = ROOT / "docs" / "dataset-card.md"
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 FENCED = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 SECTION = re.compile(r"^## (.+?)\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
@@ -25,10 +30,16 @@ def sections(page: Path) -> dict[str, str]:
     return dict(SECTION.findall(page.read_text(encoding="utf-8")))
 
 
-def rows(section: str) -> list[tuple[str, ...]]:
-    """The rows of a table on the architecture page: what each row names in backticks."""
-    lines = sections(ARCHITECTURE)[section].splitlines()
+def rows(section: str, page: Path = ARCHITECTURE) -> list[tuple[str, ...]]:
+    """The rows of a section's table: what each row names in backticks."""
+    lines = sections(page)[section].splitlines()
     return [tuple(re.findall(r"`([^`]+)`", line)) for line in lines if line.startswith("| `")]
+
+
+def cells(section: str, page: Path) -> list[list[str]]:
+    """The rows of a section's table under its two heading lines, cell by cell."""
+    lines = [line for line in sections(page)[section].splitlines() if line.startswith("|")]
+    return [[cell.strip() for cell in line.strip("|").split("|")] for line in lines[2:]]
 
 
 def invoke(command: str, state: Path, *more: str) -> None:
@@ -74,13 +85,34 @@ def test_the_architecture_page_puts_each_table_under_the_command_that_writes_it(
     assert {row[0]: row[1] for row in rows("State")} == written
 
 
-def test_the_readme_lists_the_files_of_a_release(tmp_path):
-    invoke("run", tmp_path / "state", *SOURCE, "--out", str(tmp_path))
-    folder = tmp_path / "release-0001"
-    held = {
-        re.sub(r"^pools/[^.]+", "pools/<name>", file.relative_to(folder).as_posix())
-        for file in folder.rglob("*")
-        if file.is_file()
-    }
+@pytest.fixture(scope="module")
+def released(tmp_path_factory) -> list[str]:
+    """The files of a release, a pool's two under one name each."""
+    root = tmp_path_factory.mktemp("released")
+    invoke("run", root / "state", *SOURCE, "--out", str(root))
+    folder = root / "release-0001"
+    files = (file.relative_to(folder).as_posix() for file in folder.rglob("*") if file.is_file())
+    return sorted(re.sub(r"^pools/[^.]+", "pools/<name>", file) for file in files)
+
+
+def test_the_readme_lists_the_files_of_a_release(released):
     listed = re.findall(r"^  (\S+)", sections(ROOT / "README.md")["What a release holds"], re.MULTILINE)
-    assert sorted(listed) == sorted(held)
+    assert sorted(listed) == released
+
+
+def test_the_dataset_card_describes_a_release(released):
+    assert sorted(row[0] for row in rows("Files", CARD)) == released
+    assert [row[0] for row in rows("A thing", CARD)] == list(Thing.model_fields)
+    credited = [(credit["source"], credit["licence"]) for credit in CREDITS]
+    assert [tuple(row[:2]) for row in cells("Sources", CARD)] == credited
+
+
+def test_the_card_and_the_reference_run_name_the_profiles_there_are():
+    profiles = sorted(file.stem for file in (ROOT / "profiles").glob("*.yaml"))
+    front = yaml.safe_load(CARD.read_text(encoding="utf-8").split("---\n")[1])
+    assert {config["config_name"]: config["data_files"] for config in front["configs"]} == {
+        profile: f"{profile}/latest/things.parquet" for profile in profiles
+    }
+    assert [row[0] for row in rows("Profiles", CARD)] == [f"{profile}/latest/" for profile in profiles]
+    run = yaml.safe_load((ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8"))
+    assert run["jobs"]["profile"]["strategy"]["matrix"]["profile"] == profiles

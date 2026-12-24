@@ -148,6 +148,23 @@ One Parquet file per table, read and written with DuckDB. A write goes to a new 
 
 Both are output forms: entry points of the group `trivium.outputs` in [pyproject.toml](../pyproject.toml). A form from another package is found the same way, but no command runs one yet.
 
+## The reference run
+
+[reference.yml](../.github/workflows/reference.yml) builds each profile in [profiles/](../profiles/) on GitHub Actions, a job for each, one at a time. [publish.py](../tools/publish.py) brings the state in and takes the results out.
+
+```mermaid
+flowchart LR
+  kept[("state<br/>a draft release")] --> restore(["restore"])
+  restore --> run(["trivium run"])
+  run --> publish(["publish"])
+  publish -- 1 --> kept
+  publish -- 2 --> numbered["GitHub release<br/>profile-NNNN"]
+  publish -- 3 --> latest["Hugging Face dataset<br/>profile/latest/"]
+  publish -- 4 --> log["releases.log"]
+```
+
+The numbers are the order. A kept state holds the tables and the last release folder, so step 1 is the one that counts: when a later step fails, the next run restores the folder and finishes the job. When the build fails, nothing is kept and nothing is published, so the next run starts from the last kept state. A release number that GitHub holds with other content stops the run before step 1.
+
 ## Code
 
 Under [src/trivium/](../src/trivium/):
@@ -184,6 +201,8 @@ Around it:
 - [fixtures/](../fixtures/): a small frozen sample of every source, built by [make_fixture.py](../tools/make_fixture.py) from [world.yaml](../fixtures/world.yaml). The tests run on it.
 - [examples/quiz-cli/](../examples/quiz-cli/): a quiz in the terminal that reads a release with the standard library alone.
 - [tools/check.sh](../tools/check.sh): format, lint, two guards and the tests. [CI](../.github/workflows/ci.yml) runs the same script.
+- [tools/publish.py](../tools/publish.py): keeps the state between reference runs and publishes what a run built.
+- [docs/dataset-card.md](dataset-card.md): the front page of the Hugging Face dataset.
 
 ## Not built
 
@@ -191,4 +210,4 @@ Statements and questions, layers 2 and 3 ([design.md](design.md) §7 to §9). Ea
 
 ## Keeping this page true
 
-[tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. Nothing checks the diagrams: change them in the commit that changes what they show.
+[tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. It holds the dataset card too: to a release's files, a thing's fields, the credits and the profiles the reference run builds. Nothing checks the diagrams: change them in the commit that changes what they show.
