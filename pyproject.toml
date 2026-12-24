@@ -11,6 +11,7 @@ trivium = "trivium.cli:app"
 
 [project.entry-points."trivium.outputs"]
 release = "trivium.outputs.release:write_release"
+review = "trivium.outputs.review:write_review"
 
 [dependency-groups]
 dev = ["pytest", "ruff"]

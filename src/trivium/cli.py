@@ -16,6 +16,7 @@ from trivium.checks import KEPT, CheckFailure, run_checks
 from trivium.contract import Manifest, write_schemas
 from trivium.http import ANONYMOUS, Http, HttpError
 from trivium.outputs.release import ChecksFailed, write_release
+from trivium.outputs.review import write_review
 from trivium.pools import build_pools
 from trivium.profile import Profile, load_profile
 from trivium.sources.pageviews import (
@@ -254,6 +255,19 @@ def release(
     if made.pools:
         parts.append("pools " + ", ".join(f"{name} {pool.items:,}" for name, pool in made.pools.items()))
     typer.echo(f"release {made.release}: {', '.join(parts)}, in {folder}")
+
+
+@app.command()
+def sample(
+    profile: ProfileFile,
+    state: StateFolder,
+    out: Annotated[Path, typer.Option(help="The folder to write the sheet into.")],
+    now: Now = None,
+) -> None:
+    """Writes the review sheet: what was kept and what was dropped, for a person to skim."""
+    settings = _profile(profile)
+    with _one_line("sample"):
+        typer.echo(write_review(State(state), settings, out, _moment(now)))
 
 
 @app.command()
