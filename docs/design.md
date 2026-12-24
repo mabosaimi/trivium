@@ -12,7 +12,7 @@ trivium, called the engine below, is an open-source data pipeline. For a chosen 
 
 It publishes all three as numbered releases, and it improves from counts of how real people answer.
 
-**The gap.** Trivia and party games need a steady supply of questions people enjoy. From what we found (§17), what exists falls short in three ways:
+**The gap.** Trivia and party games need a steady supply of questions people enjoy. What exists (§17) falls short in three ways:
 - Open question banks are small, mostly English, and written like exams.
 - Questions generated from open data are easy to make by the million, and almost all of them are dull: "What is the capital of X?" a thousand times over.
 - Very little of it is in Arabic.
@@ -22,7 +22,7 @@ It publishes all three as numbered releases, and it improves from counts of how 
 - a bluffing game, a did-you-know card or a flashcard needs a statement;
 - a quiz, a study tool or a test of a language model needs questions.
 
-The project does not guess at users. The reference dataset is public from the first release (§12), and what gets built beyond the build order (§14) follows what someone asks for. From what we found, each existing project serves one use: tests for language models, or exercises for teachers, or one game (§17).
+The project does not guess at users. The reference dataset is public from the first release (§12), and what gets built beyond the build order (§14) follows what someone asks for. Each existing project found serves one use: tests for language models, or exercises for teachers, or one game (§17).
 
 **The bet.** A question is fun when the group knows the things in it, when the answer surprises them, and when they can argue before answering. So the engine:
 1. starts from what a given audience actually knows (fame);
@@ -86,7 +86,7 @@ This bet is unproven. It is checked as the build goes, on each step's review she
 - **Session:** one sitting of an app with one group or one person, start to finish.
 - **Answers:** counts of how a question was answered, sent back by an app.
 
-## 4. Approaches considered
+## 4. Alternatives and trade-offs
 
 **The stack.**
 
@@ -112,9 +112,9 @@ What B means for the rest of this doc:
 - The core is built one layer at a time, and each layer ends in a release (§14).
 - A panel of models can answer every question as one more check (§8, §10).
 
-**Choices within stack A.** Each was checked against the tools' current state and against real data.
+**Choices within stack A.**
 
-| Topic | Rejected | Chosen | Why |
+| Topic | Alternative | This design | Why |
 |---|---|---|---|
 | Where a run starts | Fetch facts by kind of thing, then filter by fame | Start from the things the audience knows, then fetch facts about those | The workload stays small (tens of thousands of things, fetched by ID). It also avoids heavy use of Wikidata's query service, which has a 60-second limit and is moving to a new backend during 2026-27. |
 | Fame | Page-view API per article, plus a global ranking | 12 months of page-view dumps per language, plus two audience signals (§6) | The engine needs whole-wiki rankings, and raw top lists turned out to be full of adult topics and news spikes. No country-level data is published for some countries, Saudi Arabia among them. |
@@ -180,6 +180,8 @@ Later, real answers correct fame. How often people get questions about a kind of
 
 A profile should name wikis whose readers are mostly its audience. A wiki read all over the world says little about one country.
 
+The two weights are the profile's. A wiki read almost only by its audience already measures what that audience reads, so affinity and the home boost should weigh little there: the Arabic reference profile sets 0.05 and 0.15, against defaults of 0.25 and 0.5 (`docs/reviews/2026-12-things-ar.md`).
+
 **Screening.** Raw popularity is not a list of good subjects. The most-read Arabic Wikipedia articles in November 2026 were heavy with adult topics, a school portal, and people in that month's news. A thing is used only if:
 - its kind maps to one of the profile's categories (below);
 - no exclusion rule in the profile matches it (rules name kinds, topics, keywords or single items; the built-in profiles exclude adult content);
@@ -235,7 +237,7 @@ A fact's ID comes from the thing, the property and the context, not from the val
 
 **Rule for adding anything: measure before wiring it in.** A new source, pattern set or AI use starts as a small trial. The trial reports its yield (facts in, statements and questions out, which checks rejected how many) and produces a sample sheet a person can read in ten minutes.
 
-**Being a polite client.** The engine identifies itself with a User-Agent that carries the repo's URL as contact, never a personal email. It throttles itself, caches every response on disk, and uses a bulk dump wherever one exists. Wikimedia began enforcing rate limits in 2026. As published on 2026-12-24, and marked there as subject to change: 10 requests a minute for a client with no contact in its User-Agent, 200 with one, and more for a logged-in account. So a full-size run needs a contact in its User-Agent, and an access token can be configured for larger runs.
+**Being a polite client.** The engine identifies itself with a User-Agent that carries the repo's URL as contact, never a personal email. It throttles itself, keeps what it fetched in its state so nothing is asked for twice, and uses a bulk dump wherever one exists. Wikimedia began enforcing rate limits in 2026. As published on 2026-12-24, and marked there as subject to change: 10 requests a minute for a client with no contact in its User-Agent, 200 with one, and more for a logged-in account. So a full-size run needs a contact in its User-Agent, and an access token can be configured for larger runs.
 
 ## 8. Statements and questions
 
@@ -574,7 +576,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 | Command line | **Typer** | |
 | Data shapes | **Pydantic** | thing, fact, pattern, statement, question, profile, pool, answer record, manifest. The contract's JSON Schema is generated from these. |
 | Storage and queries | **DuckDB** over **Parquet** files | |
-| Fetching | **httpx** | with throttling, retries and an on-disk cache |
+| Fetching | **httpx** | with throttling and retries |
 | Wording | **Fluent** message files, **Babel** for CLDR plural rules and number and date formats | The Fluent runtime for Python is small and has had no release since 2023. If it gets in the way, a minimal reader for the same file format is a few hundred lines. |
 | Arabic extras | **CAMeL Tools**, optional extra | |
 | AI | optional extra: a small client for OpenAI-compatible endpoints | |
@@ -589,9 +591,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 
 ```
 src/trivium/   the pipeline: fame, sources, facts, patterns, formats, wording, scores, checks, pools, release
-packs/         ar/ and en/ language packs
-patterns/      pattern sets, as data
-purposes/      the built-in purposes, as data
+  data/        what ships as data: kinds and exclusion rules now; language packs, pattern sets and purposes later
 profiles/      the open profiles behind the reference dataset
 examples/      quiz-cli: the example consumer
 fixtures/      a tiny frozen sample of every source
@@ -654,9 +654,9 @@ The order after step 2 can be reshuffled as answers show what is most fun.
   - the reference run publishes the things layer for more languages than it has packs for (§12).
 - **The code licence.** MIT is proposed.
 
-## 17. Prior work looked at
+## 17. Prior work
 
-Found by searching on 2026-12-18 and 2026-12-24. The searches were not exhaustive; a project that already does all of this may exist and have been missed.
+As of December 2026. The list is not exhaustive; a project that already does all of this may exist.
 
 - **Question banks:** [Open Trivia DB](https://opentdb.com/api_config.php); [Mintaka](https://github.com/amazon-science/mintaka). The Arabic multiple-choice sets found on Hugging Face were exam-style model benchmarks.
 - **Games built on Wikidata:** [wikitrivia](https://github.com/tom-james-watson/wikitrivia), a "which came first" card game; [quizgen](https://github.com/emiliocortina/quizgen).
@@ -669,7 +669,7 @@ Found by searching on 2026-12-18 and 2026-12-24. The searches were not exhaustiv
 - **Vandalism scoring:** Wikimedia's [revert-risk models](https://meta.wikimedia.org/wiki/Machine_learning_models/Production/Language-agnostic_revert_risk).
 - **AI data pipelines:** [distilabel](https://github.com/argilla-io/distilabel).
 
-**Projects that turn facts into questions for other uses,** looked at on 2026-12-24. None found covers more than one use.
+**Projects that turn facts into questions for other uses.** None found covers more than one use.
 - **Tests for language models from Wikidata:** [PopQA](https://arxiv.org/abs/2212.10511), 14,000 questions from Wikidata ranked by Wikipedia page views, which is this engine's fame idea used on models; [DyKnow](https://arxiv.org/abs/2404.08700), [KGQAGen](https://arxiv.org/abs/2505.23495) and [LiveSearchBench](https://arxiv.org/abs/2511.01409), which rebuild their questions as Wikidata changes; [WorldBench](https://facctconference.org/static/papers24/facct24-82.pdf), on World Bank figures per country.
 - **The closest framework:** [KNIGHT](https://arxiv.org/abs/2602.20135) (February 2026). An AI model extracts its facts from Wikipedia text and writes its wrong options, and difficulty is set by how many hops a question spans. Its authors write that "there is still no widely adopted open-source framework that is reproducible and easy to implement."
 - **Tests for models from documents:** [YourBench](https://arxiv.org/abs/2504.01833). This is the crowded area the engine stays out of.

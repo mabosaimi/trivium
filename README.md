@@ -24,6 +24,14 @@ It loads three months of page views, names and sorts the most-read pages, screen
 
 Without `--fixtures` the same command reads the live sources. A first real build downloads a year of page views and takes hours at the pace Wikimedia allows a client with no contact address.
 
+## Running it live
+
+- `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without.
+- `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
+- One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
+- The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
+- English is not built yet: a month of English Wikipedia does not fit the reader's memory as it stands (Arabic peaks at 1.1 GB).
+
 ## What a release holds
 
 ```

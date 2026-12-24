@@ -44,7 +44,7 @@ class FixtureTransport(httpx.BaseTransport):
         for qid in params["ids"].split("|"):
             path = self.root / "wikidata" / f"{qid}.json"
             if not path.exists():
-                # As the live API does: one ID with no item behind it fails the whole request.
+                # An ID the sample lacks fails the whole request, as an ID that cannot be an item's does live.
                 return {"error": {"code": "no-such-entity", "info": f"no item {qid}", "id": qid}}
             entity = {name: value for name, value in json.loads(path.read_bytes()).items() if name in kept}
             for part in ("labels", "aliases"):
