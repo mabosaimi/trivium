@@ -23,6 +23,7 @@
 ## Traps
 
 - DuckDB is 2.x and its Python API is not 1.x's. `con.sql(...)` gives a lazy relation with no `fetchone`. For one row use `con.execute(sql).fetchone()`.
+- Two `state.table(...)` in one join each need an alias: `{a} as x join {b} as y`. DuckDB 2.0 refuses bare ones, and for a semi or anti join its error talks about a missing FROM clause.
 
 ## This file
 

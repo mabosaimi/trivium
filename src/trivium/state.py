@@ -1,6 +1,6 @@
 import json
 import os
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -50,6 +50,25 @@ class State:
         finally:
             new.unlink(missing_ok=True)
             lines.unlink(missing_ok=True)
+
+    def merge(self, name: str, rows: Iterable[dict], columns: dict[str, str], key: Sequence[str]) -> int:
+        """Writes the rows into a table, each replacing the stored row with the same key."""
+        if not self.exists(name):
+            return self.write(name, rows, columns)
+        incoming = f"{name}.incoming"
+        try:
+            self.write(incoming, rows, columns)
+            chosen = ", ".join(f'"{column}"' for column in columns)
+            using = ", ".join(f'"{column}"' for column in key)
+            # Each side needs an alias: DuckDB 2.0 cannot join two bare read_parquet calls.
+            return self.write(
+                name,
+                f"select {chosen} from {self.table(name)} as stored "
+                f"anti join {self.table(incoming)} as incoming using ({using}) "
+                f"union all select {chosen} from {self.table(incoming)}",
+            )
+        finally:
+            self.path(incoming).unlink(missing_ok=True)
 
     def _rows_query(self, rows: Iterable[dict], columns: dict[str, str] | None, lines: Path) -> str:
         if not columns:

@@ -84,3 +84,45 @@ def test_run_log_keeps_every_run(tmp_path):
         ("fame", True, '{"kept":3,"months":12}', "2026-12-24T03:00:00Z", "2026-12-24T03:05:00Z"),
         ("things", False, "{}", "2026-12-24T03:05:00Z", "2026-12-24T03:05:00Z"),
     ]
+
+
+def page(page_id, title, wiki="ar.wikipedia"):
+    return {"wiki": wiki, "page_id": page_id, "title": title}
+
+
+def stored(s):
+    return s.con.sql(f"select wiki, page_id, title from {s.table('pages')} order by all").fetchall()
+
+
+def test_merge_replaces_rows_with_the_same_key(tmp_path):
+    s = State(tmp_path)
+    s.write("pages", [page(1, "old"), page(2, "kept"), page(1, "other wiki", wiki="en.wikipedia")], COLS)
+    assert s.merge("pages", [page(1, "new"), page(3, "added")], COLS, ["wiki", "page_id"]) == 4
+    assert stored(s) == [
+        ("ar.wikipedia", 1, "new"),
+        ("ar.wikipedia", 2, "kept"),
+        ("ar.wikipedia", 3, "added"),
+        ("en.wikipedia", 1, "other wiki"),
+    ]
+
+
+def test_merge_into_a_table_that_is_not_there_creates_it(tmp_path):
+    s = State(tmp_path)
+    assert s.merge("pages", [page(1, "first")], COLS, ["wiki", "page_id"]) == 1
+    assert stored(s) == [("ar.wikipedia", 1, "first")]
+
+
+def test_merge_leaves_only_the_table(tmp_path):
+    s = State(tmp_path)
+    s.write("pages", [page(1, "old")], COLS)
+    s.merge("pages", [page(1, "new")], COLS, ["wiki", "page_id"])
+    assert files(tmp_path) == ["pages.parquet"]
+
+
+def test_a_failed_merge_keeps_the_old_table(tmp_path):
+    s = State(tmp_path)
+    s.write("pages", [page(1, "old")], COLS)
+    with pytest.raises(duckdb.Error):
+        s.merge("pages", [page("not a number", "new")], COLS, ["wiki", "page_id"])
+    assert stored(s) == [("ar.wikipedia", 1, "old")]
+    assert files(tmp_path) == ["pages.parquet"]
