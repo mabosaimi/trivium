@@ -116,3 +116,15 @@ def test_the_card_and_the_reference_run_name_the_profiles_there_are():
     assert [row[0] for row in rows("Profiles", CARD)] == [f"{profile}/latest/" for profile in profiles]
     run = yaml.safe_load((ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8"))
     assert run["jobs"]["profile"]["strategy"]["matrix"]["profile"] == profiles
+
+
+def test_the_reference_run_gives_its_build_no_token():
+    run = yaml.safe_load((ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8"))
+    job = run["jobs"]["profile"]
+    checkout = next(step for step in job["steps"] if step.get("uses", "").startswith("actions/checkout@"))
+    assert checkout.get("with", {}).get("persist-credentials") is False
+    build = next(step for step in job["steps"] if step.get("name") == "build")
+    given = {**run.get("env", {}), **job.get("env", {}), **build.get("env", {})}
+    assert not [
+        value for value in given.values() if "token" in str(value).lower() or "secrets." in str(value)
+    ]
