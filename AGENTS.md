@@ -8,7 +8,7 @@
 
 Code that talks to a source also runs once against the real one, into a scratch state folder, before it is done. The fakes in the tests know only what was put in them.
 
-The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh` and `hf`. To try a change for real, run the workflow from a branch that builds `fixtures/profile-ar.yaml` with `--fixtures fixtures` under another name and sets `HF_REVISION`: `gh workflow run reference --ref <branch>`. Then delete the release, its tag, the kept state and both branches.
+The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh` and `hf`. To try a change for real, push a branch whose workflow builds `fixtures/profile-ar.yaml` under another name, with `--fixtures fixtures --now 2026-12-24` (the sample's months end there), and sets `HF_REVISION`. Then `gh workflow run reference --ref <branch>`, which needs the workflow on the default branch. Afterwards delete what the trial made and nothing else: its releases and their tags, its own `state-<name>-NNNN.tar.gz` files, the dataset's trial branch, the runs and the branch. Never delete the `state` release: it holds the real states, and a run that finds none builds from nothing and stops at release 0001.
 
 ## Writing
 
