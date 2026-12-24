@@ -37,6 +37,12 @@ def test_a_misspelt_key_is_an_error(tmp_path):
         load_profile(profile_file(tmp_path, catagories=["x"]))
 
 
+@pytest.mark.parametrize("part", ["languages", "wikis"])
+def test_an_audience_needs_a_language_and_a_wiki(tmp_path, part):
+    with pytest.raises(ValueError, match=f"audience.{part}"):
+        load_profile(profile_file(tmp_path, audience={**BASE["audience"], part: []}))
+
+
 def test_a_layer_not_built_yet_is_an_error(tmp_path):
     with pytest.raises(ValueError, match="questions"):
         load_profile(profile_file(tmp_path, pools={"q": {**POOL, "layer": "questions"}}))

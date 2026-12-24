@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class Model(BaseModel):
@@ -12,8 +12,8 @@ class Model(BaseModel):
 
 
 class Audience(Model):
-    languages: list[str]
-    wikis: list[str]
+    languages: list[str] = Field(min_length=1)
+    wikis: list[str] = Field(min_length=1)
     home: list[str] = []
 
 
