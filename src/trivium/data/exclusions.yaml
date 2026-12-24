@@ -1,0 +1,10 @@
+# Built-in exclusion rules. A profile switches one on by naming it under `exclude`.
+# Every ID was checked against its English label on 2026-12-24.
+adult:
+  any:
+    - { property: P106, under: [Q852857, Q488111, Q3286043, Q728711] }
+        # sex worker, pornographic film actor, erotic photography model, Playboy Playmate
+    - { property: P136, under: [Q291, Q185529, Q599558, Q172067] }
+        # pornography, pornographic film, erotic film, hentai
+    - { property: P31,  under: [Q291, Q185529, Q11074464, Q608] }
+        # pornography, pornographic film, pornography website, human sexual behavior
