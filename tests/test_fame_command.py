@@ -93,7 +93,7 @@ def test_total_mismatch_stores_nothing(tmp_path):
     s = State(tmp_path)
     with pytest.raises(IncompleteMonth, match="600,000"):
         load(h, s)
-    assert not s.exists("pageviews/ar.wikipedia/2026-11") and not s.exists("pageview_months")
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_total_inside_the_tolerance_is_accepted(tmp_path):

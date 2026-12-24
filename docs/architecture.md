@@ -158,7 +158,7 @@ Under [src/trivium/](../src/trivium/):
 - [http.py](../src/trivium/http.py): the one client every source uses: a pace, retries, and a token kept to Wikimedia's hosts.
 - [fixtures.py](../src/trivium/fixtures.py): answers for every source from a folder of files, for `--fixtures`.
 - `sources/`
-  - [pageviews.py](../src/trivium/sources/pageviews.py): reads a month's file as it downloads and stops after the last wiki asked for.
+  - [pageviews.py](../src/trivium/sources/pageviews.py): reads a month's file as it downloads, stops after the last wiki asked for, and adds the rows up on disk, since a big wiki's pages do not fit in memory.
   - [qrank.py](../src/trivium/sources/qrank.py): downloads QRank again when the stored copy is a month old.
   - [wiki.py](../src/trivium/sources/wiki.py): asks a wiki about the pages it has not resolved in the last month.
   - [wikidata.py](../src/trivium/sources/wikidata.py): fetches an item again only when its revision moved, and keeps the history of its claims.

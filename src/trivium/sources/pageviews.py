@@ -1,5 +1,4 @@
 import bz2
-import heapq
 import logging
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
@@ -9,7 +8,7 @@ from http import HTTPStatus
 import httpx
 
 from trivium.http import Http, HttpError
-from trivium.state import State
+from trivium.state import State, quote
 
 DUMP_URL = "https://dumps.wikimedia.org/other/pageview_complete/monthly/{y}/{y}-{m}/pageviews-{y}{m}-user.bz2"
 TOTAL_URL = (
@@ -18,6 +17,9 @@ TOTAL_URL = (
 )
 DOWNLOADS = 3
 VIEWS = {"page_id": "BIGINT", "views": "BIGINT", "title": "VARCHAR"}
+# The month being read. It is gone once the month is stored.
+READING = "reading"
+STAGED = {"wiki": "VARCHAR", "page_id": "BIGINT", "title": "VARCHAR", "views": "BIGINT", "rows": "BIGINT"}
 MONTHS = {
     "wiki": "VARCHAR",
     "month": "VARCHAR",
@@ -43,8 +45,8 @@ class MonthViews:
     wiki: str
     month: str
     total_views: int
-    pages: dict[int, tuple[int, str]]
-    rows: int = 0
+    rows: int
+    pages: int
 
 
 def bz2_lines(chunks: Iterable[bytes]) -> Iterator[bytes]:
@@ -70,44 +72,29 @@ def bz2_lines(chunks: Iterable[bytes]) -> Iterator[bytes]:
         yield tail
 
 
-class _Tally:
-    def __init__(self) -> None:
-        self.rows = 0
-        self.total = 0
-        # page ID -> [views, most-viewed title, that title's views]
-        self.pages: dict[int, list] = {}
-        self._run: list | None = None
-        self._run_title = b""
-        self._run_views = 0
-
-    def count(self, views: int) -> None:
-        self.rows += 1
-        self.total += views
-
-    def add(self, page: int, title: bytes, views: int) -> None:
-        self.count(views)
-        entry = self.pages.get(page)
-        if entry is None:
-            entry = self.pages[page] = [0, b"", 0]
-        entry[0] += views
-        if title == b"-":
-            return
-        # A title's device rows sit together in the file, so one run of rows is the title's views.
-        if entry is not self._run or title != self._run_title:
-            self._run, self._run_title, self._run_views = entry, title, 0
-        self._run_views += views
-        if self._run_views > entry[2]:
-            entry[1], entry[2] = title, self._run_views
+def _run(wiki: str, key: tuple[bytes, bytes] | None, views: int, rows: int) -> dict:
+    page, title = key or (None, b"-")
+    return {
+        "wiki": wiki,
+        "page_id": None if page is None else int(page),
+        "title": None if title == b"-" else title.decode(errors="replace"),
+        "views": views,
+        "rows": rows,
+    }
 
 
-def read_month(
-    lines: Iterable[bytes], wikis: Sequence[str], month: str, stop_early: bool = True
-) -> list[MonthViews]:
-    tallies = {wiki.encode(): _Tally() for wiki in wikis}
-    last = max(tallies, default=b"")
+def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = True) -> Iterator[dict]:
+    """The wanted wikis' rows, added up while the page and the title stay the same.
+
+    A title's device rows sit together in the file, so they come out as one row. Rows with no page come
+    out with none: they count toward the wiki's total only.
+    """
+    wanted = {wiki.encode(): wiki for wiki in wikis}
+    last = max(wanted, default=b"")
     current = b""
     prefix = None
-    tally = None
+    name = None
+    run = None
     for line in lines:
         # Most rows belong to a wiki nobody asked for: one prefix test settles those.
         if prefix is None or not line.startswith(prefix):
@@ -122,31 +109,74 @@ def read_month(
                     )
                 if wiki > last:
                     break
-            current, prefix, tally = wiki, wiki + b" ", tallies.get(wiki)
-        if tally is None:
+            if run is not None:
+                yield _run(name, *run)
+                run = None
+            current, prefix, name = wiki, wiki + b" ", wanted.get(wiki)
+        if name is None:
             continue
         match line.split(b" "):
             case [_, title, page, _, views, _] if views.isdigit():
                 if page == b"null":
-                    tally.count(int(views))
+                    key = None
                 elif page.isdigit():
-                    tally.add(int(page), title, int(views))
+                    key = (page, title)
+                else:
+                    continue
             case [_, _, _, views, _] if views.isdigit():
-                tally.count(int(views))
-    return [
-        MonthViews(
-            wiki,
-            month,
-            tally.total,
-            {
-                page: (views, title.decode(errors="replace"))
-                for page, (views, title, _) in tally.pages.items()
-            },
-            tally.rows,
-        )
-        for wiki in wikis
-        for tally in [tallies[wiki.encode()]]
-    ]
+                key = None
+            case _:
+                continue
+        if run is not None and run[0] == key:
+            run[1] += int(views)
+            run[2] += 1
+        else:
+            if run is not None:
+                yield _run(name, *run)
+            run = [key, int(views), 1]
+    if run is not None:
+        yield _run(name, *run)
+
+
+def stage_month(
+    state: State, lines: Iterable[bytes], wikis: Sequence[str], month: str, stop_early: bool = True
+) -> list[MonthViews]:
+    """Puts the wanted wikis' rows in the table `reading` and adds each wiki up.
+
+    The rows go to disk as they are read. A big wiki has tens of millions of pages in a month, more than
+    fit in memory as Python objects.
+    """
+    state.write(READING, read_month(lines, wikis, stop_early), STAGED)
+    found = {
+        wiki: counts
+        for wiki, *counts in state.con.execute(
+            "select wiki, cast(sum(views) as bigint), cast(sum(rows) as bigint), count(distinct page_id) "
+            f"from {state.table(READING)} group by wiki"
+        ).fetchall()
+    }
+    return [MonthViews(wiki, month, *found.get(wiki, (0, 0, 0))) for wiki in wikis]
+
+
+def top_pages(state: State, wiki: str, keep: int) -> str:
+    """SQL for the most-viewed pages of a wiki in `reading`, each under its most-viewed title."""
+    reading = state.table(READING)
+    return f"""
+        with page as (
+            select page_id, cast(sum(views) as bigint) as views from {reading}
+            where wiki = {quote(wiki)} and page_id is not null group by page_id
+        ),
+        top as materialized (select page_id, views from page order by views desc, page_id limit {int(keep)}),
+        titled as (
+            select r.page_id, r.title, sum(r.views) as seen
+            from {reading} as r semi join top as t using (page_id)
+            where r.wiki = {quote(wiki)} and r.title is not null
+            group by r.page_id, r.title
+        ),
+        named as (select page_id, first(title order by seen desc, title) as title from titled group by page_id)
+        select t.page_id, t.views, coalesce(n.title, '') as title
+        from top as t left join named as n using (page_id)
+        order by t.views desc, t.page_id
+    """
 
 
 def months_before(now: date, n: int) -> list[str]:
@@ -176,7 +206,7 @@ def missing_wikis(state: State, wikis: Sequence[str], month: str) -> list[str]:
 
 
 def _read(
-    http: Http, url: str, wikis: Sequence[str], month: str, stop_early: bool
+    http: Http, state: State, url: str, wikis: Sequence[str], month: str, stop_early: bool
 ) -> tuple[list[MonthViews], int]:
     chunks = http.stream(url)
     size = 0
@@ -188,20 +218,20 @@ def _read(
             yield chunk
 
     try:
-        return read_month(bz2_lines(counted()), wikis, month, stop_early), size
+        return stage_month(state, bz2_lines(counted()), wikis, month, stop_early), size
     finally:
         # Reading stops at the last wanted wiki, long before the file does.
         chunks.close()
 
 
 def _download(
-    http: Http, url: str, wikis: Sequence[str], month: str, stop_early: bool
+    http: Http, state: State, url: str, wikis: Sequence[str], month: str, stop_early: bool
 ) -> tuple[list[MonthViews], int] | None:
     attempt = 0
     while True:
         attempt += 1
         try:
-            return _read(http, url, wikis, month, stop_early)
+            return _read(http, state, url, wikis, month, stop_early)
         except HttpError as error:
             if error.status == HTTPStatus.NOT_FOUND:
                 return None
@@ -239,44 +269,42 @@ def load_month(
     if not missing:
         return True
     year, number = month.split("-")
-    read = _download(http, DUMP_URL.format(y=year, m=number), missing, month, stop_early)
-    if read is None:
-        return False
-    months, size = read
-    notes = []
-    for views in months:
-        expected = _expected(http, views.wiki, month)
-        if abs(views.total_views - expected) > tolerance * expected:
-            raise IncompleteMonth(
-                f"{views.wiki} {month}: the file adds up to {views.total_views:,} views, "
-                f"Wikimedia says {expected:,}"
+    try:
+        read = _download(http, state, DUMP_URL.format(y=year, m=number), missing, month, stop_early)
+        if read is None:
+            return False
+        months, size = read
+        notes = []
+        for views in months:
+            expected = _expected(http, views.wiki, month)
+            if abs(views.total_views - expected) > tolerance * expected:
+                raise IncompleteMonth(
+                    f"{views.wiki} {month}: the file adds up to {views.total_views:,} views, "
+                    f"Wikimedia says {expected:,}"
+                )
+            exact = views.total_views == expected
+            notes.append("matches Wikimedia's total" if exact else f"Wikimedia says {expected:,}")
+        rows = _stored(state)
+        lines = []
+        for views, note in zip(months, notes, strict=True):
+            kept = state.write(f"pageviews/{views.wiki}/{month}", top_pages(state, views.wiki, keep))
+            rows.append(
+                {
+                    "wiki": views.wiki,
+                    "month": month,
+                    "total_views": views.total_views,
+                    "pages": views.pages,
+                    "kept": kept,
+                    "bytes_read": size,
+                }
             )
-        exact = views.total_views == expected
-        notes.append("matches Wikimedia's total" if exact else f"Wikimedia says {expected:,}")
-    rows = _stored(state)
-    lines = []
-    for views, note in zip(months, notes, strict=True):
-        top = heapq.nsmallest(keep, views.pages.items(), key=lambda item: (-item[1][0], item[0]))
-        kept = state.write(
-            f"pageviews/{views.wiki}/{month}",
-            ({"page_id": page, "views": count, "title": title} for page, (count, title) in top),
-            VIEWS,
-        )
-        rows.append(
-            {
-                "wiki": views.wiki,
-                "month": month,
-                "total_views": views.total_views,
-                "pages": len(views.pages),
-                "kept": kept,
-                "bytes_read": size,
-            }
-        )
-        lines.append(
-            f"{views.wiki} {month}: {size / 1e6:.1f} MB read, {views.rows:,} rows, {len(views.pages):,} pages, "
-            f"{kept:,} kept, {views.total_views:,} views, {note}"
-        )
-    state.write("pageview_months", rows, MONTHS)
+            lines.append(
+                f"{views.wiki} {month}: {size / 1e6:.1f} MB read, {views.rows:,} rows, {views.pages:,} pages, "
+                f"{kept:,} kept, {views.total_views:,} views, {note}"
+            )
+        state.write("pageview_months", rows, MONTHS)
+    finally:
+        state.path(READING).unlink(missing_ok=True)
     for line in lines:
         log.info(line)
     return True
