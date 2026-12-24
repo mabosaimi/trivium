@@ -226,6 +226,13 @@ def test_restore_takes_the_newest_state_that_arrived_whole(hub, fresh):
     assert files(fresh) == {"state/ar/mark.parquet": b"second"}
 
 
+def test_a_state_that_does_not_come_down_stops_the_restore(work, hub, fresh):
+    assert tool(work, hub, "publish").returncode == 0
+    result = tool(fresh, hub, "restore", FAKE_FAILS="release download state")
+    assert result.returncode != 0
+    assert not (fresh / "state").exists()
+
+
 def test_restore_never_writes_over_a_state_that_is_here(work, hub):
     seed(hub, "state", {"state-ar-0001.tar.gz": kept("ar", "kept")}, draft=True)
     result = tool(work, hub, "restore")
@@ -264,8 +271,14 @@ def test_the_dataset_holds_the_newest_release_and_nothing_older(work, hub):
     assert card.read_bytes() == (ROOT / "docs" / "dataset-card.md").read_bytes()
 
 
-def test_without_a_token_nothing_goes_to_the_dataset(work, hub):
-    result = tool(work, hub, "publish", HF_TOKEN="")
+def test_a_trial_goes_to_its_own_branch_of_the_dataset(work, hub):
+    assert tool(work, hub, "publish", HF_REVISION="trial").returncode == 0
+    assert [branch.name for branch in (hub / "dataset").iterdir()] == ["trial"]
+
+
+@pytest.mark.parametrize("missing", ["HF_DATASET", "HF_TOKEN"])
+def test_without_a_dataset_or_a_token_nothing_goes_to_hugging_face(work, hub, missing):
+    result = tool(work, hub, "publish", **{missing: ""})
     assert result.returncode == 0, result.stderr
     assert assets(hub, "ar-0001") == RELEASE
     assert not (hub / "dataset").exists()

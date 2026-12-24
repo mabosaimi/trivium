@@ -346,20 +346,24 @@ def test_a_file_out_of_order_needs_a_full_scan(tmp_path, monkeypatch):
 
 def test_the_files_can_come_from_a_mirror(tmp_path, monkeypatch):
     asked = []
-    good = serve()
 
-    def reply(request):
-        asked.append(str(request.url))
-        if request.url.host == "mirror.example":
-            return httpx.Response(200, content=DUMP)
-        return good(request)
+    def behind(wikimedia):
+        def reply(request):
+            asked.append(str(request.url))
+            if request.url.host == "mirror.example":
+                return httpx.Response(200, content=DUMP)
+            return wikimedia(request)
+
+        return reply
 
     mirror = "https://mirror.example/wikimedia"
-    result, state = fame(tmp_path, monkeypatch, reply, 1, "--dumps", mirror)
+    # A mirror's file stands against Wikimedia's own total like any other.
+    result, state = fame(tmp_path, monkeypatch, behind(serve(total=600_000)), 1, "--dumps", mirror)
+    assert result.exit_code == 1 and stored_months(state) == []
+    result, state = fame(tmp_path, monkeypatch, behind(serve()), 1, "--dumps", mirror)
     assert result.exit_code == 0, result.output
     assert f"{mirror}/other/pageview_complete/monthly/2026/2026-11/pageviews-202611-user.bz2" in asked
     assert not any("dumps.wikimedia.org" in url for url in asked)
-    # The month still stood against Wikimedia's own total, or it would not be stored.
     assert stored_months(state) == ["2026-11"]
 
 

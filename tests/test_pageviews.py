@@ -105,6 +105,12 @@ def test_two_wikis_in_one_pass(tmp_path):
     assert en_pages == {15580374: (99, "Main_Page")} and en.total_views == 99 and len(ar_pages) == 2
 
 
+def test_two_wikis_with_the_same_page_id_keep_their_own(tmp_path):
+    rows = [b"ar.wikipedia A 5 desktop 10 A1", b"en.wikipedia B 5 desktop 99 A1"]
+    (_, ar), (_, en) = read(tmp_path, rows, wikis=["ar.wikipedia", "en.wikipedia"])
+    assert ar == {5: (10, "A")} and en == {5: (99, "B")}
+
+
 def test_out_of_order_wiki_is_an_error(tmp_path):
     with pytest.raises(DumpOrderError):
         read(tmp_path, [SAMPLE[3], SAMPLE[0], SAMPLE[4]])
