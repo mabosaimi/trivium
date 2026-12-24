@@ -126,3 +126,16 @@ def test_a_failed_merge_keeps_the_old_table(tmp_path):
         s.merge("pages", [page("not a number", "new")], COLS, ["wiki", "page_id"])
     assert stored(s) == [("ar.wikipedia", 1, "old")]
     assert files(tmp_path) == ["pages.parquet"]
+
+
+def test_a_table_not_stored_yet_can_read_as_empty(tmp_path):
+    s = State(tmp_path)
+    shape = {"id": "BIGINT", "tags": "VARCHAR[]", "rank": "VARCHAR"}
+    empty = s.con.sql(f"select * from {s.table('later', shape)} as later")
+    assert (empty.columns, [str(kind) for kind in empty.types]) == (
+        ["id", "tags", "rank"],
+        ["BIGINT", "VARCHAR[]", "VARCHAR"],
+    )
+    assert empty.fetchall() == [] and not s.exists("later")
+    s.write("later", [{"id": 7, "tags": ["a"], "rank": "x"}], shape)
+    assert s.con.sql(f"select * from {s.table('later', shape)}").fetchall() == [(7, ["a"], "x")]

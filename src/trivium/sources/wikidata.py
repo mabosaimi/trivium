@@ -158,18 +158,10 @@ def compact(entity: dict) -> tuple[dict, list[dict]]:
     return row, list(claims.values())
 
 
-def _stored(state: State, name: str, columns: dict[str, str]) -> str:
-    """The table, or an empty one of its shape while nothing is stored."""
-    if state.exists(name):
-        return state.table(name)
-    shape = ", ".join(f'cast(null as {kind}) as "{column}"' for column, kind in columns.items())
-    return f"(select {shape} where false)"
-
-
 def _fold(state: State, today: date) -> None:
     """Merges the incoming claims and items into the stored ones."""
     day = f"date '{today.isoformat()}'"
-    claims, entities = _stored(state, "claims", CLAIMS), _stored(state, "entities", ENTITIES)
+    claims, entities = state.table("claims", CLAIMS), state.table("entities", ENTITIES)
     incoming, touched = state.table("claims.incoming"), state.table("entities.incoming")
     old = ", ".join(f'c."{name}"' for name in INCOMING)
     new = ", ".join(f'i."{name}"' for name in INCOMING)

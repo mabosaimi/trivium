@@ -19,6 +19,11 @@ def quote(text: str) -> str:
     return "'" + text.replace("'", "''") + "'"
 
 
+def _empty(columns: dict[str, str]) -> str:
+    shape = ", ".join(f'cast(null as {kind}) as "{name}"' for name, kind in columns.items())
+    return f"select {shape} where false"
+
+
 def stamp(moment: datetime) -> str:
     return moment.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -34,7 +39,10 @@ class State:
     def exists(self, name: str) -> bool:
         return self.path(name).exists()
 
-    def table(self, name: str) -> str:
+    def table(self, name: str, columns: dict[str, str] | None = None) -> str:
+        """SQL that reads the table. Given its columns, a table not stored yet reads as empty."""
+        if columns and not self.exists(name):
+            return f"({_empty(columns)})"
         return f"read_parquet({quote(str(self.path(name)))})"
 
     def write(self, name: str, rows: Iterable[dict] | str, columns: dict[str, str] | None = None) -> int:
@@ -79,8 +87,7 @@ class State:
                 out.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
                 written += 1
         if not written:
-            empty = ", ".join(f'cast(null as {kind}) as "{name}"' for name, kind in columns.items())
-            return f"select {empty} where false"
+            return _empty(columns)
         shape = ", ".join(f"{quote(name)}: {quote(kind)}" for name, kind in columns.items())
         return f"select * from read_json({quote(str(lines))}, format = 'newline_delimited', columns = {{{shape}}})"
 
