@@ -11,6 +11,7 @@ def test_version():
 SOUND = "name: x\naudience: {languages: [ar], wikis: [ar.wikipedia]}\ncategories: [music]\n"
 NO_WIKI = SOUND.replace("[ar.wikipedia]", "[]")
 TIGHT_POOL = SOUND + "pools: {names: {layer: things, purpose: known, size: 1, min_per_category: 2}}\n"
+MISSPELT_KIND = SOUND + "mapping: {singr: music}\n"
 
 
 @pytest.mark.parametrize(
@@ -20,6 +21,7 @@ TIGHT_POOL = SOUND + "pools: {names: {layer: things, purpose: known, size: 1, mi
         ("name: [unclosed", "profile.yaml"),
         (NO_WIKI, "audience.wikis"),
         (TIGHT_POOL, "1 categories at 2 each do not fit in 1"),
+        (MISSPELT_KIND, "singr"),
     ],
 )
 def test_a_profile_that_cannot_be_read_is_a_usage_error(text, said, tmp_path):

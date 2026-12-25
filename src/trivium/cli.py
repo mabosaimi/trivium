@@ -34,6 +34,7 @@ from trivium.sources.wikidata import sync_entities, sync_refs
 from trivium.state import MissingTable, State
 from trivium.tables import OldState, refuse_old
 from trivium.things import build
+from trivium.things.kinds import load_kinds
 from trivium.things.screening import load_rules, rule_properties
 
 app = typer.Typer(no_args_is_help=True)
@@ -120,14 +121,17 @@ def _one_line(command: str) -> Iterator[None]:
 
 def _profile(path: Path) -> Profile:
     try:
-        return load_profile(path)
+        profile = load_profile(path)
+        # Here, so that a misspelt kind stops a run before its first download and not hours in.
+        load_kinds(profile)
     except ValidationError as error:
         faults = (
             f"{'.'.join(map(str, fault['loc'])) or 'profile'}: {fault['msg']}" for fault in error.errors()
         )
         raise typer.BadParameter(f"{path}: {'; '.join(faults)}", param_hint="--profile") from error
-    except (OSError, yaml.YAMLError) as error:
+    except (OSError, yaml.YAMLError, ValueError) as error:
         raise typer.BadParameter(f"{path}: {error}", param_hint="--profile") from error
+    return profile
 
 
 def _show(failures: list[CheckFailure]) -> None:

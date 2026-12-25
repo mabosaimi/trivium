@@ -29,6 +29,8 @@ def load_kinds(profile: Profile) -> tuple[list[KindRow], set[str]]:
         row.model_copy(update={"category": profile.mapping.get(row.kind, row.category)})
         for row in [*profile.kinds, *built_in]
     ]
+    if unknown := sorted(set(profile.mapping) - {row.kind for row in rows}):
+        raise ValueError(f"mapping names no kind: {', '.join(unknown)}")
     return rows, set(data["internal"])
 
 
