@@ -66,7 +66,7 @@ All twelve totals equal the ones Wikimedia publishes. 736 MB was read in 39 minu
 
 ## What a full build would cost
 
-By proportion, 60,000 candidates are about 13 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
+By proportion, 60,000 candidates are about 13 hours at 8 requests a minute. Measured since: 7 hours ([the full build](#the-full-build)). The faster tier needs a contact address and has not been measured.
 
 ## Since
 
@@ -75,18 +75,18 @@ Rebuilt on 2026-12-25 from the same pages, with what the English build changed (
 | | pages then | pages now | share of views now |
 |---|---|---|---|
 | kept | 800 | 800 | 47.4% |
-| below the cut | 735 | 817 | 23.7% |
-| kind not mapped | 276 | 193 | 10.0% |
+| below the cut | 735 | 816 | 23.7% |
+| kind not mapped | 276 | 191 | 10.0% |
 | internal page | 55 | 51 | 9.5% |
 | not an article | 63 | 63 | 5.1% |
 | excluded: adult | 56 | 51 | 2.7% |
-| excluded: search bait | 7 | 10 | 0.8% |
+| excluded: search bait | 7 | 13 | 0.9% |
 | excluded: adult words | 6 | 8 | 0.5% |
 | excluded: erotica | 0 | 5 | 0.2% |
 | excluded: adult items | 1 | 1 | 0.0% |
 | page gone | 1 | 1 | 0.0% |
 
-The kept 800 by category: film-tv 219, politics 205, history 70, geography 66, religion 58, football 46, music 42, tech-business 35, arts 31, sport 12, science 8, anime-games 5, crime 2, celebrities 1.
+The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, religion 59, football 46, music 42, tech-business 35, arts 31, sport 11, science 8, anime-games 5, crime 2, celebrities 1.
 
 - **A person's kind is the one the description names first.** Of the 790 things kept both times, 66 changed kind, all of them people. 15 singers became actors. 14 caliphs and rulers moved from religion to politics, and ten commanders from politics to history. Six writers and poets left politics. Ibn Sina and Ibn Khaldun are scientists, and Osama bin Laden is a criminal. A few read worse: a guitarist is an actor, and a chief of Mecca a businessperson, as his description starts with "merchant".
 - **New kinds.** The Kaaba and a mosque are landmarks, three consorts are under politics, two songs and a region came in, and two architects are no longer painters.
@@ -95,5 +95,44 @@ The kept 800 by category: film-tv 219, politics 205, history 70, geography 66, r
 - **A name behind "and" is not read.** Arabic writes "and" onto the next word, so of "مطربة وممثلة" neither name is matched and the count decides. Matching a name behind the "و" was tried on the 2,000 most-read pages and taken back. It moved 18 kinds. 13 footballers became coaches, as "لاعب ومدرب كرة قدم" names only the coach in full: right for Mourinho and Flick, wrong for Maradona and Henry. Four singers became actors: right for a dancer, wrong for Umm Kulthum, Fairuz and Sherine, since "مطربة" is no name Wikidata holds for the singer and the actress named second won alone. A commander who was a poet became a writer.
 - **Four real things had been filed as internal pages**: Jeddah Tower, the 2030 World Cup, the flat Earth and the Prophet's lineage. Wikidata calls classes like "future event" and "building under construction" instances of an internal entity, and the rule took that step. It now follows "subclass of" alone, and 51 pages are internal. Jeddah Tower is a landmark since. The other three have no kind: no row covers a superseded theory or a family tree, and for the World Cup Wikidata ranks "future event" first.
 - **Rows for what the full build showed missing.** 28 kinds: tribes, peoples, families, languages, flags, currencies, surahs, religious concepts, treaties, revolutions, legislatures, ideologies, broadcasters and more. 55 pages here got a kind, and 16 of them are among the 800: the families of two Saudi kings, the Assads and Saddam Hussein's family, Arabs, Druze, Quraysh and Amazigh, three tribes, Arabic and English, the Ballon d'Or, and Tom and Jerry. One reads oddly as a thing: "إنا لله وإنا إليه راجعون", the verse said at a death. Sahih al-Bukhari is a book, by a row held to the class "written work" itself: a few steps under it Wikidata keeps the QR code. A ruling on masturbation came in as a religious concept, and its word joined `adult-words`.
+- **What reading the full build changed** ([below](#the-full-build)). Hamza ibn Abd al-Muttalib was an athlete, as a hunter is one to Wikidata: the athlete row leaves hunters out, and he is a commander. The hajj is a religious concept, through "fard". Three pages that searches land on joined `search-bait`. They had sat below the cut here.
 
 Still wrong, beside the list above: couscous has no kind, as to Wikidata it is a class of dish and no instance of anything. Of the first four caliphs two are under religion and two under politics.
+
+## The full build
+
+Built on 2026-12-25 at the profile's own size, 60,000 candidates and 20,000 kept, on the trial's state. It took 6 hours 59 minutes at 8 requests a minute with the page views already stored: 58,000 pages resolved, and 58,544 items read with the classes above them. The state is 403 MB.
+
+The "now" columns are a rebuild with the rules as they stand. It fetched nothing and took half a minute.
+
+| | pages as built | pages now | share of views now |
+|---|---|---|---|
+| kept | 20,000 | 20,000 | 60.3% |
+| kind not mapped | 16,496 | 12,897 | 16.2% |
+| below the cut | 19,647 | 23,368 | 13.4% |
+| internal page | 2,019 | 1,887 | 5.0% |
+| not an article | 1,371 | 1,371 | 3.0% |
+| excluded: adult | 222 | 222 | 1.4% |
+| excluded: search bait | 10 | 13 | 0.3% |
+| excluded: adult words | 57 | 64 | 0.2% |
+| excluded: erotica | 85 | 85 | 0.2% |
+| page gone | 80 | 80 | 0.1% |
+| no item, read by programs, adult items | 13 | 13 | 0.0% |
+
+The kept 20,000 by category: film-tv 5,886, politics 3,096, geography 2,354, history 1,640, football 1,612, religion 1,251, arts 1,129, science 837, music 786, tech-business 743, sport 365, anime-games 125, food 63, crime 52, celebrities 36, cars 25. 10,456 are people. The least read has 400 views a month.
+
+What it showed, and what changed:
+
+- **Kinds were missing.** More than one page in four had none. The 28 kinds named under "Since" came from reading them, and things with a kind went from 68.8% of the views to 73.7%.
+- **132 real things had been internal pages**: Hagia Sophia, Topkapi Palace, the Catholic Church, the House of Wisdom. "Museum" and "school" are instances of an internal class to Wikidata. This is the rule change told under "Since", found at this size.
+- **A figure of belief was a fictional character.** The Dajjal is a "literary character" to Wikidata, beside "Quranic figure". A row for that class makes religious figures of him and of ten pages that had no kind, Jesus in Islam, al-Khidr, Elijah and Lot among them. It sits after the religious concepts, so the page on God in Islam, which is both, stays a concept.
+- **Phones.** Half the kept things get 89% or more of their views from phones, and one in a hundred 96% or more. 45 get 97% or more. Most of those are harmless pages a search lands on, a Ukrainian band and a French film among them, and a few are real stars: Kareena Kapoor is at 98%. No share splits the two, so there is still no ceiling.
+- **A word inside a name draws searches too.** The keyword rule matches whole words. The kings of Wessex ("وسكس"), succinic acid ("السكسينيك"), a nude by Renoir and the Bourne films, whose name is "porn" in Arabic letters, are all read far more than they are known. Matching inside words would take Sussex and Saxony with them. So the three found among the 2,000 best known were listed by hand: the Bourne series, another film series named "X", and a hawk whose Arabic name holds the words "big black". The rest stay, real things ranked too high.
+
+Still wrong at this size, beside the lists above:
+
+- 4,561 pages with no kind have no class at all on Wikidata, 5.6% of the views. Next come aircraft, letters of the alphabet, signs of the zodiac, anatomy, and people whose occupations have no row: 88 journalists, 78 civil servants, 69 diplomats, 40 judges.
+- Thin occupations sort people oddly. A princess who played field hockey is an athlete, and so is a knight and poet of early Islam, as an equestrian. A cleric and two companions of the Prophet are scientists. Jeffrey Epstein is a businessperson.
+- Five kept names start with "قائمة", list. One is a dynasty by its facts under a page titled as a list: "قائمة السلالة العثمانية", the 123rd best known. The other four are lists that Wikidata files as what they list: a book, a mountain, a region and a planned community.
+- English is a home thing. A language takes its countries from Wikidata, which lists several Arab ones for English.
+- Apple's Files app is among the 400 best known, by its name, a common word.

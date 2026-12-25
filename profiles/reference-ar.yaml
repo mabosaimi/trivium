@@ -13,8 +13,9 @@ exclusions:
     items: [Q3100749]
   # Read for another reason than the thing: an adult search lands on a harmless page with a similar name.
   # A film producer, eight films and an amusement park, found in the review of 2026-12.
+  # Two film series and a hawk, found among the 2,000 best known of the full build.
   search-bait:
-    items: [Q16728793, Q16118187, Q111622379, Q1959378, Q1398034, Q3022266, Q611275, Q105605250, Q1542371, Q42343126]
+    items: [Q16728793, Q16118187, Q111622379, Q1959378, Q1398034, Q3022266, Q611275, Q105605250, Q1542371, Q42343126, Q114451788, Q868683, Q1261514]
 # A wiki read almost only by its audience already measures what that audience reads, so the lean is light.
 fame: { w_affinity: 0.05, w_home: 0.15 }
 things: { keep: 20000, candidates: 60000 }

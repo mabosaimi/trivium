@@ -20,7 +20,8 @@ people:
       # marked human
   - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498, Q5784340] }
       # politician, monarch, aristocrat, governor, ruler, consort
-  - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], group: count } # athlete, racing driver
+  # A hunter is an athlete to Wikidata, which made one of an uncle of the Prophet.
+  - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], except: [Q1714828], group: count } # athlete, racing driver
   - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
   - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
   - { kind: director,         category: film-tv,       occupations: [Q2526255, Q3455803, Q1414443], group: count } # film director, director, filmmaker
@@ -93,8 +94,11 @@ things:
   - { kind: disaster,         category: history,       classes: [Q3839081, Q12184, Q44512], except: [Q1520311] } # disaster, pandemic, epidemic
   - { kind: religion,         category: religion,      classes: [Q9174, Q13414953] }      # religion, religious denomination
   - { kind: surah,            category: religion,      classes: [Q234262] }
-  - { kind: religious-concept, category: religion,     classes: [Q23384401, Q30149195, Q234869, Q2270606] }
-      # Islamic term, biblical concept, salah, spiritual practice
+  - { kind: religious-concept, category: religion,     classes: [Q23384401, Q30149195, Q234869, Q2270606, Q844614] }
+      # Islamic term, biblical concept, salah, spiritual practice, fard
+  # Quranic figure, for those not marked human. After the concepts, so a page that is both stays a concept,
+  # and held to the class itself.
+  - { kind: religious-figure, category: religion,      classes: [Q18563360], steps: 0 }
   - { kind: political-party,  category: politics,      classes: [Q7278] }
   - { kind: international-organization, category: politics, classes: [Q484652] }
   - { kind: election,         category: politics,      classes: [Q40231] }                # public election
