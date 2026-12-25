@@ -71,4 +71,4 @@ All twelve totals equal the ones Wikimedia publishes. 24.7 GB was read in 91 min
 
 ## What a full build would cost
 
-The page views are 25 GB to download, 91 minutes from a mirror, and the reader's 3.5 GB was on a laptop with 16 GB: a smaller machine has not been tried. By proportion, 60,000 candidates are about 12 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
+The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5 GB was on a laptop with 16 GB. With DuckDB's memory limit set to 4 GB the largest month, May, still loaded in ten minutes, at 2.9 GB, and matched its total. So a runner with 8 GB has room, though none has run it. By proportion, 60,000 candidates are about 12 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
