@@ -72,3 +72,7 @@ All twelve totals equal the ones Wikimedia publishes. 24.7 GB was read in 91 min
 ## What a full build would cost
 
 The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5 GB was on a laptop with 16 GB. With DuckDB's memory limit set to 4 GB the largest month, May, still loaded in ten minutes, at 2.9 GB, and matched its total. So a runner with 8 GB has room, though none has run it. By proportion, 60,000 candidates are about 12 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
+
+## Since
+
+**Three real things had been filed as internal pages**: the Catholic Church, the 2030 FIFA World Cup and Eurovision 2027. To Wikidata a class like "future event" is an instance of "reason for deprecated rank", an internal entity, and the rule took that step. It now follows "subclass of" alone, and 65 pages are internal. The Church is under religion. The two events have no kind: no row covers a Eurovision edition, and for the World Cup Wikidata ranks "future event" above "sports season".

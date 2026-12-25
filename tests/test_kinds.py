@@ -215,6 +215,18 @@ def test_internal_through_a_subclass_and_ahead_of_any_kind():
     assert kind(facts(P31=["Q11424", "Q13406463"])) == Dropped("internal")
 
 
+def test_what_a_class_is_an_instance_of_makes_no_internal_page():
+    # Read from Wikidata on 2026-12-25: a future event is to Wikidata a reason to deprecate a claim.
+    reasons = Refs(
+        [
+            {"qid": "Q64728935", "label": "future event", "p31": ["Q27949697"], "p279": ["Q72867640"]},
+            {"qid": "Q27949697", "label": "Wikidata reason for deprecated rank", "p279": ["Q21281405"]},
+            {"qid": "Q21281405", "label": "Wikidata internal entity", "p279": ["Q17442446"]},
+        ]
+    )
+    assert kind(facts(P31=["Q64728935"]), refs=reasons) == Dropped("unmapped-kind", "future event")
+
+
 def test_no_instance_of_at_all():
     assert kind(facts()) == Dropped("unmapped-kind", "")
 

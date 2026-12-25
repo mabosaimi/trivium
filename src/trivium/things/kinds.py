@@ -118,7 +118,9 @@ def classify(
 ) -> Kept | Dropped:
     """A person's kind comes from the occupations and the description, anything else's from what it is an instance of."""
     classes = thing.values("P31")
-    if any(refs.under(cls, internal) for cls in classes):
+    # What a class is an instance of says nothing of its members: to Wikidata a future event
+    # is a reason to deprecate a claim, and such reasons are internal entities.
+    if any(refs.under(cls, internal, instance=False) for cls in classes):
         return Dropped("internal")
     if thing.is_human:
         row, named = _of_person(thing, rows, refs, languages)

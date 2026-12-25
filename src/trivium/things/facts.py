@@ -36,7 +36,7 @@ class Refs:
 
     def __init__(self, rows: Iterable[dict]):
         self._rows = {row["qid"]: row for row in rows}
-        self._reached: dict[tuple[str, int], dict[str, int]] = {}
+        self._reached: dict[tuple[str, int, bool], dict[str, int]] = {}
         self._phrases: dict[tuple[str, str], list[tuple[str, ...]]] = {}
 
     def _links(self, qid: str, key: str) -> list[str]:
@@ -60,13 +60,14 @@ class Refs:
             self._phrases[key] = [phrase for phrase in dict.fromkeys(found) if phrase]
         return self._phrases[key]
 
-    def _reach(self, qid: str, depth: int) -> dict[str, int]:
+    def _reach(self, qid: str, depth: int, instance: bool) -> dict[str, int]:
         """Every class the item is or falls under, with the steps to it."""
-        key = (qid, depth)
+        key = (qid, depth, instance)
         if key not in self._reached:
             reach: dict[str, int] = {}
             # One optional "instance of" step, then up to `depth` "subclass of" steps.
-            for start, taken in [(qid, 0), *((parent, 1) for parent in self._links(qid, "p31"))]:
+            kinds = self._links(qid, "p31") if instance else []
+            for start, taken in [(qid, 0), *((parent, 1) for parent in kinds)]:
                 level = {start}
                 for steps in range(taken, taken + depth + 1):
                     for node in level:
@@ -76,18 +77,29 @@ class Refs:
         return self._reached[key]
 
     def distance(
-        self, qid: str, targets: Collection[str], depth: int = 4, apart: Collection[str] | None = None
+        self,
+        qid: str,
+        targets: Collection[str],
+        depth: int = 4,
+        apart: Collection[str] | None = None,
+        instance: bool = True,
     ) -> int | None:
         """The steps from the item to the nearest target, 0 for the item itself.
 
         None when it reaches no target, or reaches a class set apart in fewer steps.
+        With `instance` off, what the item is an instance of does not count.
         """
-        reach = self._reach(qid, depth)
+        reach = self._reach(qid, depth, instance)
         steps = min((reach[target] for target in targets if target in reach), default=None)
         away = min((reach[cls] for cls in apart or () if cls in reach), default=None)
         return None if steps is None or (away is not None and away < steps) else steps
 
     def under(
-        self, qid: str, targets: Collection[str], depth: int = 4, apart: Collection[str] | None = None
+        self,
+        qid: str,
+        targets: Collection[str],
+        depth: int = 4,
+        apart: Collection[str] | None = None,
+        instance: bool = True,
     ) -> bool:
-        return self.distance(qid, targets, depth, apart) is not None
+        return self.distance(qid, targets, depth, apart, instance) is not None
