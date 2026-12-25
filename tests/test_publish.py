@@ -120,6 +120,16 @@ def kept(profile: str, mark: str) -> bytes:
     return packed.getvalue()
 
 
+@pytest.mark.parametrize("command", ["restore", "publish"])
+def test_a_state_release_someone_made_public_stops_the_run(command, work, fresh, hub):
+    seed(hub, "state", {"state-ar-0001.tar.gz": kept("ar", "old")})
+    result = tool(fresh if command == "restore" else work, hub, command)
+    assert result.returncode == 1 and "no longer a draft" in result.stderr
+    # Nothing came down from the open release, no state went up into it, and nothing was published.
+    assert not (fresh / "state").exists()
+    assert assets(hub, "state") == ["state-ar-0001.tar.gz"] and list(releases(hub)) == ["state"]
+
+
 def test_a_release_is_published_once(work, hub, tmp_path):
     folder = work / "out" / "ar" / "release-0001"
     made = json.loads((folder / "manifest.json").read_text())

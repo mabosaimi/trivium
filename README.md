@@ -56,7 +56,7 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 
 - A build that changed anything becomes a GitHub release, `reference-ar-0001` and on, never edited, and a line in `releases.log`.
 - The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page.
-- The state is kept between runs in a draft release named `state`, so a run fetches only what is new.
+- The state is kept between runs in a draft release named `state`, so a run fetches only what is new. It lists the pages that were dropped, so a run stops if that release is ever published.
 - A review sheet is not published. To read one, bring the kept state down into a clone you can push from, then write the sheet from it: `uv run python tools/publish.py restore reference-ar` and `uv run trivium sample --profile profiles/reference-ar.yaml --state state/reference-ar --out out/reference-ar`.
 
 [tools/publish.py](tools/publish.py) keeps the state and publishes, and says how the next run finishes one that stopped halfway.

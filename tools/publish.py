@@ -29,7 +29,8 @@ from pathlib import Path
 CARD = Path(__file__).resolve().parent.parent / "docs" / "dataset-card.md"
 LOG = Path("releases.log")
 # The GitHub release that holds the kept states. It stays a draft, which only people who can write to
-# the repo can download: a state lists the pages that were dropped, adult titles among them.
+# the repo can download: a state lists the pages that were dropped, adult titles among them. Published
+# by a slip, it stops every run until it is a draft again.
 STATE = "state"
 STATE_NOTES = (
     "The engine's tables between reference runs, kept by tools/publish.py. Not a release of the data."
@@ -45,11 +46,17 @@ def run(*command: str) -> str:
 
 
 def listing() -> list[dict]:
-    """Every release of the repo, drafts too."""
+    """Every release of the repo, drafts too. Stops the run when the one that holds the states is open."""
     pages = json.loads(
         run("gh", "api", "--paginate", "--slurp", "repos/{owner}/{repo}/releases?per_page=100")
     )
-    return [release for page in pages for release in page]
+    releases = [release for page in pages for release in page]
+    if any(release["tag_name"] == STATE and not release["draft"] for release in releases):
+        sys.exit(
+            f"the `{STATE}` release is no longer a draft, so anyone who can read the repo can download the "
+            f"states in it: `gh release edit {STATE} --draft` makes it one again"
+        )
+    return releases
 
 
 def states(releases: list[dict], profile: str) -> list[tuple[int, str, bool]]:

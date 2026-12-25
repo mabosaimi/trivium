@@ -167,7 +167,7 @@ flowchart LR
   publish -- 4 --> log["releases.log"]
 ```
 
-The numbers are the order. A kept state holds the tables, the last release folder and every folder GitHub has no release of, so step 1 is the one that counts: when a later step fails, the next run restores the folders and finishes the job, down to the lines the log lacks. When the build fails, nothing is kept and nothing is published, so the next run starts from the last kept state. A release number that GitHub holds with other content stops the run before step 1.
+The numbers are the order. A kept state holds the tables, the last release folder and every folder GitHub has no release of, so step 1 is the one that counts: when a later step fails, the next run restores the folders and finishes the job, down to the lines the log lacks. When the build fails, nothing is kept and nothing is published, so the next run starts from the last kept state. A release number that GitHub holds with other content stops the run before step 1. So does a `state` release that is no longer a draft: a state lists the pages that were dropped, and only a draft keeps it to those who can write to the repo.
 
 ## Code
 
