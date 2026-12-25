@@ -34,6 +34,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 - A state that an older version wrote is refused with one line that names the tables to delete. The next run builds them again.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
 - How much of a monthly file is read depends on the wiki: a year of Arabic Wikipedia is 0.7 GB of download, a year of English 25 GB.
+- `--now` builds as of an earlier day. The monthly files name their pages from December 2015 on, and an older month is refused.
 
 ## What a release holds
 

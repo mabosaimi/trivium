@@ -315,6 +315,11 @@ def load_month(
         months, size = read
         notes = []
         for views in months:
+            # Seen in the files before December 2015: the views add up and no page can be told from another.
+            if views.total_views and not views.pages:
+                raise IncompleteMonth(
+                    f"{views.wiki} {month}: no row names its page, as in the files before 2015-12"
+                )
             expected = _expected(http, views.wiki, month)
             if abs(views.total_views - expected) > tolerance * expected:
                 raise IncompleteMonth(

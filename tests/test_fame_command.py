@@ -96,6 +96,16 @@ def test_total_mismatch_stores_nothing(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+def test_a_month_whose_rows_name_no_page_is_refused(tmp_path):
+    # Seen at Wikimedia on 2026-12-25: before December 2015 every row has "null" for its page.
+    old = bz2.compress("ar.wikipedia مصر null desktop 40 A40\n".encode())
+    h, _, _ = client(serve(total=40, dump=old), per_minute=6000)
+    s = State(tmp_path)
+    with pytest.raises(IncompleteMonth, match="names its page"):
+        load(h, s, month="2015-11")
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_a_total_inside_the_tolerance_is_accepted(tmp_path):
     h, _, _ = client(serve(total=555_000), per_minute=6000)  # 0.4% above what the file adds up to
     assert load(h, State(tmp_path)) is True
