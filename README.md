@@ -29,7 +29,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 - `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without.
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
 - A line such as `waited 75 s for www.wikidata.org: maxlag` means the source told the run to slow down, or did not answer. The run carries on by itself.
-- `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from.
+- `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from. A mirror may cut off a reader that falls behind, as on a busy machine: run again, the months already stored are kept.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
 - A state that an older version wrote is refused with one line that names the tables to delete. The next run builds them again.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
@@ -70,6 +70,7 @@ From the first real builds, December 2026, each a trial of 2,000 candidate pages
 - 2,000 candidate pages to a things table: 23 to 26 minutes with no account. A rebuild after a rule change fetches nothing.
 - Of the Arabic pages' views, 47% are kept things, 24% fall below the cut of 800, 10% are kinds not mapped, 15% are not things at all, and 4% are screened out.
 - Of the English pages' views, 35% are kept things, 23% fall below the cut, 4% are kinds not mapped, 36% are not things at all (the main page is 30%), 1% is read by programs, and 1% is screened out.
+- Against the one public record of quiz answers found, views and right answers rise together: +0.14 over all its pages, +0.38 for people, and more with views from ten years back ([a first look](docs/reviews/2026-12-fame-vs-answers.md)).
 
 ## Working on it
 
