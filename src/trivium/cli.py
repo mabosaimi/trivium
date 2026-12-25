@@ -32,6 +32,7 @@ from trivium.sources.qrank import load_qrank
 from trivium.sources.wiki import resolve_pages
 from trivium.sources.wikidata import sync_entities, sync_refs
 from trivium.state import MissingTable, State
+from trivium.tables import OldState, refuse_old
 from trivium.things import build
 from trivium.things.screening import load_rules, rule_properties
 
@@ -109,6 +110,7 @@ def _one_line(command: str) -> Iterator[None]:
         DumpOrderError,
         build.NoMonths,
         MissingTable,
+        OldState,
         ChecksFailed,
         FileExistsError,
     ) as error:
@@ -162,6 +164,7 @@ def fame(
     window = months_before(today, settings.fame.months)
     loaded = 0
     with _one_line("fame"):
+        refuse_old(store)
         for month in reversed(window):
             if loaded == max_new_months:
                 break
@@ -210,6 +213,7 @@ def things(
     ok = False
     try:
         with _one_line("things"):
+            refuse_old(store)
             months = build.stored_months(store, settings)
             counts["candidates"] = build.candidates(store, settings, months, candidates)
             counts["resolved"] = sum(
@@ -230,9 +234,11 @@ def things(
 def pools(profile: ProfileFile, state: StateFolder) -> None:
     """Fills the profile's pools from the things table."""
     settings = _profile(profile)
+    store = State(state)
     with _one_line("pools"):
+        refuse_old(store)
         try:
-            counts = build_pools(State(state), settings)
+            counts = build_pools(store, settings)
         except ValueError as error:
             raise typer.BadParameter(str(error), param_hint="--profile") from error
     typer.echo("pools: " + ", ".join(f"{name} {count:,}" for name, count in counts.items()))
@@ -242,9 +248,11 @@ def pools(profile: ProfileFile, state: StateFolder) -> None:
 def check(profile: ProfileFile, state: StateFolder) -> None:
     """Runs the checks a release must pass. Each prints the rows it should not have found."""
     settings = _profile(profile)
+    store = State(state)
     with _one_line("check"):
+        refuse_old(store)
         try:
-            failures = run_checks(State(state), settings)
+            failures = run_checks(store, settings)
         except ValueError as error:
             raise typer.BadParameter(str(error), param_hint="--profile") from error
     _show(failures)
@@ -264,6 +272,7 @@ def release(
     settings = _profile(profile)
     store = State(state)
     with _one_line("release"):
+        refuse_old(store)
         try:
             folder = write_release(store, settings, out, _moment(now))
         except ChecksFailed as error:
@@ -289,8 +298,10 @@ def sample(
 ) -> None:
     """Writes the review sheet: what was kept and what was dropped, for a person to skim."""
     settings = _profile(profile)
+    store = State(state)
     with _one_line("sample"):
-        typer.echo(write_review(State(state), settings, out, _moment(now)))
+        refuse_old(store)
+        typer.echo(write_review(store, settings, out, _moment(now)))
 
 
 @app.command()

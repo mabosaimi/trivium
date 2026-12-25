@@ -125,6 +125,8 @@ The score is `log10(1 + median monthly views) + w_affinity × affinity + w_home 
 
 One Parquet file per table, read and written with DuckDB. A write goes to a new file that then replaces the old one, so a run that dies leaves the last good table.
 
+A table that an older version wrote can lack a column this one reads. Every command looks for such tables first and ends with one line that names them and what to delete. The next run builds what was deleted again. Only the release count, `releases` and `released_things`, is built by no run.
+
 | Table | Written by | Read by | Holds |
 | --- | --- | --- | --- |
 | `pageviews/<wiki>/<month>` | `fame` | `things` | One wiki's most-viewed pages in one month: page ID, views, the views from phones, title. |
@@ -174,6 +176,7 @@ Under [src/trivium/](../src/trivium/):
 - [cli.py](../src/trivium/cli.py): the commands. A failed one ends with one line, not a traceback.
 - [profile.py](../src/trivium/profile.py): the profile's shape and defaults.
 - [state.py](../src/trivium/state.py): the state folder: read a table, write one, merge rows into one.
+- [tables.py](../src/trivium/tables.py): the columns of every table, and the refusal of a state that an older version wrote.
 - [http.py](../src/trivium/http.py): the one client every source uses: a pace, retries, and a token kept to Wikimedia's hosts.
 - [fixtures.py](../src/trivium/fixtures.py): answers for every source from a folder of files, for `--fixtures`.
 - `sources/`
@@ -213,4 +216,4 @@ Statements and questions, layers 2 and 3 ([design.md](design.md) §7 to §9). Ea
 
 ## Keeping this page true
 
-[tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. It holds the dataset card too: to a release's files, a thing's fields, the credits and the profiles the reference run builds. Nothing checks the diagrams: change them in the commit that changes what they show.
+[tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. It holds the dataset card too: to a release's files, a thing's fields, the credits and the profiles the reference run builds. [tests/test_tables.py](../tests/test_tables.py) holds what State says of a table an older version wrote: for each table, the line names it, and a run after the deleting builds the same things. Nothing checks the diagrams: change them in the commit that changes what they show.

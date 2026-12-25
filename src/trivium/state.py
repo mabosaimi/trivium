@@ -51,6 +51,11 @@ class State:
             raise MissingTable(f"the state holds no {name} table")
         return f"({_empty(columns)})"
 
+    def columns(self, name: str) -> list[str]:
+        """The names of a stored table's columns."""
+        described = self.con.execute(f"describe select * from {self.table(name)}").fetchall()
+        return [column for column, *_ in described]
+
     def write(self, name: str, rows: Iterable[dict] | str, columns: dict[str, str] | None = None) -> int:
         target = self.path(name)
         target.parent.mkdir(parents=True, exist_ok=True)

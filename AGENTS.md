@@ -31,6 +31,7 @@ The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh
 
 - DuckDB is 2.x and its Python API is not 1.x's. `con.sql(...)` gives a lazy relation with no `fetchone`. For one row use `con.execute(sql).fetchone()`.
 - Two `state.table(...)` in one join each need an alias: `{a} as x join {b} as y`. DuckDB 2.0 refuses bare ones, and for a semi or anti join its error talks about a missing FROM clause.
+- A new column in a stored table is missing from every state already kept, the reference run's too. `tables.py` refuses such a state and names what to delete, and the next run fetches all of that again: say what it costs in the commit message.
 - `sum` of a BIGINT is a HUGEINT. Cast it back before it is stored, or the column's type drifts without an error.
 - A temporary table or view belongs to the cursor that made it. Another cursor of the same connection does not see it.
 - `checks.py` sits beside the folder `checks/`, which holds only SQL. An `__init__.py` in that folder would hide the module.

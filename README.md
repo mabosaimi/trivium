@@ -30,6 +30,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
 - `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
+- A state that an older version wrote is refused with one line that names the tables to delete. The next run builds them again.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
 - How much of a monthly file is read depends on the wiki: a year of Arabic Wikipedia is 0.7 GB of download, a year of English 25 GB.
 
