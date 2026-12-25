@@ -214,10 +214,13 @@ def _items(state: State, properties: set[str], least: float) -> Iterator[tuple]:
         yield from rows
 
 
-def build_things(
+def sort_things(
     state: State, profile: Profile, months: Sequence[str], keep: int | None = None
-) -> dict[str, int]:
-    """Sorts the candidates into `things` and `dropped`. Counts the things kept and, by reason, the pages dropped."""
+) -> tuple[list[dict], list[dict]]:
+    """Sorts the candidates: the things kept, best known first, and a row for each page dropped.
+
+    The pages left out before any rule saw their item come first among the dropped.
+    """
     rules = load_rules(profile)
     kinds, internal = load_kinds(profile)
     refs = _refs(state)
@@ -284,9 +287,17 @@ def build_things(
     for thing, pages in found[cut:]:
         dropped += rows(pages, thing["id"].removeprefix("wd:"), Dropped("below-cut"))
     kept = [thing for thing, _ in found[:cut]]
-    things = (
+    things = [
         {**thing, "fame": round((len(kept) - place) / len(kept), 6)} for place, thing in enumerate(kept)
-    )
-    state.write("things", things, thing_columns(languages))
+    ]
+    return things, dropped
+
+
+def build_things(
+    state: State, profile: Profile, months: Sequence[str], keep: int | None = None
+) -> dict[str, int]:
+    """Stores the sorting as `things` and `dropped`. Counts the things kept and, by reason, the pages dropped."""
+    things, dropped = sort_things(state, profile, months, keep)
+    state.write("things", things, thing_columns(profile.audience.languages))
     state.write("dropped", dropped, DROPPED)
-    return {"kept": len(kept), **dict(sorted(Counter(row["reason"] for row in dropped).items()))}
+    return {"kept": len(things), **dict(sorted(Counter(row["reason"] for row in dropped).items()))}

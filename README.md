@@ -71,7 +71,7 @@ From the first real builds, December 2026, each a trial of 2,000 candidate pages
 
 ## Working on it
 
-[tools/check.sh](tools/check.sh) formats, lints and runs the tests. [AGENTS.md](AGENTS.md) has the rules for changes.
+[tools/check.sh](tools/check.sh) formats, lints and runs the tests. [tools/sorting.py](tools/sorting.py) shows what a change to a rule or a profile moves in a state you have built, without fetching anything. [AGENTS.md](AGENTS.md) has the rules for changes.
 
 ## Licence
 

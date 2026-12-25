@@ -208,6 +208,7 @@ Around it:
 - [examples/quiz-cli/](../examples/quiz-cli/): a quiz in the terminal that reads a release with the standard library alone.
 - [tools/check.sh](../tools/check.sh): format, lint, two guards and the tests. [CI](../.github/workflows/ci.yml) runs the same script.
 - [tools/publish.py](../tools/publish.py): keeps the state between reference runs and publishes what a run built.
+- [tools/sorting.py](../tools/sorting.py): sorts what a state holds again, with no network and no table written, and lists what a change to a rule moved.
 - [docs/dataset-card.md](dataset-card.md): the front page of the Hugging Face dataset.
 
 ## Not built
