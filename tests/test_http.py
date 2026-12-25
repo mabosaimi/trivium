@@ -1,3 +1,5 @@
+import logging
+
 import httpx
 import pytest
 from helpers import client
@@ -87,6 +89,22 @@ def test_lag_that_never_ends_gives_up_after_half_an_hour():
     with pytest.raises(HttpError, match="maxlag"):
         h.mw("https://www.wikidata.org/w/api.php", {"action": "wbgetentities"})
     assert slept == [300] * 6 and len(sent) == 7
+
+
+def test_a_wait_the_source_asked_for_is_said_once_it_has_cost_a_minute(caplog):
+    replies = [httpx.Response(200, headers={"Retry-After": "25"}, json=LAGGED) for _ in range(3)]
+    h, _, _ = client([*replies, httpx.Response(200, json=OK)], per_minute=6000)
+    with caplog.at_level(logging.INFO, logger="trivium"):
+        h.mw("https://www.wikidata.org/w/api.php", {"action": "query"})
+    assert [record.getMessage() for record in caplog.records] == ["waited 75 s for www.wikidata.org: maxlag"]
+
+
+def test_the_pace_is_not_said(caplog):
+    h, _, slept = client([httpx.Response(200, json={})] * 10)
+    with caplog.at_level(logging.INFO, logger="trivium"):
+        for _ in range(10):
+            h.get_json("https://example.org/a")
+    assert sum(slept) > 60 and not caplog.records
 
 
 def test_gives_up_after_five_tries():

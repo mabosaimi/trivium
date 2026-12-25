@@ -28,6 +28,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 
 - `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without.
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
+- A line such as `waited 75 s for www.wikidata.org: maxlag` means the source told the run to slow down, or did not answer. The run carries on by itself.
 - `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
 - A state that an older version wrote is refused with one line that names the tables to delete. The next run builds them again.

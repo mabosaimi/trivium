@@ -177,7 +177,7 @@ Under [src/trivium/](../src/trivium/):
 - [profile.py](../src/trivium/profile.py): the profile's shape and defaults.
 - [state.py](../src/trivium/state.py): the state folder: read a table, write one, merge rows into one.
 - [tables.py](../src/trivium/tables.py): the columns of every table, and the refusal of a state that an older version wrote.
-- [http.py](../src/trivium/http.py): the one client every source uses: a pace, retries, and a token kept to Wikimedia's hosts.
+- [http.py](../src/trivium/http.py): the one client every source uses: a pace, retries, a token kept to Wikimedia's hosts, and a line in the log for each minute a source makes the run wait.
 - [fixtures.py](../src/trivium/fixtures.py): answers for every source from a folder of files, for `--fixtures`.
 - `sources/`
   - [pageviews.py](../src/trivium/sources/pageviews.py): reads a month's file as it downloads, stops after the last wiki asked for, and adds the rows up on disk, a piece at a time, since a big wiki's pages do not fit in memory.

@@ -1,3 +1,4 @@
+import logging
 import time
 from collections.abc import Callable, Iterator
 
@@ -8,12 +9,16 @@ from trivium import __version__
 TRIES = 5
 LONGEST_WAIT = 300.0
 LAG_BUDGET = 1800.0
+# A source that makes the run wait is named in the log each time the waits add up to this many seconds.
+SAID_EVERY = 60.0
 CHUNK = 1024 * 1024
 # Requests a minute. Wikimedia allows 10 with no contact in the User-Agent and 200 with one.
 ANONYMOUS = 8
 KNOWN = 150
 # The token is Wikimedia's. No other host is sent it.
 TOKEN_HOSTS = ("wikipedia.org", "wikidata.org", "wikimedia.org")
+
+log = logging.getLogger(__name__)
 
 
 class HttpError(Exception):
@@ -61,6 +66,7 @@ class Http:
         self._sleep = sleep
         self._clock = clock
         self._last: float | None = None
+        self._unsaid = 0.0
 
     def get_json(self, url: str, params: dict[str, str] | None = None) -> dict:
         return self._send(url, params).json()
@@ -79,7 +85,7 @@ class Http:
             wait = _retry_after(response, 5.0)
             if waited + wait > LAG_BUDGET:
                 raise HttpError(f"{api_url} still answers {code} after {waited:.0f} seconds")
-            self._sleep(wait)
+            self._wait(wait, response.url.host, code)
             waited += wait
 
     def stream(self, url: str) -> Iterator[bytes]:
@@ -88,6 +94,14 @@ class Http:
             yield from response.iter_bytes(CHUNK)
         finally:
             response.close()
+
+    def _wait(self, seconds: float, host: str, why: str) -> None:
+        """Sleeps because a source said to or did not answer. A slow run then shows whose doing it is."""
+        self._sleep(seconds)
+        self._unsaid += seconds
+        if self._unsaid >= SAID_EVERY:
+            log.info("waited %.0f s for %s: %s", self._unsaid, host, why)
+            self._unsaid = 0.0
 
     def _pace(self) -> None:
         gap = 60 / self.per_minute
@@ -113,13 +127,13 @@ class Http:
                 # A stream's reader starts the file again itself, so only a slow start is retried here.
                 if stream and not isinstance(error, httpx.TimeoutException):
                     raise
-                failure, wait = HttpError(f"no answer: {url}"), 2.0**attempt
+                failure, wait, why = HttpError(f"no answer: {url}"), 2.0**attempt, "no answer"
             else:
                 status = response.status_code
                 if status < 400:
                     return response
                 response.close()
-                failure = HttpError(f"{status} from {url}", status)
+                failure, why = HttpError(f"{status} from {url}", status), str(status)
                 if status in (429, 503):
                     wait = _retry_after(response, 30.0)
                 elif status >= 500:
@@ -128,4 +142,4 @@ class Http:
                     raise failure
             if attempt == TRIES:
                 raise failure
-            self._sleep(wait)
+            self._wait(wait, host, why)
