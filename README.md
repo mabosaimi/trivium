@@ -68,8 +68,8 @@ From the first real builds, December 2026, each a trial of 2,000 candidate pages
 
 - Twelve months of page views, of about 48 GB: 736 MB read for Arabic Wikipedia in 39 minutes, 24.7 GB for English in 91 minutes from a mirror. Every month equals Wikimedia's own total.
 - 2,000 candidate pages to a things table: 23 to 26 minutes with no account. A rebuild after a rule change fetches nothing.
-- Of the Arabic pages' views, 47% are kept things, 22% fall below the cut of 800, 12% are kinds not mapped, 15% are not things at all, and 4% are screened out.
-- Of the English pages' views, 35% are kept things, 22% fall below the cut, 5% are kinds not mapped, 36% are not things at all (the main page is 30%), 1% is read by programs, and 1% is screened out.
+- Of the Arabic pages' views, 47% are kept things, 24% fall below the cut of 800, 10% are kinds not mapped, 15% are not things at all, and 4% are screened out.
+- Of the English pages' views, 35% are kept things, 23% fall below the cut, 4% are kinds not mapped, 36% are not things at all (the main page is 30%), 1% is read by programs, and 1% is screened out.
 
 ## Working on it
 

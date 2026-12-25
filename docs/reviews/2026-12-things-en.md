@@ -75,6 +75,8 @@ The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5
 
 ## Since
 
-**Three real things had been filed as internal pages**: the Catholic Church, the 2030 FIFA World Cup and Eurovision 2027. To Wikidata a class like "future event" is an instance of "reason for deprecated rank", an internal entity, and the rule took that step. It now follows "subclass of" alone, and 65 pages are internal. The Church is under religion. The two events have no kind: no row covers a Eurovision edition, and for the World Cup Wikidata ranks "future event" above "sports season".
+**Three real things had been filed as internal pages**: the Catholic Church, the 2030 FIFA World Cup and Eurovision 2027. To Wikidata a class like "future event" is an instance of "reason for deprecated rank", an internal entity, and the rule took that step. It now follows "subclass of" alone, and 65 pages are internal. The Church is under religion. The World Cup has no kind: Wikidata ranks "future event" above "sports season".
 
 **A kind follows "subclass of" alone as well.** Where a claim named no class, the step up from it gave the page that item's kind: in the full Arabic build the Führer was a television series and Halloween an album. Here one page moved, and for the worse: the 2026 NFL draft, filed as an instance of the draft itself, has no kind.
+
+**Rows for what the full Arabic build showed missing.** 28 kinds, from tribes and languages to broadcasters and legislatures. 24 pages here got a kind or a better one: the BBC is a broadcaster and no website, C a programming language, the two houses of Congress are legislatures, Zionism and fascism ideologies, and a Eurovision edition is a television programme. Five are among the 800. Rebuilt with all of the above: 800 kept (34.8% of views), 992 below the cut, 100 with no kind (4.1%), 65 internal.

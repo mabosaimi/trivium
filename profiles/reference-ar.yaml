@@ -7,7 +7,7 @@ categories: [geography, history, politics, religion, sport, football, film-tv, m
 exclude: [adult, erotica, adult-words, adult-items, search-bait]
 exclusions:
   adult-words:
-    keywords: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx, النيك]
+    keywords: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx, النيك, استمناء, الاستمناء]
   # Adult, with nothing in the facts to say so: a television channel.
   adult-items:
     items: [Q3100749]

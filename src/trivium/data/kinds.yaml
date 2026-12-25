@@ -57,7 +57,8 @@ people:
 things:
   - { kind: country,          category: geography,     classes: [Q6256, Q3624078, Q3336843] }
       # country, sovereign state, constituent country of the United Kingdom: a first-level division too, and so a region
-  - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972, Q15284] } # city, city or town, human settlement, municipality
+  - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972, Q15284, Q2989400] }
+      # city, city or town, human settlement, municipality, commune of Morocco
   - { kind: island,           category: geography,     classes: [Q23442] }
   - { kind: mountain,         category: geography,     classes: [Q8502] }
   - { kind: river,            category: geography,     classes: [Q4022] }
@@ -65,13 +66,23 @@ things:
   - { kind: sea,              category: geography,     classes: [Q165, Q9430] }           # sea, ocean
   - { kind: desert,           category: geography,     classes: [Q8514] }
   - { kind: continent,        category: geography,     classes: [Q5107] }
-  - { kind: region,           category: geography,     classes: [Q82794, Q10864048] }     # geographic region, first-level administrative division
-  - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506, Q1370598, Q4588528] }
-      # tourist attraction, monument, archaeological site, museum, structure of worship, sacred place
+  - { kind: region,           category: geography,     classes: [Q82794, Q10864048, Q66661665, Q15629582, Q10577534, Q2693910, Q6617100, Q7495728, Q185086] }
+      # geographic region, first-level administrative division, governorate of Saudi Arabia, province of Morocco,
+      # markaz of Egypt, district of Lebanon, district of Yemen, shiyakha, Crown Dependencies
+  - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506, Q1370598, Q4588528, Q16560, Q11303] }
+      # tourist attraction, monument, archaeological site, museum, structure of worship, sacred place, palace,
+      # skyscraper
+  - { kind: airport,          category: geography,     classes: [Q1248784] }
+  - { kind: university,       category: geography,     classes: [Q3918] }
+  - { kind: flag,             category: geography,     classes: [Q186516] }               # national flag
+  - { kind: currency,         category: geography,     classes: [Q8142] }
   - { kind: former-country,   category: history,       classes: [Q3024240, Q48349] }      # historical country, empire
   # A covert operation is a military operation to Wikidata, and a spy agency's research program is one of those.
-  - { kind: war,              category: history,       classes: [Q198, Q645883, Q8465, Q2001676, Q476807], except: [Q1546073] }
-      # war, military operation, civil war, offensive, military raid
+  - { kind: war,              category: history,       classes: [Q198, Q645883, Q8465, Q2001676, Q476807, Q350604], except: [Q1546073] }
+      # war, military operation, civil war, offensive, military raid, armed conflict
+  - { kind: revolution,       category: history,       classes: [Q10931, Q124734, Q45382] } # revolution, rebellion, coup d'état
+  - { kind: treaty,           category: history,       classes: [Q131569] }
+  - { kind: civilization,     category: history,       classes: [Q8432] }
   - { kind: dynasty,          category: history,       classes: [Q164950] }
   - { kind: battle,           category: history,       classes: [Q178561] }
   - { kind: attack,           category: history,       classes: [Q2223653, Q217327] }     # terrorist attack, suicide attack
@@ -81,22 +92,36 @@ things:
   # To Wikidata a violent crime is a disaster.
   - { kind: disaster,         category: history,       classes: [Q3839081, Q12184, Q44512], except: [Q1520311] } # disaster, pandemic, epidemic
   - { kind: religion,         category: religion,      classes: [Q9174, Q13414953] }      # religion, religious denomination
+  - { kind: surah,            category: religion,      classes: [Q234262] }
+  - { kind: religious-concept, category: religion,     classes: [Q23384401, Q30149195, Q234869, Q2270606] }
+      # Islamic term, biblical concept, salah, spiritual practice
   - { kind: political-party,  category: politics,      classes: [Q7278] }
   - { kind: international-organization, category: politics, classes: [Q484652] }
   - { kind: election,         category: politics,      classes: [Q40231] }                # public election
   - { kind: armed-organization, category: politics,      classes: [Q17149090, Q17127659] }  # armed organization, terrorist organization
+  - { kind: legislature,      category: politics,      classes: [Q11204, Q10553309] }     # legislature, legislative house
+  # Torture is criminal justice to Wikidata, and that an organ of state.
+  - { kind: government-agency, category: politics,     classes: [Q327333], except: [Q117488] }
+  # Under "ideology" itself Wikidata keeps astrology, cupping and the evil eye.
+  - { kind: ideology,         category: politics,      classes: [Q12909644] }             # political ideology
+  - { kind: ideology,         category: politics,      classes: [Q7257], steps: 0 }
+  # A protectorate and a mandate are forms of government to Wikidata, a few steps up.
+  - { kind: form-of-government, category: politics,    classes: [Q1307214], steps: 0 }
   - { kind: football-club,    category: football,      classes: [Q476028] }
   - { kind: national-football-team, category: football, classes: [Q6979593] }
   - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437] }   # association football league, competition
-  - { kind: sport,            category: sport,         classes: [Q31629] }                # type of sport
+  - { kind: sport,            category: sport,         classes: [Q31629, Q216048] }       # type of sport, team sport
   - { kind: stadium,          category: sport,         classes: [Q483110] }
   - { kind: sports-team,      category: sport,         classes: [Q12973014, Q847017] }    # sports team, sports club
   - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109] }    # sports competition, sports league
+  - { kind: sports-award,     category: sport,         classes: [Q15229207] }
   - { kind: film,             category: film-tv,       classes: [Q11424] }
   - { kind: film-series,      category: film-tv,       classes: [Q24856, Q130371093] }    # film series, film franchise
-  - { kind: tv-series,        category: film-tv,       classes: [Q5398426] }
+  - { kind: tv-series,        category: film-tv,       classes: [Q5398426, Q15416] }      # television series, television program
   - { kind: tv-channel,       category: film-tv,       classes: [Q2001305, Q1616075] }    # television channel, television station
+  - { kind: broadcaster,      category: film-tv,       classes: [Q15265344] }
   - { kind: fictional-character, category: film-tv,    classes: [Q95074] }
+  - { kind: newspaper,        category: film-tv,       classes: [Q11032] }
   - { kind: anime,            category: anime-games,   classes: [Q63952888] }             # anime television series
   - { kind: manga,            category: anime-games,   classes: [Q21198342] }             # manga series
   - { kind: video-game,       category: anime-games,   classes: [Q7889] }
@@ -104,22 +129,40 @@ things:
   - { kind: band,             category: music,         classes: [Q215380] }               # musical group
   - { kind: song,             category: music,         classes: [Q7366, Q134556, Q105543609] } # song, single, musical work/composition
   - { kind: album,            category: music,         classes: [Q482994] }
+  - { kind: music-genre,      category: music,         classes: [Q188451] }
   - { kind: website,          category: tech-business, classes: [Q35127, Q3220391, Q559856] } # website, social networking service, online video platform
   - { kind: app,              category: tech-business, classes: [Q620615, Q7397] }        # mobile app, software
+  - { kind: programming-language, category: tech-business, classes: [Q9143, Q629206] } # programming language, computer language
   - { kind: company,          category: tech-business, classes: [Q4830453, Q783794] }     # business, company
   - { kind: brand,            category: tech-business, classes: [Q431289] }
   - { kind: car-maker,        category: cars,          classes: [Q786820, Q10429667] }    # automobile manufacturer, car brand
-  - { kind: car,              category: cars,          classes: [Q3231690] }              # car model
+  - { kind: car,              category: cars,          classes: [Q3231690, Q59773381] }   # car model, car model series
   - { kind: element,          category: science,       classes: [Q11344] }                # chemical element
-  - { kind: planet,           category: science,       classes: [Q634] }
+  - { kind: planet,           category: science,       classes: [Q634, Q2199] }           # planet, dwarf planet
   - { kind: star,             category: science,       classes: [Q523] }
   - { kind: moon,             category: science,       classes: [Q2537] }                 # natural satellite
+  - { kind: constellation,    category: science,       classes: [Q8928] }
   - { kind: species,          category: science,       classes: [Q16521, Q55983715] }     # taxon, organisms known by a particular common name
-  - { kind: disease,          category: science,       classes: [Q12136] }
+  - { kind: disease,          category: science,       classes: [Q12136, Q112193867] }    # disease, type of disease
+  - { kind: substance,        category: science,       classes: [Q113145171, Q59199015, Q47154513] }
+      # type of chemical entity, group of stereoisomers, structural class of chemical entities
   - { kind: book,             category: arts,          classes: [Q7725634, Q571] }        # literary work, book
+  # Sahih al-Bukhari is a "written work" itself. A few steps under that class sit the QR code and Wi-Fi.
+  - { kind: book,             category: arts,          classes: [Q47461344], steps: 0 }
   - { kind: book-series,      category: arts,          classes: [Q277759] }
-  - { kind: painting,         category: arts,          classes: [Q3305213] }
-  - { kind: dish,             category: food,          classes: [Q746549, Q2095] }        # dish, food
+  - { kind: painting,         category: arts,          classes: [Q3305213, Q18573970] }   # painting, group of paintings
+  - { kind: language,         category: arts,          classes: [Q34770, Q25295] }        # language, language family
+  - { kind: art-movement,     category: arts,          classes: [Q968159] }
+  - { kind: dish,             category: food,          classes: [Q746549, Q2095, Q19861951] } # dish, food, type of food or dish
   - { kind: murder,           category: crime,         classes: [Q132821, Q21480300] }    # murder, mass shooting
+  # Last, so that a dynasty, a film series or a game series that is also one of these keeps its kind.
+  - { kind: franchise,        category: film-tv,       classes: [Q196600] }               # media franchise
+  - { kind: ethnic-group,     category: geography,     classes: [Q41710, Q33829] }        # ethnic group, human population
+  - { kind: tribe,            category: history,       classes: [Q133311] }
+  - { kind: family,           category: history,       classes: [Q8436] }
+  - { kind: historical-people, category: history,      classes: [Q4204501] }              # historical ethnic group
+  # Wikidata calls prophets and the God of a living faith legendary or mythical too, so only these are named.
+  - { kind: mythical-figure,  category: history,       classes: [Q22988604, Q146083, Q22989102, Q11688446, Q16513881] }
+      # mythological Greek character, Ancient Egyptian deity, Greek deity, Roman deity, Norse deity
 # The city row takes towns and other settlements too. Riyadh is both "city in Saudi Arabia" and
 # "human settlement" directly, so a separate settlement row would win on distance and rename it.

@@ -352,8 +352,9 @@ def test_has_means_a_value_known_or_unknown():
 
 def test_every_built_in_row_is_well_formed():
     rows, internal = load_kinds(load_profile(REFERENCE))
-    kinds = [row.kind for row in rows]
-    assert len(set(kinds)) == len(kinds) > 50
+    # A kind may have a second row with other `steps`, in the same category.
+    assert len({(row.kind, row.steps) for row in rows}) == len(rows)
+    assert len({(row.kind, row.category) for row in rows}) == len({row.kind for row in rows}) > 50
     for row in rows:
         ids = row.classes + row.occupations + (row.except_ or [])
         assert row.kind and row.category and ids and all(re.fullmatch("Q[0-9]+", i) for i in ids), row
