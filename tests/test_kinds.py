@@ -273,6 +273,19 @@ def test_a_profile_row_comes_first(tmp_path):
     assert kind(facts(P31=MECCA), custom(tmp_path, kinds=[row])) == Kept("holy-city", "geography")
 
 
+def test_a_row_can_be_held_to_its_own_class(tmp_path):
+    # The profile's row comes first, so only its `steps` leaves a kind of city to the built-in row.
+    row = {"kind": "metropolis", "category": "geography", "classes": ["Q515"], "steps": 0}
+    profile = custom(tmp_path, kinds=[row])
+    assert kind(facts(P31=["Q515"]), profile) == Kept("metropolis", "geography")
+    assert kind(facts(P31=["Q110571169"]), profile) == Kept("city", "geography")
+
+
+def test_steps_hold_a_row_of_people_too(tmp_path):
+    row = {"kind": "stage-actor", "category": "film-tv", "occupations": ["Q33999"], "steps": 0}
+    assert kind(person("Q10800557"), custom(tmp_path, kinds=[row])) == Kept("actor", "film-tv")
+
+
 def test_a_mapping_reaches_a_profile_row(tmp_path):
     row = {"kind": "holy-city", "category": "geography", "classes": ["Q692581"]}
     profile = custom(tmp_path, kinds=[row], mapping={"holy-city": "religion"})

@@ -3,6 +3,9 @@ from dataclasses import dataclass, field
 
 from trivium.things.text import folded
 
+# How far up "subclass of" a class is followed.
+DEPTH = 4
+
 
 @dataclass
 class ThingFacts:
@@ -80,7 +83,7 @@ class Refs:
         self,
         qid: str,
         targets: Collection[str],
-        depth: int = 4,
+        depth: int = DEPTH,
         apart: Collection[str] | None = None,
         instance: bool = True,
     ) -> int | None:
@@ -98,7 +101,7 @@ class Refs:
         self,
         qid: str,
         targets: Collection[str],
-        depth: int = 4,
+        depth: int = DEPTH,
         apart: Collection[str] | None = None,
         instance: bool = True,
     ) -> bool:

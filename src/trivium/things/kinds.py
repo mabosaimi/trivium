@@ -6,7 +6,7 @@ from typing import NamedTuple
 import yaml
 
 from trivium.profile import KindRow, Profile
-from trivium.things.facts import Refs, ThingFacts
+from trivium.things.facts import DEPTH, Refs, ThingFacts
 from trivium.things.text import folded
 
 
@@ -32,12 +32,16 @@ def load_kinds(profile: Profile) -> tuple[list[KindRow], set[str]]:
     return rows, set(data["internal"])
 
 
+def _steps(row: KindRow) -> int:
+    return DEPTH if row.steps is None else row.steps
+
+
 def _nearest(job: str, rows: list[KindRow], refs: Refs) -> list[int]:
     """The places in the table of the rows nearest to an occupation or a position: one row, or several equally near."""
     steps = {
         order: found
         for order, row in enumerate(rows)
-        if (found := refs.distance(job, row.occupations, apart=row.except_)) is not None
+        if (found := refs.distance(job, row.occupations, _steps(row), row.except_)) is not None
     }
     return [order for order, found in steps.items() if found == min(steps.values())]
 
@@ -131,7 +135,8 @@ def classify(
             (steps, order)
             for order, row in enumerate(rows)
             for cls in classes
-            if (steps := refs.distance(cls, row.classes, apart=row.except_, instance=False)) is not None
+            if (steps := refs.distance(cls, row.classes, _steps(row), row.except_, instance=False))
+            is not None
         ]
         # The nearest class wins, and the earlier row among equals.
         row = rows[min(near)[1]] if near else None

@@ -6,6 +6,8 @@
 # And when the description names no row, the first of those four wins, or else the row covering most of the
 # occupations, the earlier among equals.
 # A row's `except` names classes that take a value back out of it, where they are nearer to the value than the row.
+# A row's `steps` says how far up "subclass of" it reaches, four when not given. With 0 it takes only what names one
+# of its own classes or occupations.
 # Every ID was checked against its English label on 2026-12-25.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
   # Wikimedia category, disambiguation page, list article, project page, internal item, portal
