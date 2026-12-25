@@ -9,6 +9,7 @@ from typer.testing import CliRunner
 from trivium.cli import app
 from trivium.contract import Thing
 from trivium.outputs.release import CREDITS
+from trivium.profile import load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHITECTURE = ROOT / "docs" / "architecture.md"
@@ -116,6 +117,17 @@ def test_the_card_and_the_reference_run_name_the_profiles_there_are():
     assert [row[0] for row in rows("Profiles", CARD)] == [f"{profile}/latest/" for profile in profiles]
     run = yaml.safe_load((ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8"))
     assert run["jobs"]["profile"]["strategy"]["matrix"]["profile"] == profiles
+
+
+def test_the_card_gives_the_sizes_and_categories_the_profiles_ask_for():
+    said = sections(CARD)
+    (listed,) = [line for line in said["A thing"].splitlines() if line.startswith("The categories are")]
+    for file in sorted((ROOT / "profiles").glob("*.yaml")):
+        profile = load_profile(file)
+        assert f"the {profile.things.keep:,} best known" in said["Profiles"]
+        assert f"{profile.things.candidates:,} most-read" in said["Profiles"]
+        assert f"the {profile.pools['names'].size:,} best known" in said["Files"]
+        assert re.findall(r"`([^`]+)`", listed) == profile.categories
 
 
 def test_the_reference_run_gives_its_build_no_token():

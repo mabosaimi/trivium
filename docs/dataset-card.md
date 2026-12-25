@@ -23,7 +23,7 @@ Early. This is the first of three layers: statements and questions are designed,
 
 ## Profiles
 
-One folder for each audience, holding its newest release.
+One folder for each audience, holding its newest release: the 20,000 best known things among its wiki's 60,000 most-read pages.
 
 | Folder | Audience |
 | --- | --- |
@@ -44,7 +44,7 @@ Every release is also kept under its number, never edited, as a GitHub release o
 | `credits.json` | Sources and licences. |
 | `changes.json` | IDs added, changed and removed since the release before. |
 
-The pool `names` holds the best known, each with its fame as the weight to draw by.
+The pool `names` holds the 2,000 best known, each with its fame as the weight to draw by.
 
 ## A thing
 
@@ -57,6 +57,10 @@ The pool `names` holds the best known, each with its fame as the weight to draw 
 | `fame` | 1.0 for the best known, falling evenly to the last. |
 | `fame_parts` | What the ranking was made from: `views`, `affinity`, `home` and `raw`. |
 | `names` | For each language, the `name` and the other spellings to `accept`. |
+
+The categories are `geography`, `history`, `politics`, `religion`, `sport`, `football`, `film-tv`, `music`, `celebrities`, `anime-games`, `tech-business`, `cars`, `science`, `arts`, `food` and `crime`. An app takes the ones it wants.
+
+A person has one kind: what they are known for. Most have several occupations on Wikidata, and the one its description of them names first decides, so a singer who also acts is a `singer`.
 
 A thing has a name only in its profile's languages. A name is never borrowed from another language.
 
