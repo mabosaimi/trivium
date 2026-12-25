@@ -13,7 +13,8 @@ people:
       # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint,
       # companions of the Prophet, muhaddith, Qur'anic exegete, Sufi; and the class human biblical figure, which is not
       # marked human
-  - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498] } # politician, monarch, aristocrat, governor, ruler
+  - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498, Q5784340] }
+      # politician, monarch, aristocrat, governor, ruler, consort
   - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], group: count } # athlete, racing driver
   - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
   - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
@@ -29,23 +30,29 @@ people:
       # YouTuber, influencer, Internet celebrity, online streamer, podcaster
   - { kind: model,            category: celebrities,   occupations: [Q4610556], group: count }
   - { kind: military-leader,  category: history,       occupations: [Q1402561, Q47064, Q1250916], group: count } # military leader, military personnel, warrior
+  - { kind: explorer,         category: history,       occupations: [Q11900058], group: count }
   - { kind: writer,           category: arts,          occupations: [Q36180, Q49757, Q4964182], group: count } # writer, poet, philosopher
+  - { kind: architect,        category: arts,          occupations: [Q42973], group: count }
   - { kind: painter,          category: arts,          occupations: [Q1028181], group: count }
   - { kind: photographer,     category: arts,          occupations: [Q33231], group: count }
   # Wikidata files the philanthropist under activist, through benefactor.
   - { kind: activist,         category: politics,      occupations: [Q15253558], except: [Q4887411], group: count }
   - { kind: chef,             category: food,          occupations: [Q3499072], group: count }
-  # The terrorist is an activist to Wikidata as well, and the drug lord a businessperson.
-  - { kind: criminal,         category: crime,         occupations: [Q2159907, Q12414919, Q2543769], group: count } # criminal, terrorist, drug lord
+  # The terrorist is an activist to Wikidata as well, and the drug lord and the human trafficker are businesspeople.
+  # An alchemist is a charlatan to Wikidata, and so a criminal.
+  - { kind: criminal,         category: crime,         occupations: [Q2159907, Q12414919, Q2543769, Q2239540, Q5659979], except: [Q15954519], group: count }
+      # criminal, terrorist, drug lord, human trafficker, sex offender
   # The business oligarch is named: as an oligarch it is a ruler, two steps up.
-  - { kind: businessperson,   category: tech-business, occupations: [Q43845, Q2006045], group: count }
+  # A tradesperson is a trader to Wikidata, which makes businesspeople of sculptors, cooks and carpenters.
+  - { kind: businessperson,   category: tech-business, occupations: [Q43845, Q2006045], except: [Q2588761], group: count }
   # Last among people: a profession from a degree is listed for many who are known for something else.
   # A teacher is an academic, and so a scientist, to Wikidata: the row leaves teachers out.
   - { kind: scientist,        category: science,       occupations: [Q901, Q205375, Q11631, Q39631, Q270141], except: [Q37226], group: count }
       # scientist, inventor, astronaut, physician, polymath
 things:
-  - { kind: country,          category: geography,     classes: [Q6256, Q3624078] }       # country, sovereign state
-  - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972] } # city, city or town, human settlement
+  - { kind: country,          category: geography,     classes: [Q6256, Q3624078, Q3336843] }
+      # country, sovereign state, constituent country of the United Kingdom: a first-level division too, and so a region
+  - { kind: city,             category: geography,     classes: [Q515, Q7930989, Q486972, Q15284] } # city, city or town, human settlement, municipality
   - { kind: island,           category: geography,     classes: [Q23442] }
   - { kind: mountain,         category: geography,     classes: [Q8502] }
   - { kind: river,            category: geography,     classes: [Q4022] }
@@ -53,15 +60,25 @@ things:
   - { kind: sea,              category: geography,     classes: [Q165, Q9430] }           # sea, ocean
   - { kind: desert,           category: geography,     classes: [Q8514] }
   - { kind: continent,        category: geography,     classes: [Q5107] }
-  - { kind: region,           category: geography,     classes: [Q82794] }
-  - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506] }
-      # tourist attraction, monument, archaeological site, museum
+  - { kind: region,           category: geography,     classes: [Q82794, Q10864048] }     # geographic region, first-level administrative division
+  - { kind: landmark,         category: geography,     classes: [Q570116, Q4989906, Q839954, Q33506, Q1370598, Q4588528] }
+      # tourist attraction, monument, archaeological site, museum, structure of worship, sacred place
   - { kind: former-country,   category: history,       classes: [Q3024240, Q48349] }      # historical country, empire
-  - { kind: war,              category: history,       classes: [Q198, Q645883] }         # war, military operation
+  # A covert operation is a military operation to Wikidata, and a spy agency's research program is one of those.
+  - { kind: war,              category: history,       classes: [Q198, Q645883, Q8465, Q2001676, Q476807], except: [Q1546073] }
+      # war, military operation, civil war, offensive, military raid
   - { kind: dynasty,          category: history,       classes: [Q164950] }
   - { kind: battle,           category: history,       classes: [Q178561] }
+  - { kind: attack,           category: history,       classes: [Q2223653, Q217327] }     # terrorist attack, suicide attack
+  - { kind: massacre,         category: history,       classes: [Q3199915] }
+  - { kind: assassination,    category: history,       classes: [Q3882219] }
+  - { kind: genocide,         category: history,       classes: [Q41397] }
+  # To Wikidata a violent crime is a disaster.
+  - { kind: disaster,         category: history,       classes: [Q3839081, Q12184, Q44512], except: [Q1520311] } # disaster, pandemic, epidemic
   - { kind: religion,         category: religion,      classes: [Q9174, Q13414953] }      # religion, religious denomination
   - { kind: political-party,  category: politics,      classes: [Q7278] }
+  - { kind: international-organization, category: politics, classes: [Q484652] }
+  - { kind: election,         category: politics,      classes: [Q40231] }                # public election
   - { kind: armed-organization, category: politics,      classes: [Q17149090, Q17127659] }  # armed organization, terrorist organization
   - { kind: football-club,    category: football,      classes: [Q476028] }
   - { kind: national-football-team, category: football, classes: [Q6979593] }
@@ -71,7 +88,7 @@ things:
   - { kind: sports-team,      category: sport,         classes: [Q12973014, Q847017] }    # sports team, sports club
   - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109] }    # sports competition, sports league
   - { kind: film,             category: film-tv,       classes: [Q11424] }
-  - { kind: film-series,      category: film-tv,       classes: [Q24856] }
+  - { kind: film-series,      category: film-tv,       classes: [Q24856, Q130371093] }    # film series, film franchise
   - { kind: tv-series,        category: film-tv,       classes: [Q5398426] }
   - { kind: tv-channel,       category: film-tv,       classes: [Q2001305, Q1616075] }    # television channel, television station
   - { kind: fictional-character, category: film-tv,    classes: [Q95074] }
@@ -80,7 +97,7 @@ things:
   - { kind: video-game,       category: anime-games,   classes: [Q7889] }
   - { kind: video-game-series, category: anime-games,  classes: [Q7058673] }
   - { kind: band,             category: music,         classes: [Q215380] }               # musical group
-  - { kind: song,             category: music,         classes: [Q7366] }
+  - { kind: song,             category: music,         classes: [Q7366, Q134556, Q105543609] } # song, single, musical work/composition
   - { kind: album,            category: music,         classes: [Q482994] }
   - { kind: website,          category: tech-business, classes: [Q35127, Q3220391, Q559856] } # website, social networking service, online video platform
   - { kind: app,              category: tech-business, classes: [Q620615, Q7397] }        # mobile app, software
@@ -90,10 +107,14 @@ things:
   - { kind: car,              category: cars,          classes: [Q3231690] }              # car model
   - { kind: element,          category: science,       classes: [Q11344] }                # chemical element
   - { kind: planet,           category: science,       classes: [Q634] }
-  - { kind: species,          category: science,       classes: [Q16521] }                # taxon
+  - { kind: star,             category: science,       classes: [Q523] }
+  - { kind: moon,             category: science,       classes: [Q2537] }                 # natural satellite
+  - { kind: species,          category: science,       classes: [Q16521, Q55983715] }     # taxon, organisms known by a particular common name
   - { kind: disease,          category: science,       classes: [Q12136] }
   - { kind: book,             category: arts,          classes: [Q7725634, Q571] }        # literary work, book
+  - { kind: book-series,      category: arts,          classes: [Q277759] }
   - { kind: painting,         category: arts,          classes: [Q3305213] }
   - { kind: dish,             category: food,          classes: [Q746549, Q2095] }        # dish, food
+  - { kind: murder,           category: crime,         classes: [Q132821, Q21480300] }    # murder, mass shooting
 # The city row takes towns and other settlements too. Riyadh is both "city in Saudi Arabia" and
 # "human settlement" directly, so a separate settlement row would win on distance and rename it.
