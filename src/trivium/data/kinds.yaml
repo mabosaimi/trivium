@@ -1,7 +1,10 @@
-# Kinds of thing and the category each falls in. Row order is priority.
+# Kinds of thing and the category each falls in. A thing goes to the row with the nearest class, the earlier row
+# among equals.
 # An occupation counts for the row nearest to it in the class tree, and for each of two equally near.
-# People rows that share a `group` are the exception to the order: the row covering most of the occupations wins,
-# the earlier among equals. Footballers, clerics and politicians stay ahead of the group whatever else they did.
+# A person goes to the row the description names first. Two things hold that back. A row without a `group`
+# (footballer, football coach, cleric, politician) that covers more of the occupations than any other row stays.
+# And when the description names no row, the first of those four wins, or else the row covering most of the
+# occupations, the earlier among equals.
 # A row's `except` names classes that take a value back out of it, where they are nearer to the value than the row.
 # Every ID was checked against its English label on 2026-12-25.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
