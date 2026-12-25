@@ -14,14 +14,15 @@ internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
 people:
   - { kind: footballer,       category: football,      occupations: [Q937857] }           # association football player
   - { kind: football-coach,   category: football,      occupations: [Q628099] }           # association football coach
-  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458, Q6090396, Q2892720], classes: [Q20643955] }
+  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458, Q6090396, Q2892720], except: [Q499134], classes: [Q20643955] }
       # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint,
       # companions of the Prophet, muhaddith, Qur'anic exegete, Sufi; and the class human biblical figure, which is not
-      # marked human
+      # marked human. An amanuensis is a cleric to Wikidata, and a stenographer one of those.
   - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498, Q5784340] }
       # politician, monarch, aristocrat, governor, ruler, consort
   # A hunter is an athlete to Wikidata, which made one of an uncle of the Prophet.
   - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], except: [Q1714828], group: count } # athlete, racing driver
+  - { kind: coach,            category: sport,         occupations: [Q41583], group: count }
   - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
   - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
   - { kind: director,         category: film-tv,       occupations: [Q2526255, Q3455803, Q1414443], group: count } # film director, director, filmmaker
@@ -90,8 +91,9 @@ things:
   - { kind: massacre,         category: history,       classes: [Q3199915] }
   - { kind: assassination,    category: history,       classes: [Q3882219] }
   - { kind: genocide,         category: history,       classes: [Q41397] }
-  # To Wikidata a violent crime is a disaster.
-  - { kind: disaster,         category: history,       classes: [Q3839081, Q12184, Q44512], except: [Q1520311] } # disaster, pandemic, epidemic
+  # To Wikidata a violent crime is a disaster, and so is a suicide.
+  - { kind: disaster,         category: history,       classes: [Q3839081, Q12184, Q44512, Q744913, Q3002150, Q1620824, Q977367], except: [Q1520311, Q10737] }
+      # disaster, pandemic, epidemic, aviation accident, aircraft crash, nuclear accident, chemical accident
   - { kind: religion,         category: religion,      classes: [Q9174, Q13414953] }      # religion, religious denomination
   - { kind: surah,            category: religion,      classes: [Q234262] }
   - { kind: religious-concept, category: religion,     classes: [Q23384401, Q30149195, Q234869, Q2270606, Q844614] }
@@ -100,7 +102,8 @@ things:
   # and held to the class itself.
   - { kind: religious-figure, category: religion,      classes: [Q18563360], steps: 0 }
   - { kind: political-party,  category: politics,      classes: [Q7278] }
-  - { kind: international-organization, category: politics, classes: [Q484652] }
+  # A political union is an international organization to Wikidata, and the unification of Germany one of those.
+  - { kind: international-organization, category: politics, classes: [Q484652], except: [Q1140229] }
   - { kind: election,         category: politics,      classes: [Q40231] }                # public election
   - { kind: armed-organization, category: politics,      classes: [Q17149090, Q17127659] }  # armed organization, terrorist organization
   - { kind: legislature,      category: politics,      classes: [Q11204, Q10553309] }     # legislature, legislative house
@@ -113,11 +116,15 @@ things:
   - { kind: form-of-government, category: politics,    classes: [Q1307214], steps: 0 }
   - { kind: football-club,    category: football,      classes: [Q476028] }
   - { kind: national-football-team, category: football, classes: [Q6979593] }
-  - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437] }   # association football league, competition
+  # The two international classes fall under the second. They are named because a nearer class wins, and the
+  # Champions League is a "sports league" too. Its editions are sports seasons to Wikidata and nothing of football.
+  - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437, Q34542757, Q34542827, Q123724352] }
+      # association football league, competition, international clubs cup, international national teams competition,
+      # edition of the UEFA Champions League
   - { kind: sport,            category: sport,         classes: [Q31629, Q216048] }       # type of sport, team sport
   - { kind: stadium,          category: sport,         classes: [Q483110] }
   - { kind: sports-team,      category: sport,         classes: [Q12973014, Q847017] }    # sports team, sports club
-  - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109] }    # sports competition, sports league
+  - { kind: sports-competition, category: sport,       classes: [Q13406554, Q623109, Q32096] } # sports competition, sports league, Super Bowl
   - { kind: sports-award,     category: sport,         classes: [Q15229207] }
   - { kind: film,             category: film-tv,       classes: [Q11424] }
   - { kind: film-series,      category: film-tv,       classes: [Q24856, Q130371093] }    # film series, film franchise
@@ -138,7 +145,6 @@ things:
   - { kind: app,              category: tech-business, classes: [Q620615, Q7397] }        # mobile app, software
   - { kind: programming-language, category: tech-business, classes: [Q9143, Q629206] } # programming language, computer language
   - { kind: company,          category: tech-business, classes: [Q4830453, Q783794] }     # business, company
-  - { kind: brand,            category: tech-business, classes: [Q431289] }
   - { kind: car-maker,        category: cars,          classes: [Q786820, Q10429667] }    # automobile manufacturer, car brand
   - { kind: car,              category: cars,          classes: [Q3231690, Q59773381] }   # car model, car model series
   - { kind: element,          category: science,       classes: [Q11344] }                # chemical element
@@ -161,6 +167,8 @@ things:
   - { kind: murder,           category: crime,         classes: [Q132821, Q21480300] }    # murder, mass shooting
   # Last, so that a dynasty, a film series or a game series that is also one of these keeps its kind.
   - { kind: franchise,        category: film-tv,       classes: [Q196600] }               # media franchise
+  # After every row a brand may also be: Indiana Jones is a franchise too, and Nissan a car maker.
+  - { kind: brand,            category: tech-business, classes: [Q431289] }
   - { kind: ethnic-group,     category: geography,     classes: [Q41710, Q33829] }        # ethnic group, human population
   - { kind: tribe,            category: history,       classes: [Q133311] }
   - { kind: family,           category: history,       classes: [Q8436] }

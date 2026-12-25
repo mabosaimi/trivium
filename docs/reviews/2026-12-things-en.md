@@ -71,7 +71,7 @@ All twelve totals equal the ones Wikimedia publishes. 24.7 GB was read in 91 min
 
 ## What a full build would cost
 
-The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5 GB was on a laptop with 16 GB. With DuckDB's memory limit set to 4 GB the largest month, May, still loaded in ten minutes, at 2.9 GB, and matched its total. So a runner with 8 GB has room, though none has run it. By proportion, 60,000 candidates are about 12 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
+The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5 GB was on a laptop with 16 GB. With DuckDB's memory limit set to 4 GB the largest month, May, still loaded in ten minutes, at 2.9 GB, and matched its total. So a runner with 8 GB has room, though none has run it. By proportion, 60,000 candidates are about 12 hours at 8 requests a minute. Measured since, with a contact address: about an hour and a quarter ([the full build](#the-full-build)).
 
 ## Since
 
@@ -79,4 +79,55 @@ The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5
 
 **A kind follows "subclass of" alone as well.** Where a claim named no class, the step up from it gave the page that item's kind: in the full Arabic build the Führer was a television series and Halloween an album. Here one page moved, and for the worse: the 2026 NFL draft, filed as an instance of the draft itself, has no kind.
 
-**Rows for what the full Arabic build showed missing.** 28 kinds, from tribes and languages to broadcasters and legislatures. 24 pages here got a kind or a better one: the BBC is a broadcaster and no website, C a programming language, the two houses of Congress are legislatures, Zionism and fascism ideologies, and a Eurovision edition is a television programme. Five are among the 800. Rebuilt with all of the above: 800 kept (34.8% of views), 992 below the cut, 100 with no kind (4.1%), 65 internal.
+**Rows for what the full Arabic build showed missing.** 28 kinds, from tribes and languages to broadcasters and legislatures. 24 pages here got a kind or a better one: the BBC is a broadcaster and no website, C a programming language, the two houses of Congress are legislatures, Zionism and fascism ideologies, and a Eurovision edition is a television programme. Five are among the 800.
+
+**What the full build changed** ([below](#the-full-build)). Four pages moved here. The Challenger disaster got a kind, and the Champions League and two of its seasons went from sport to football.
+
+Rebuilt with all of the above: 800 kept (34.8% of views), 993 below the cut, 99 with no kind (4.1%), 65 internal.
+
+## The full build
+
+Built on 2026-12-25 at the profile's own size, 60,000 candidates and 20,000 kept, on the trial's state. The first 11,000 pages were resolved at 8 requests a minute, in 28 minutes. The rest ran with a contact address in the User-Agent and took 68 minutes: 47,000 pages, 57,847 items, and 21,635 of the classes, occupations and countries those name. Pages came at about 145 requests a minute. Items came at about 25, as Wikidata takes two to three seconds to answer for 50 of them: the limit of 150 was never near. By proportion a whole build with a contact is about an hour and a quarter. The state is 455 MB.
+
+The "now" columns are a rebuild with the rules as they stand. It fetched nothing and took a minute.
+
+| | pages as built | pages now | share of views now |
+|---|---|---|---|
+| kept | 20,000 | 20,000 | 53.4% |
+| below the cut | 27,026 | 27,136 | 21.6% |
+| kind not mapped | 10,352 | 10,229 | 12.0% |
+| internal page | 2,212 | 2,212 | 11.2% |
+| not an article | 161 | 161 | 0.9% |
+| excluded: adult | 194 | 193 | 0.4% |
+| excluded: adult words | 18 | 23 | 0.2% |
+| read by programs | 28 | 28 | 0.2% |
+| excluded: read by programs, named | 2 | 2 | 0.1% |
+| excluded: search bait | 0 | 9 | 0.0% |
+| page gone, no item, adult items | 7 | 7 | 0.0% |
+
+The kept 20,000 by category: film-tv 8,717, music 1,992, politics 1,489, sport 1,419, geography 1,263, science 917, tech-business 907, arts 832, history 729, football 697, anime-games 246, crime 226, religion 208, celebrities 207, cars 101, food 50. 10,478 are people. The least read has 26,202 views a month.
+
+What it showed, and what changed:
+
+- **The phone share is sharper here.** Half the kept things get 74% or more of their views from phones and one in a hundred 89%, against 89% and 96% in the Arabic build. Fourteen had 95% or more, and nine of those were pages an adult search lands on: an extension to the X Window System named "X video", a James Brown single, a Robbie Williams album named for the numeral XXV, a film named "Bokeh". The nine are listed under `search-bait`, a rule this profile did not have. One had been among the 2,000 best known. The other five are real: a Vietnamese and an Indian broadcaster, a Kenyan betting site, an Indian actress and the verse said at a death. So there is still no ceiling.
+- **A word takes two more.** `adult-words` gained "porno", for a film and a novel of that name. Below the cut it also takes a band and a Kevin Smith film. "Sex" stays out: it would take Sex and the City, the Sex Pistols and more than a dozen other kept things.
+- **Air crashes had no kind.** To Wikidata an aviation accident is a transport collision and no disaster. The `disaster` row now names it, with aircraft crashes and nuclear and chemical accidents. 69 pages got a kind, the Challenger disaster, Bhopal and Three Mile Island among them. The wider class "accident" was tried and taken back: it made a disaster of a halftime show controversy.
+- **A suicide was a disaster**, through "tragedy". The row leaves suicides out, and ten pages have no kind now, the deaths of Hitler, Marilyn Monroe and Cleopatra among them.
+- **Super Bowls had no kind.** Each is an instance of the Super Bowl, which is no class of competition. Named on the `sports-competition` row, 40 came in. The 41st is Super Bowl XXX, which `adult-words` takes for its three x's.
+- **Coaches.** 29 coaches had no kind, of American football and basketball mostly, and 52 more were athletes for having played. A `coach` row under sport takes them, Bill Belichick, Nick Saban and Gregg Popovich among them. Ten more came from other rows, four of them fitness trainers. Association football coaches keep their own row.
+- **The Champions League was under sport.** It is a "sports league" to Wikidata beside an "international association football clubs cup", and the nearer class won. The football row now names that class, the one for national teams and the one for the league's editions. 30 pages moved to football.
+- **A brand that is something more.** Wikidata calls Indiana Jones, Barbie and Transformers brands beside media franchises, and Nissan and Mazda brands beside car makers. The brand row came first and won. It now comes after them: five franchises and three car makers moved, and a grain spirit is food.
+- **A stenographer was a religious figure.** Lina Medina, the youngest mother on record, is a stenographer by her item, and to Wikidata that is a scribe, so an amanuensis, so a cleric. The row leaves the amanuensis out. She has no kind now, and Nicolas Flamel is a writer.
+- **The unification of Germany was an international organization**, as a "political union". The row leaves that class out. Four pages lost it: the Italian unification, the two German ones, and French Indochina, which has no kind now.
+- **A row for "historical period" was tried and taken back.** It gave 86 pages a kind, the Middle Ages and the Industrial Revolution among them. But the class sits directly on the two world wars and the Cold War, nearer than "war", and it took them, six Chinese dynasties and eight art movements.
+
+Still wrong at this size, beside the lists above:
+
+- 1,972 pages with no kind have no class at all on Wikidata, 2.1% of the views. Next comes military hardware: aircraft, firearms, ships, tanks and missiles, about 670 pages and 0.8% of the views, with no category to put them in. Then 218 seasons of television series, academic disciplines, offices, and people whose occupations have no row: 38 journalists, 36 lawyers, 23 socialites. 191 people have no occupation at all, criminals and relatives of the famous mostly.
+- 51 football seasons are under sport, the 2026 World Cup first among them. To Wikidata each is a "sports season" and nothing more, and what it is a season of is not read.
+- Wikidata's facts sort some people oddly. Seth Rollins, a wrestler, is a chef: it is his only occupation there. A serial killer is a painter, Jack Ruby a businessperson, Prince Harry an athlete for his polo, and Ruth Ellis, the last woman hanged in Britain, a model.
+- Every musician is a `singer`: the row takes composers and producers too, and Mozart is one.
+- Bitcoin is a currency, and so under geography. The Titanic is a landmark, as a shipwreck. An apple is a dish.
+- Anna's Archive is second on the list, above YouTube, and Z-Library 43rd. Views measure reading, and a page can be read far more than its thing is known.
+- Film and television are 44% of the kept things and half of the 2,000 best known.
+- The COVID-19 pandemic lists about 130 countries as its regions.

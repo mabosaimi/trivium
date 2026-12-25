@@ -26,7 +26,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 
 ## Running it live
 
-- `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without.
+- `TRIVIUM_CONTACT` (or `--contact`) puts an https:// address in the User-Agent. Wikimedia then allows 200 requests a minute, against 10 without, and a full build takes about an hour and a quarter in place of seven hours.
 - `WIKIMEDIA_TOKEN` is sent to Wikimedia's hosts only, for larger runs.
 - A line such as `waited 75 s for www.wikidata.org: maxlag` means the source told the run to slow down, or did not answer. The run carries on by itself.
 - `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from. A mirror may cut off a reader that falls behind, as on a busy machine: run again, the months already stored are kept.
@@ -71,6 +71,7 @@ From the first real builds, December 2026, each a trial of 2,000 candidate pages
 - Of the Arabic pages' views, 47% are kept things, 24% fall below the cut of 800, 10% are kinds not mapped, 15% are not things at all, and 4% are screened out.
 - A full Arabic build, 60,000 candidates and 20,000 kept: 7 hours with no account and 403 MB of state. 60% of the views are kept things and 16% are kinds not mapped ([what it showed](docs/reviews/2026-12-things-ar.md#the-full-build)).
 - Of the English pages' views, 35% are kept things, 23% fall below the cut, 4% are kinds not mapped, 36% are not things at all (the main page is 30%), 1% is read by programs, and 1% is screened out.
+- A full English build with a contact address: 68 minutes for all but the first 13,000 pages, so about an hour and a quarter from nothing, and 455 MB of state. Pages come at 145 requests a minute and items at 25, as fast as Wikidata answers. 53% of the views are kept things and 12% are kinds not mapped ([what it showed](docs/reviews/2026-12-things-en.md#the-full-build)).
 - Against the one public record of quiz answers found, views and right answers rise together: +0.14 over all its pages, +0.38 for people, and more with views from ten years back ([a first look](docs/reviews/2026-12-fame-vs-answers.md)).
 
 ## Working on it

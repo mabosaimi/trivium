@@ -66,7 +66,7 @@ All twelve totals equal the ones Wikimedia publishes. 736 MB was read in 39 minu
 
 ## What a full build would cost
 
-By proportion, 60,000 candidates are about 13 hours at 8 requests a minute. Measured since: 7 hours ([the full build](#the-full-build)). The faster tier needs a contact address and has not been measured.
+By proportion, 60,000 candidates are about 13 hours at 8 requests a minute. Measured since: 7 hours ([the full build](#the-full-build)). With a contact address a build of this size is about an hour and a quarter, measured on the English one ([its review](2026-12-things-en.md#the-full-build)).
 
 ## Since
 
@@ -86,7 +86,7 @@ Rebuilt on 2026-12-25 from the same pages, with what the English build changed (
 | excluded: adult items | 1 | 1 | 0.0% |
 | page gone | 1 | 1 | 0.0% |
 
-The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, religion 59, football 46, music 42, tech-business 35, arts 31, sport 11, science 8, anime-games 5, crime 2, celebrities 1.
+The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, religion 59, football 49, music 42, tech-business 35, arts 31, science 8, sport 8, anime-games 5, crime 2, celebrities 1.
 
 - **A person's kind is the one the description names first.** Of the 790 things kept both times, 66 changed kind, all of them people. 15 singers became actors. 14 caliphs and rulers moved from religion to politics, and ten commanders from politics to history. Six writers and poets left politics. Ibn Sina and Ibn Khaldun are scientists, and Osama bin Laden is a criminal. A few read worse: a guitarist is an actor, and a chief of Mecca a businessperson, as his description starts with "merchant".
 - **New kinds.** The Kaaba and a mosque are landmarks, three consorts are under politics, two songs and a region came in, and two architects are no longer painters.
@@ -96,6 +96,7 @@ The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, r
 - **Four real things had been filed as internal pages**: Jeddah Tower, the 2030 World Cup, the flat Earth and the Prophet's lineage. Wikidata calls classes like "future event" and "building under construction" instances of an internal entity, and the rule took that step. It now follows "subclass of" alone, and 51 pages are internal. Jeddah Tower is a landmark since. The other three have no kind: no row covers a superseded theory or a family tree, and for the World Cup Wikidata ranks "future event" first.
 - **Rows for what the full build showed missing.** 28 kinds: tribes, peoples, families, languages, flags, currencies, surahs, religious concepts, treaties, revolutions, legislatures, ideologies, broadcasters and more. 55 pages here got a kind, and 16 of them are among the 800: the families of two Saudi kings, the Assads and Saddam Hussein's family, Arabs, Druze, Quraysh and Amazigh, three tribes, Arabic and English, the Ballon d'Or, and Tom and Jerry. One reads oddly as a thing: "إنا لله وإنا إليه راجعون", the verse said at a death. Sahih al-Bukhari is a book, by a row held to the class "written work" itself: a few steps under it Wikidata keeps the QR code. A ruling on masturbation came in as a religious concept, and its word joined `adult-words`.
 - **What reading the full build changed** ([below](#the-full-build)). Hamza ibn Abd al-Muttalib was an athlete, as a hunter is one to Wikidata: the athlete row leaves hunters out, and he is a commander. The hajj is a religious concept, through "fard". Three pages that searches land on joined `search-bait`. They had sat below the cut here.
+- **What reading the full English build changed** ([its review](2026-12-things-en.md#the-full-build)). The Champions League, the Africa Cup of Nations and the AFC Champions League Elite went from sport to football: each is a "sports league" or a "recurring sporting event" to Wikidata too, and the nearer class had won.
 
 Still wrong, beside the list above: couscous has no kind, as to Wikidata it is a class of dish and no instance of anything. Of the first four caliphs two are under religion and two under politics.
 
@@ -108,8 +109,8 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 | | pages as built | pages now | share of views now |
 |---|---|---|---|
 | kept | 20,000 | 20,000 | 60.3% |
-| kind not mapped | 16,496 | 12,897 | 16.2% |
-| below the cut | 19,647 | 23,368 | 13.4% |
+| kind not mapped | 16,496 | 12,887 | 16.1% |
+| below the cut | 19,647 | 23,378 | 13.4% |
 | internal page | 2,019 | 1,887 | 5.0% |
 | not an article | 1,371 | 1,371 | 3.0% |
 | excluded: adult | 222 | 222 | 1.4% |
@@ -119,7 +120,7 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 | page gone | 80 | 80 | 0.1% |
 | no item, read by programs, adult items | 13 | 13 | 0.0% |
 
-The kept 20,000 by category: film-tv 5,886, politics 3,096, geography 2,354, history 1,640, football 1,612, religion 1,251, arts 1,129, science 837, music 786, tech-business 743, sport 365, anime-games 125, food 63, crime 52, celebrities 36, cars 25. 10,456 are people. The least read has 400 views a month.
+The kept 20,000 by category: film-tv 5,886, politics 3,095, geography 2,354, history 1,643, football 1,638, religion 1,249, arts 1,129, science 837, music 786, tech-business 740, sport 340, anime-games 125, food 63, crime 52, celebrities 36, cars 27. 10,456 are people. The least read has 400 views a month.
 
 What it showed, and what changed:
 
@@ -128,6 +129,7 @@ What it showed, and what changed:
 - **A figure of belief was a fictional character.** The Dajjal is a "literary character" to Wikidata, beside "Quranic figure". A row for that class makes religious figures of him and of ten pages that had no kind, Jesus in Islam, al-Khidr, Elijah and Lot among them. It sits after the religious concepts, so the page on God in Islam, which is both, stays a concept.
 - **Phones.** Half the kept things get 89% or more of their views from phones, and one in a hundred 96% or more. 45 get 97% or more. Most of those are harmless pages a search lands on, a Ukrainian band and a French film among them, and a few are real stars: Kareena Kapoor is at 98%. No share splits the two, so there is still no ceiling.
 - **A word inside a name draws searches too.** The keyword rule matches whole words. The kings of Wessex ("وسكس"), succinic acid ("السكسينيك"), a nude by Renoir and the Bourne films, whose name is "porn" in Arabic letters, are all read far more than they are known. Matching inside words would take Sussex and Saxony with them. So the three found among the 2,000 best known were listed by hand: the Bourne series, another film series named "X", and a hawk whose Arabic name holds the words "big black". The rest stay, real things ranked too high.
+- **What the English build of this size changed** ([its review](2026-12-things-en.md#the-full-build)). 81 pages moved here. 41 went from sport to football, the Champions League and its seasons most of them. 20 air crashes and accidents got a kind, Saudia Flight 163 and the Bhopal disaster among them. Eight unions are no longer international organizations: the unification of Yemen, the union of the Emirates, a United Arab Republic that was only planned. Nissan, Mazda and Jetour are car makers and no brands. Two deaths and a suicide are no disasters. And a companion of the Prophet went from religion to history: he had been a religious figure as a scribe, which is a cleric to Wikidata, and is a commander now.
 
 Still wrong at this size, beside the lists above:
 

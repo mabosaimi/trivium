@@ -4,11 +4,16 @@ audience:
   wikis: [en.wikipedia]
   home: []
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food, crime]
-exclude: [adult, adult-words, adult-items, automated-items]
+exclude: [adult, adult-words, adult-items, search-bait, automated-items]
 exclusions:
   # Read for another reason than the thing: an adult search lands on a film series and a beer of that name.
   adult-words:
-    keywords: [xxx, xxxx]
+    keywords: [xxx, xxxx, porno]
+  # The same where no word would do: "sex" takes Sex and the City and the Sex Pistols too. An extension to the
+  # X Window System, four songs, an album and three films, each read 95% or more on phones, found on the
+  # sheet of the full build in 2026-12.
+  search-bait:
+    items: [Q4390685, Q7458862, Q5910356, Q131293205, Q74208810, Q113461555, Q39073689, Q137571681, Q28212248]
   # Adult with nothing in the facts to say so: a video site, and a domain name that adult searches land on.
   adult-items:
     items: [Q57013596, Q2233787]
