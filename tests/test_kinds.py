@@ -227,6 +227,17 @@ def test_what_a_class_is_an_instance_of_makes_no_internal_page():
     assert kind(facts(P31=["Q64728935"]), refs=reasons) == Dropped("unmapped-kind", "future event")
 
 
+def test_a_claim_that_names_no_class_gives_no_kind():
+    # Read from Wikidata on 2026-12-25: the Führer is filed as an instance of one television series, by name.
+    named = Refs(
+        [
+            {"qid": "Q4164871", "label": "position", "p31": ["Q214339"], "p279": ["Q141749534"]},
+            {"qid": "Q108532376", "label": "Titletown High", "p31": ["Q5398426"]},
+        ]
+    )
+    assert kind(facts(P31=["Q4164871", "Q108532376"]), refs=named) == Dropped("unmapped-kind", "position")
+
+
 def test_no_instance_of_at_all():
     assert kind(facts()) == Dropped("unmapped-kind", "")
 

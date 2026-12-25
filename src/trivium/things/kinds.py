@@ -118,8 +118,9 @@ def classify(
 ) -> Kept | Dropped:
     """A person's kind comes from the occupations and the description, anything else's from what it is an instance of."""
     classes = thing.values("P31")
-    # What a class is an instance of says nothing of its members: to Wikidata a future event
-    # is a reason to deprecate a claim, and such reasons are internal entities.
+    # A class is followed up "subclass of" alone. What it is an instance of says nothing of its members:
+    # to Wikidata a future event is a reason to deprecate a claim, and such reasons are internal entities.
+    # And a claim may name no class at all, such as one television series.
     if any(refs.under(cls, internal, instance=False) for cls in classes):
         return Dropped("internal")
     if thing.is_human:
@@ -130,7 +131,7 @@ def classify(
             (steps, order)
             for order, row in enumerate(rows)
             for cls in classes
-            if (steps := refs.distance(cls, row.classes, apart=row.except_)) is not None
+            if (steps := refs.distance(cls, row.classes, apart=row.except_, instance=False)) is not None
         ]
         # The nearest class wins, and the earlier row among equals.
         row = rows[min(near)[1]] if near else None
