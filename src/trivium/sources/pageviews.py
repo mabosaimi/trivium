@@ -103,6 +103,9 @@ def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = 
     A title's device rows mostly sit together, so far fewer rows come out than went in. Another page
     under the same title can sit between them, and then the title comes out twice for its page. Rows
     with no page come out with none: they count toward the wiki's total only.
+
+    A line break in a title cuts its row in two, and the second half starts with no wiki. It is known by
+    the half before it, which lacks fields, and is left out: read as a wiki, it would end the read.
     """
     wanted = {wiki.encode(): wiki for wiki in wikis}
     last = max(wanted, default=b"")
@@ -110,11 +113,16 @@ def read_month(lines: Iterable[bytes], wikis: Sequence[str], stop_early: bool = 
     prefix = None
     name = None
     run = None
+    previous = None
     for line in lines:
+        before, previous = previous, line
         # Most rows belong to a wiki nobody asked for: one prefix test settles those.
         if prefix is None or not line.startswith(prefix):
             wiki = line.partition(b" ")[0]
             if not wiki:
+                continue
+            # A whole row has five fields or six.
+            if wiki not in wanted and before is not None and before.count(b" ") < 4:
                 continue
             if stop_early:
                 if wiki < current:

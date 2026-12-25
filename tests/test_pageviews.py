@@ -148,6 +148,27 @@ def test_a_broken_row_is_skipped(tmp_path):
     assert pages == {1299: (40, "مصر")} and m.total_views == 40 and m.rows == 1
 
 
+@pytest.mark.parametrize(
+    "broken",
+    [
+        # The rest of the row sorts after every wiki, as in Wikimedia's file for June 2016.
+        [b"ar.wikipedia ", "عرض null mobile-app 3 K3".encode()],
+        # It sorts before the wiki it is in.
+        [b"ar.wikipedia A", b"B null desktop 3 K3"],
+        # Two line breaks in one title.
+        [b"ar.wikipedia A", b"z", b"z null desktop 3 K3"],
+    ],
+)
+def test_a_title_with_a_line_break_in_it_is_no_other_wiki(tmp_path, broken):
+    [(m, pages)] = read(tmp_path, [*broken, SAMPLE[7]])
+    assert pages == {1299: (40, "مصر")} and m.total_views == 40
+
+
+def test_a_wanted_wiki_starts_right_after_a_broken_row(tmp_path):
+    [(_, pages)] = read(tmp_path, [b"aa.wikipedia", SAMPLE[7]])
+    assert pages == {1299: (40, "مصر")}
+
+
 def test_a_wiki_that_never_appears_comes_back_empty(tmp_path):
     [(m, pages)] = read(tmp_path, SAMPLE, wikis=["zz.wikipedia"])
     assert pages == {} and (m.total_views, m.rows, m.pages) == (0, 0, 0)
