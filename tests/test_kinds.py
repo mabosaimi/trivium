@@ -9,13 +9,19 @@ from trivium.things.facts import Refs, ThingFacts
 from trivium.things.kinds import Dropped, Kept, classify, load_kinds
 
 REFERENCE = Path("profiles/reference-ar.yaml")
+EN = ["en"]
 MECCA = ["Q116291701", "Q692581", "Q486972"]
 
 
-def kind(thing, profile=None, refs=REFS):
+def kind(thing, profile=None, refs=REFS, languages=None):
     p = profile or load_profile(REFERENCE)
     rows, internal = load_kinds(p)
-    return classify(thing, rows, internal, refs, p.categories)
+    return classify(thing, rows, internal, refs, p.categories, languages or p.audience.languages)
+
+
+def person(*jobs, said="", posts=(), lang="en"):
+    """A person by occupations, positions held and one description."""
+    return facts(P31=["Q5"], P106=list(jobs), P39=list(posts), descriptions={lang: said})
 
 
 def custom(tmp_path, **changes):
@@ -80,6 +86,86 @@ def test_a_row_of_classes_takes_an_exception_too(tmp_path):
     profile = custom(tmp_path, kinds=[row])
     assert kind(facts(P31=["Q21191019"]), profile) == Kept("tv-series", "film-tv")
     assert kind(facts(P31=["Q5398426"]), profile) == Kept("show", "film-tv")
+
+
+def test_the_description_says_what_a_person_is_known_for():
+    # Three of the occupations are a musician's and two an actor's.
+    jobs = ["Q33999", "Q10800557", "Q177220", "Q639669", "Q36834"]
+    assert kind(person(*jobs), languages=EN) == Kept("singer", "music")
+    assert kind(person(*jobs, said="Canadian actor (born 1980)"), languages=EN) == Kept("actor", "film-tv")
+    # Of two rows named, the first.
+    assert kind(person(*jobs, said="American actress and singer"), languages=EN) == Kept("actor", "film-tv")
+    assert kind(person(*jobs[:3], said="American singer and actress"), languages=EN) == Kept(
+        "singer", "music"
+    )
+
+
+def test_a_priority_row_gives_way_to_the_description():
+    jobs = ["Q43845", "Q131524", "Q82955"]
+    assert kind(person(*jobs), languages=EN) == Kept("politician", "politics")
+    said = "businessman and political figure (born 1971)"
+    assert kind(person(*jobs, said=said), languages=EN) == Kept("businessperson", "tech-business")
+
+
+def test_a_priority_row_that_covers_most_is_not_argued_with():
+    # A religious leader and preacher who is described as a philosopher first.
+    buddha = person("Q15995642", "Q432386", "Q4964182", said="Indian philosopher and the founder of Buddhism")
+    assert kind(buddha, languages=EN) == Kept("religious-figure", "religion")
+
+
+def test_a_position_lends_its_name():
+    # The description leads with the office and names an occupation after it.
+    said = "president of the United States, businessman and television personality"
+    trump = person("Q82955", "Q43845", posts=["Q11696"], said=said)
+    assert kind(trump, languages=EN) == Kept("politician", "politics")
+
+
+def test_positions_sort_only_a_person_no_occupation_does():
+    # A general who governed a province stays a general.
+    assert kind(person("Q47064", posts=["Q1400381"])) == Kept("military-leader", "history")
+    assert kind(person(posts=["Q1400381"])) == Kept("politician", "politics")
+    assert kind(person(posts=["Q3346582"])) == Dropped("unmapped-kind", "UNHCR Goodwill Ambassador")
+
+
+def test_an_occupation_lends_its_own_name():
+    # The singer row names singer, musician and composer. The rapper under it is the person's own.
+    cube = person("Q2252262", "Q33999", "Q10800557", said="American rapper and actor")
+    assert kind(cube, languages=EN) == Kept("singer", "music")
+
+
+def test_an_occupation_as_near_to_two_rows_lends_its_name_to_neither():
+    # The physician in "military physician" is the scientist row's own name.
+    medic = person("Q4002666", said="American military physician")
+    assert kind(medic, languages=EN) == Kept("scientist", "science")
+
+
+def test_two_rows_named_at_one_place_go_by_what_they_cover():
+    # "Writer" is an alias of the screenwriter too, and that row is the earlier one.
+    kafka = person("Q36180", "Q6625963", "Q28389", said="Bohemian writer")
+    assert kind(kafka, languages=EN) == Kept("writer", "arts")
+
+
+def test_a_name_is_matched_by_whole_words():
+    assert kind(person("Q33999", "Q177220", said="benefactor and singer"), languages=EN) == Kept(
+        "singer", "music"
+    )
+
+
+def test_the_description_is_read_in_the_profiles_languages_in_order():
+    jobs = ["Q33999", "Q177220", "Q639669"]
+    star = facts(P31=["Q5"], P106=jobs, descriptions={"ar": "ممثلة مصرية", "en": "Egyptian singer"})
+    assert kind(star, languages=["ar", "en"]) == Kept("actor", "film-tv")
+    assert kind(star, languages=["en", "ar"]) == Kept("singer", "music")
+    # A language that names no row leaves it to the next. One the profile lacks is not read.
+    quiet = facts(P31=["Q5"], P106=jobs, descriptions={"ar": "فنانة مصرية", "en": "Egyptian actress"})
+    assert kind(quiet, languages=["ar", "en"]) == Kept("actor", "film-tv")
+    assert kind(quiet, languages=["ar"]) == Kept("singer", "music")
+
+
+def test_names_and_descriptions_are_folded_alike():
+    # The label is written with its vowel marks and the description without.
+    singer = person("Q33999", "Q10800557", "Q177220", said="مغن مصري", lang="ar")
+    assert kind(singer) == Kept("singer", "music")
 
 
 def test_an_occupation_through_a_subclass():

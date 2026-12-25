@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from importlib import resources
 from typing import NamedTuple
 
@@ -7,6 +7,7 @@ import yaml
 
 from trivium.profile import KindRow, Profile
 from trivium.things.facts import Refs, ThingFacts
+from trivium.things.text import folded
 
 
 class Kept(NamedTuple):
@@ -32,7 +33,7 @@ def load_kinds(profile: Profile) -> tuple[list[KindRow], set[str]]:
 
 
 def _nearest(job: str, rows: list[KindRow], refs: Refs) -> list[int]:
-    """The places in the table of the rows nearest to an occupation: one row, or several equally near."""
+    """The places in the table of the rows nearest to an occupation or a position: one row, or several equally near."""
     steps = {
         order: found
         for order, row in enumerate(rows)
@@ -53,16 +54,74 @@ def _by_count(covered: Counter[int], rows: list[KindRow]) -> KindRow | None:
     return rows[max(rivals, key=lambda order: (covered[order], -order))]
 
 
+def _named_at(phrases: list[tuple[str, ...]], text: tuple[str, ...]) -> int | None:
+    """The word of the text at which the first of the names starts. None when it holds none of them."""
+    starts = (
+        start
+        for phrase in phrases
+        for start in range(len(text) - len(phrase) + 1)
+        if text[start : start + len(phrase)] == phrase
+    )
+    return min(starts, default=None)
+
+
+def _said(
+    thing: ThingFacts,
+    covered: Counter[int],
+    near: dict[str, list[int]],
+    rows: list[KindRow],
+    refs: Refs,
+    languages: Sequence[str],
+) -> KindRow | None:
+    """The covered row the description names first, in the first language whose description names one."""
+    for lang in languages:
+        text = tuple(folded(thing.descriptions.get(lang, "")))
+        named = []
+        for order, count in covered.items():
+            # An occupation as near to two rows lends its name to neither: their own names tell them apart.
+            own = [value for value, nearest in near.items() if nearest == [order]]
+            phrases = [
+                phrase for qid in [*rows[order].occupations, *own] for phrase in refs.phrases(qid, lang)
+            ]
+            if (place := _named_at(phrases, text)) is not None:
+                # Two rows named at one place go by what they cover, then by their order.
+                named.append((place, -count, order))
+        if named:
+            return rows[min(named)[2]]
+    return None
+
+
+def _of_person(
+    thing: ThingFacts, rows: list[KindRow], refs: Refs, languages: Sequence[str]
+) -> tuple[KindRow | None, list[str]]:
+    """A person's row, and the occupations or positions it was looked for in."""
+    jobs, posts = (list(dict.fromkeys(thing.values(prop))) for prop in ("P106", "P39"))
+    near = {value: _nearest(value, rows, refs) for value in [*jobs, *posts]}
+    # Positions sort only a person no occupation does: a general who governed a province is no politician.
+    held = jobs if any(near[job] for job in jobs) else posts
+    covered = Counter(order for value in held for order in near[value])
+    ranked = covered.most_common(2)
+    ahead = ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1])
+    if ahead and not rows[ranked[0][0]].group:
+        # A footballer, cleric or politician by most of what the person did stays one whatever the description says.
+        return rows[ranked[0][0]], jobs or posts
+    return _said(thing, covered, near, rows, refs, languages) or _by_count(covered, rows), jobs or posts
+
+
 def classify(
-    thing: ThingFacts, rows: list[KindRow], internal: set[str], refs: Refs, categories: Collection[str]
+    thing: ThingFacts,
+    rows: list[KindRow],
+    internal: set[str],
+    refs: Refs,
+    categories: Collection[str],
+    languages: Sequence[str],
 ) -> Kept | Dropped:
-    """A person's kind comes from the occupations, anything else's from what it is an instance of."""
+    """A person's kind comes from the occupations and the description, anything else's from what it is an instance of."""
     classes = thing.values("P31")
     if any(refs.under(cls, internal) for cls in classes):
         return Dropped("internal")
     if thing.is_human:
-        named = list(dict.fromkeys(thing.values("P106")))
-        row = _by_count(Counter(order for job in named for order in _nearest(job, rows, refs)), rows)
+        row, named = _of_person(thing, rows, refs, languages)
     else:
         named = classes
         near = [

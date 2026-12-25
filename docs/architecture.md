@@ -183,8 +183,9 @@ Under [src/trivium/](../src/trivium/):
   - [wikidata.py](../src/trivium/sources/wikidata.py): fetches an item again only when its revision moved, and keeps the history of its claims.
 - `things/`
   - [build.py](../src/trivium/things/build.py): picks the candidates and judges them.
-  - [facts.py](../src/trivium/things/facts.py): an item, and the items its claims point at, as the judging reads them.
-  - [kinds.py](../src/trivium/things/kinds.py): an item's kind and category, by the rows of [kinds.yaml](../src/trivium/data/kinds.yaml).
+  - [facts.py](../src/trivium/things/facts.py): an item, and the items its claims point at with what each is called, as the judging reads them.
+  - [kinds.py](../src/trivium/things/kinds.py): an item's kind and category, by the rows of [kinds.yaml](../src/trivium/data/kinds.yaml). A person's comes from the occupations, and the description says which of them the person is known for.
+  - [text.py](../src/trivium/things/text.py): folds a text to plain words, so that names and keywords match however they are typed.
   - [names.py](../src/trivium/things/names.py): the name in each language and the spellings to accept.
   - [screening.py](../src/trivium/things/screening.py): the exclusion rules: the built-in ones in [exclusions.yaml](../src/trivium/data/exclusions.yaml) and the profile's own.
   - [fame.py](../src/trivium/things/fame.py): the score.

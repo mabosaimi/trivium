@@ -39,6 +39,7 @@ The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh
 - A MediaWiki reply over the size limit leaves whole entries out and says so only under `warnings`. Compare what came back with what was asked, as `wikidata._ask` does.
 - Tests build their profiles from `profiles/reference-ar.yaml`. Changing its fame weights or rule names moves expected values in `tests/test_build.py`, `tests/test_profile.py` and `tests/test_screening.py`.
 - A change to `kinds.yaml` is judged on real data, not by reasoning: rebuild a scratch state with `--keep` at the candidate count and diff the kinds before and after. Each order of rows fixes some people and breaks others.
+- Wikidata gives some occupations two parents: a television presenter is an actor too. Such an occupation counts for both rows and lends its name to neither, so name it in the row that should have it.
 - GitHub leaves a cut-short upload out of a release's list of files. It shows only at `releases/<id>/assets`, in state `starter`, and an upload under the same name replaces it.
 - GitHub scales a Mermaid diagram to the page's width, so a wide one gets small text. Keep a `flowchart LR` to about nine columns and break long labels with `<br/>`.
 - Ruff sorts an import of a module that does not exist yet among the third-party ones. Tests come first here, so run `uv run ruff check --fix` again once the module is written.

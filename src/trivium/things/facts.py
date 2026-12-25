@@ -1,5 +1,7 @@
 from collections.abc import Collection, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from trivium.things.text import folded
 
 
 @dataclass
@@ -10,6 +12,7 @@ class ThingFacts:
     labels: dict[str, str]
     aliases: dict[str, list[str]]
     claims: dict[str, list[tuple[str, str, str]]]
+    descriptions: dict[str, str] = field(default_factory=dict)
 
     def values(self, prop: str) -> list[str]:
         """The item values of the best rank: the preferred claims if any, else the normal ones."""
@@ -34,6 +37,7 @@ class Refs:
     def __init__(self, rows: Iterable[dict]):
         self._rows = {row["qid"]: row for row in rows}
         self._reached: dict[tuple[str, int], dict[str, int]] = {}
+        self._phrases: dict[tuple[str, str], list[tuple[str, ...]]] = {}
 
     def _links(self, qid: str, key: str) -> list[str]:
         return self._rows.get(qid, {}).get(key) or []
@@ -46,6 +50,15 @@ class Refs:
 
     def countries(self, qid: str) -> list[str]:
         return list(self._links(qid, "p17"))
+
+    def phrases(self, qid: str, lang: str) -> list[tuple[str, ...]]:
+        """What the item is called in a language, each name as its folded words. A shared name counts in every language."""
+        key = (qid, lang)
+        if key not in self._phrases:
+            names = self._rows.get(qid, {}).get("names") or {}
+            found = (tuple(folded(name)) for code in (lang, "mul") for name in names.get(code, []))
+            self._phrases[key] = [phrase for phrase in dict.fromkeys(found) if phrase]
+        return self._phrases[key]
 
     def _reach(self, qid: str, depth: int) -> dict[str, int]:
         """Every class the item is or falls under, with the steps to it."""

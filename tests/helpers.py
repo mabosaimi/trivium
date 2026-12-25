@@ -63,7 +63,9 @@ def client(
 SOME, NONE = ("somevalue", ""), ("novalue", "")
 
 
-def facts(qid="Q9000000002", labels=None, aliases=None, deprecated=None, **claims) -> ThingFacts:
+def facts(
+    qid="Q9000000002", labels=None, aliases=None, deprecated=None, descriptions=None, **claims
+) -> ThingFacts:
     """A thing. `P31=["Q5"]` makes item claims of normal rank. SOME and NONE stand for an unknown value and none."""
     found: dict[str, list[tuple[str, str, str]]] = {}
     for rank, group in (("normal", claims), ("deprecated", deprecated or {})):
@@ -72,7 +74,7 @@ def facts(qid="Q9000000002", labels=None, aliases=None, deprecated=None, **claim
                 found.setdefault(prop, []).append(
                     (*(value if isinstance(value, tuple) else ("item", value)), rank)
                 )
-    return ThingFacts(qid, labels or {}, aliases or {}, found)
+    return ThingFacts(qid, labels or {}, aliases or {}, found, descriptions or {})
 
 
 # Real rows, read from Wikidata on 2026-12-24 and cut down to the links the tests use.
@@ -94,7 +96,38 @@ REF_ROWS = [
     {"qid": "Q2006045", "label": "business oligarch", "p279": ["Q911554", "Q66384772"]},
     {"qid": "Q911554", "label": "business magnate", "p279": ["Q131524", "Q43845"]},
     {"qid": "Q66384772", "label": "oligarch", "p279": ["Q1097498"]},
-    {"qid": "Q4002666", "label": "military physician", "p279": ["Q39631", "Q47064"]},
+    {
+        "qid": "Q4002666",
+        "label": "military physician",
+        "p279": ["Q39631", "Q47064"],
+        "names": {"en": ["military physician", "military doctor"]},
+    },
+    # What an occupation or a position is called: its label, aliases and the forms of the label, cut down.
+    {"qid": "Q39631", "label": "physician", "names": {"en": ["physician", "doctor"]}},
+    {"qid": "Q33999", "label": "actor", "names": {"en": ["actor", "actress"], "ar": ["ممثل", "ممثلة"]}},
+    {
+        "qid": "Q177220",
+        "label": "singer",
+        "p279": ["Q639669"],
+        "names": {"en": ["singer", "vocalist"], "ar": ["مغنٍّ", "مطرب", "مغنية"]},
+    },
+    {"qid": "Q639669", "label": "musician", "names": {"en": ["musician"], "ar": ["موسيقي"]}},
+    {"qid": "Q2252262", "label": "rapper", "p279": ["Q2643890"], "names": {"en": ["rapper", "rap artist"]}},
+    {"qid": "Q2643890", "label": "vocalist", "p279": ["Q639669", "Q177220"]},
+    {"qid": "Q82955", "label": "politician", "names": {"en": ["politician", "political figure"]}},
+    {"qid": "Q43845", "label": "businessperson", "names": {"en": ["businessperson", "businessman"]}},
+    {
+        "qid": "Q11696",
+        "label": "President of the United States",
+        "p31": ["Q30461"],
+        "names": {"en": ["President of the United States", "US President"]},
+    },
+    {"qid": "Q30461", "label": "president", "p279": ["Q82955"]},
+    {"qid": "Q1400381", "label": "Military Governor", "p279": ["Q132050"]},
+    {"qid": "Q36180", "label": "writer", "names": {"en": ["writer", "author"]}},
+    {"qid": "Q6625963", "label": "novelist", "p279": ["Q36180"], "names": {"en": ["novelist"]}},
+    {"qid": "Q28389", "label": "screenwriter", "names": {"en": ["screenwriter", "scenarist", "writer"]}},
+    {"qid": "Q4964182", "label": "philosopher", "names": {"en": ["philosopher"]}},
     {"qid": "Q12362622", "label": "philanthropist", "p279": ["Q4887411"]},
     {"qid": "Q4887411", "label": "benefactor", "p279": ["Q8359428"]},
     {"qid": "Q8359428", "label": "social activist", "p279": ["Q15253558"]},
@@ -223,6 +256,7 @@ def seed(
             "qid": qid,
             "labels": json.dumps(thing.labels, ensure_ascii=False),
             "aliases": json.dumps(thing.aliases, ensure_ascii=False),
+            "descriptions": json.dumps(thing.descriptions, ensure_ascii=False),
             **stamps,
         }
         for qid, thing in things.items()
@@ -248,7 +282,11 @@ def seed(
     ranks = {page["qid"]: page["qrank"] for page in pages if page["qrank"] is not None}
     state.write("qrank", [{"qid": qid, "qrank": rank} for qid, rank in ranks.items()], qrank.QRANK)
     state.write("qrank_meta", [{"fetched_on": TODAY, "total": qrank_total}], qrank.META)
-    state.write("refs", [{**row, "fetched_on": TODAY} for row in REF_ROWS], wikidata.REFS)
+    refs = [
+        {**row, "names": json.dumps(row.get("names", {}), ensure_ascii=False), "fetched_on": TODAY}
+        for row in REF_ROWS
+    ]
+    state.write("refs", refs, wikidata.REFS)
     return state
 
 
@@ -269,6 +307,9 @@ def _item_json(qid: str, thing: ThingFacts) -> dict:
         "aliases": {
             lang: [{"language": lang, "value": text} for text in group]
             for lang, group in thing.aliases.items()
+        },
+        "descriptions": {
+            lang: {"language": lang, "value": text} for lang, text in thing.descriptions.items()
         },
         "claims": {
             prop: [

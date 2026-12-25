@@ -33,7 +33,7 @@ DROPPED = {
     "detail": "VARCHAR",
 }
 # What kinds and regions are read from, and the date of death a rule about the living reads.
-READ = {"P31", "P106", "P17", "P27", "P495", "P118", "P570"}
+READ = {"P31", "P106", "P39", "P17", "P27", "P495", "P118", "P570"}
 # True for a page `p` that is an article with an item. A page the wiki does not know has no namespace.
 ARTICLE = "coalesce(p.ns = 0 and p.qid is not null, false)"
 
@@ -140,9 +140,9 @@ def thing_columns(languages: Sequence[str]) -> dict[str, str]:
 
 
 def _refs(state: State) -> Refs:
-    read = ["qid", "label", "p31", "p279", "p17", "iso2"]
+    read = ["qid", "label", "p31", "p279", "p17", "iso2", "names"]
     rows = state.con.execute(f"select {', '.join(read)} from {state.table('refs', REFS)}").fetchall()
-    return Refs(dict(zip(read, row, strict=True)) for row in rows)
+    return Refs({**dict(zip(read, row, strict=True)), "names": json.loads(row[-1] or "{}")} for row in rows)
 
 
 def _audience(state: State, profile: Profile, months: Sequence[str]) -> float:
@@ -202,7 +202,7 @@ def _items(state: State, properties: set[str], least: float) -> Iterator[tuple]:
                 and c.qid in (select qid from item)
             group by c.qid
         )
-        select i.qid, i.pages, e.qid is not null, e.labels, e.aliases, f.claims, q.qrank
+        select i.qid, i.pages, e.qid is not null, e.labels, e.aliases, e.descriptions, f.claims, q.qrank
         from item as i
         left join {entities} as e on e.qid = i.qid
         left join fact as f on f.qid = i.qid
@@ -226,7 +226,7 @@ def build_things(
     fame, home, languages = profile.fame, set(profile.audience.home), profile.audience.languages
 
     def judge(thing: ThingFacts, pages: list[dict], qrank: int | None) -> dict | Dropped:
-        sorted_as = classify(thing, kinds, internal, refs, profile.categories)
+        sorted_as = classify(thing, kinds, internal, refs, profile.categories, languages)
         if isinstance(sorted_as, Dropped):
             return sorted_as
         titles = {lang_of(page["wiki"]): page["title"] for page in reversed(pages)}
@@ -261,7 +261,7 @@ def build_things(
     dropped = _others(state, fame.min_mobile_share)
     found: list[tuple[dict, list[dict]]] = []
     items = _items(state, READ | rule_properties(rules), fame.min_mobile_share)
-    for qid, pages, stored, labels, aliases, claims, qrank in items:
+    for qid, pages, stored, labels, aliases, descriptions, claims, qrank in items:
         if not stored:
             dropped += rows(pages, qid, Dropped("no-item", qid))
             continue
@@ -270,7 +270,10 @@ def build_things(
             by_property.setdefault(claim["property"], []).append(
                 (claim["value_type"], claim["value"], claim["rank"])
             )
-        verdict = judge(ThingFacts(qid, json.loads(labels), json.loads(aliases), by_property), pages, qrank)
+        said = json.loads(descriptions or "{}")
+        verdict = judge(
+            ThingFacts(qid, json.loads(labels), json.loads(aliases), by_property, said), pages, qrank
+        )
         if isinstance(verdict, Dropped):
             dropped += rows(pages, qid, verdict)
         else:

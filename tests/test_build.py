@@ -310,6 +310,14 @@ def test_a_rule_about_the_living_is_told_who_has_died(tmp_path):
     assert rows(s, "things", "id, kind") == [("wd:Q12", "politician")]
 
 
+def test_a_person_is_sorted_by_description_and_by_position(tmp_path):
+    star = facts("Q21", P31=["Q5"], P106=["Q33999", "Q177220", "Q639669"], descriptions={"ar": "ممثلة مصرية"})
+    governor = facts("Q22", P31=["Q5"], P39=["Q1400381"])
+    s = seed(tmp_path, [page(21, [9, 9, 9], facts=star), page(22, [8, 8, 8], facts=governor)])
+    build(s, profile())
+    assert rows(s, "things", "id, kind") == [("wd:Q21", "actor"), ("wd:Q22", "politician")]
+
+
 def test_fame_runs_from_one_down(tmp_path):
     s = seed(tmp_path, [city(11, [10] * 3), city(12, [40] * 3), city(13, [20] * 3), city(14, [30] * 3)])
     build(s, profile())
