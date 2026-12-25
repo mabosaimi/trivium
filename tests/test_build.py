@@ -114,7 +114,8 @@ def test_every_reason_for_dropping(tmp_path):
         [
             page(11, [9, 9, 9], facts=facts("Q11", P17=["Q851"], **CITY)),
             page(12, [8, 8, 8], missing=True),
-            page(13, [8, 8, 8], ns=14),
+            # No article keeps its own reason, though programs read it.
+            page(13, [8, 8, 8], ns=14, mobile=0),
             page(14, [8, 8, 8], qid=None),
             page(15, [8, 8, 8], facts=facts("Q15", P31=["Q4167836"])),
             page(16, [8, 8, 8], facts=facts("Q16", P31=["Q1153767"])),

@@ -81,6 +81,7 @@ def test_minimums_count_the_pool_s_own_categories(tmp_path):
         {"property": "P106"},
         {"under": ["Q5"]},
         {"property": "P106", "under": ["Q5"], "present": True},
+        {"property": "P97", "present": True, "except": ["Q5"]},
         {"any": [{"living": True}], "all": [{"living": True}]},
         {"any": [{"living": True, "keywords": ["x"]}]},
         {},

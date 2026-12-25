@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 import yaml
-from helpers import NONE, REFS, SOME, facts
+from helpers import NONE, REF_ROWS, REFS, SOME, facts
 
 from trivium.profile import load_profile
 from trivium.things.facts import Refs, ThingFacts
@@ -105,6 +105,9 @@ def test_a_priority_row_gives_way_to_the_description():
     assert kind(person(*jobs), languages=EN) == Kept("politician", "politics")
     said = "businessman and political figure (born 1971)"
     assert kind(person(*jobs, said=said), languages=EN) == Kept("businessperson", "tech-business")
+    # Level with another row is not ahead of it.
+    level = person("Q82955", "Q33999", said="American actor and politician")
+    assert kind(level, languages=EN) == Kept("actor", "film-tv")
 
 
 def test_a_priority_row_that_covers_most_is_not_argued_with():
@@ -124,7 +127,21 @@ def test_positions_sort_only_a_person_no_occupation_does():
     # A general who governed a province stays a general.
     assert kind(person("Q47064", posts=["Q1400381"])) == Kept("military-leader", "history")
     assert kind(person(posts=["Q1400381"])) == Kept("politician", "politics")
+    # An occupation no row takes sorts nobody, so the position still does.
+    assert kind(person("Q3346582", posts=["Q1400381"])) == Kept("politician", "politics")
     assert kind(person(posts=["Q3346582"])) == Dropped("unmapped-kind", "UNHCR Goodwill Ambassador")
+
+
+def test_a_position_held_three_times_counts_once():
+    mufti = {"qid": "Q9000000201", "label": "Grand Mufti of somewhere", "p279": ["Q185992"]}
+    held = person(posts=["Q9000000201", "Q1400381", "Q1400381", "Q1400381"])
+    assert kind(held, refs=Refs([*REF_ROWS, mufti])) == Kept("religious-figure", "religion")
+
+
+def test_a_name_shared_by_every_language_is_read_in_each():
+    dj = {"qid": "Q9000000202", "label": "DJ", "p279": ["Q639669"], "names": {"mul": ["DJ"]}}
+    star = person("Q9000000202", "Q33999", "Q10800557", said="American DJ and actor")
+    assert kind(star, refs=Refs([*REF_ROWS, dj]), languages=EN) == Kept("singer", "music")
 
 
 def test_an_occupation_lends_its_own_name():
