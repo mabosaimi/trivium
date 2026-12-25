@@ -31,7 +31,7 @@ Without `--fixtures` the same command reads the live sources. A first real build
 - `TRIVIUM_DUMPS` (or `--dumps`) reads the page view files from a mirror of dumps.wikimedia.org. A month is stored only when its views come to within half a percent of the total Wikimedia publishes, wherever the file came from.
 - One state folder per profile. The state carries the release numbers, so two profiles in one folder share a count.
 - The review sheet beside the releases lists the most-read pages that were dropped, adult titles among them. It is for reading, not for publishing.
-- English has not been run live yet.
+- How much of a monthly file is read depends on the wiki: a year of Arabic Wikipedia is 0.7 GB of download, a year of English 25 GB.
 
 ## What a release holds
 
@@ -61,11 +61,12 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 
 ## Measured
 
-From the first real build, Arabic, December 2026 ([the review](docs/reviews/2026-12-things-ar.md)):
+From the first real builds, December 2026, each a trial of 2,000 candidate pages with 800 kept ([Arabic](docs/reviews/2026-12-things-ar.md), [English](docs/reviews/2026-12-things-en.md)):
 
-- Twelve months of Arabic Wikipedia page views: 736 MB read of about 48 GB, 39 minutes, every month equal to Wikimedia's own total.
-- 2,000 candidate pages to a things table: 26 minutes with no account. A rebuild after a rule change fetches nothing.
-- Of those pages' views, 47% are kept things, 21% fall below the cut of 800, 13% are kinds not mapped, 15% are not things at all, and 4% are screened out.
+- Twelve months of page views, of about 48 GB: 736 MB read for Arabic Wikipedia in 39 minutes, 24.7 GB for English in 91 minutes from a mirror. Every month equals Wikimedia's own total.
+- 2,000 candidate pages to a things table: 23 to 26 minutes with no account. A rebuild after a rule change fetches nothing.
+- Of the Arabic pages' views, 47% are kept things, 22% fall below the cut of 800, 12% are kinds not mapped, 15% are not things at all, and 4% are screened out.
+- Of the English pages' views, 35% are kept things, 22% fall below the cut, 5% are kinds not mapped, 36% are not things at all (the main page is 30%), 1% is read by programs, and 1% is screened out.
 
 ## Working on it
 

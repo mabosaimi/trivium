@@ -67,3 +67,30 @@ All twelve totals equal the ones Wikimedia publishes. 736 MB was read in 39 minu
 ## What a full build would cost
 
 By proportion, 60,000 candidates are about 13 hours at 8 requests a minute. The faster tier needs a contact address and has not been measured.
+
+## Since
+
+Rebuilt on 2026-12-25 from the same pages, with what the English build changed ([its review](2026-12-things-en.md)). The items were fetched again, for their descriptions.
+
+| | pages then | pages now | share of views now |
+|---|---|---|---|
+| kept | 800 | 800 | 46.9% |
+| below the cut | 735 | 759 | 22.0% |
+| kind not mapped | 276 | 248 | 12.2% |
+| internal page | 55 | 55 | 9.6% |
+| not an article | 63 | 63 | 5.1% |
+| excluded: adult | 56 | 51 | 2.7% |
+| excluded: search bait | 7 | 10 | 0.8% |
+| excluded: adult words | 6 | 7 | 0.4% |
+| excluded: erotica | 0 | 5 | 0.2% |
+| excluded: adult items | 1 | 1 | 0.0% |
+| page gone | 1 | 1 | 0.0% |
+
+The kept 800 by category: film-tv 224, politics 209, history 65, geography 63, religion 57, football 47, music 42, tech-business 35, arts 29, sport 12, science 8, anime-games 6, crime 2, celebrities 1.
+
+- **A person's kind is the one the description names first.** Of the 790 things kept both times, 66 changed kind, all of them people. 15 singers became actors. 14 caliphs and rulers moved from religion to politics, and ten commanders from politics to history. Six writers and poets left politics. Ibn Sina and Ibn Khaldun are scientists, and Osama bin Laden is a criminal. A few read worse: a guitarist is an actor, and a chief of Mecca a businessperson, as his description starts with "merchant".
+- **New kinds.** The Kaaba and a mosque are landmarks, three consorts are under politics, two songs and a region came in, and two architects are no longer painters.
+- **The sheet lists the kept things read most on phones.** Three films at its top, read through adult searches, joined `search-bait`. Two Arab productions at 97% and 98% stay: their titles catch such searches too, and they are known for themselves.
+- **No article fell under the floor.** The lowest share of views from phones among the articles is 56%, where the floor is 5%.
+
+Still wrong, beside the list above: couscous has no kind, as to Wikidata it is a class of dish and no instance of anything, and two hadith and history books have none, as "written work" is too wide a class to call a book. Of the first four caliphs two are under religion and two under politics.
