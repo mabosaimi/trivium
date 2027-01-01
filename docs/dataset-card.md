@@ -32,6 +32,8 @@ One folder for each audience, holding its newest release: the 20,000 best known 
 
 Every release is also kept under its number, never edited, as a GitHub release of the engine's repo: `reference-ar-0001` and on.
 
+The [explorer](https://mabosaimi.github.io/trivium/) shows both lists in a browser.
+
 ## Read it
 
 The ten best known to Arabic readers, with DuckDB:
