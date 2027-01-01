@@ -75,8 +75,8 @@ Rebuilt on 2026-12-25 from the same pages, with what the English build changed (
 | | pages then | pages now | share of views now |
 |---|---|---|---|
 | kept | 800 | 800 | 47.4% |
-| below the cut | 735 | 816 | 23.7% |
-| kind not mapped | 276 | 191 | 10.0% |
+| below the cut | 735 | 818 | 23.7% |
+| kind not mapped | 276 | 189 | 9.9% |
 | internal page | 55 | 51 | 9.5% |
 | not an article | 63 | 63 | 5.1% |
 | excluded: adult | 56 | 51 | 2.7% |
@@ -86,7 +86,7 @@ Rebuilt on 2026-12-25 from the same pages, with what the English build changed (
 | excluded: adult items | 1 | 1 | 0.0% |
 | page gone | 1 | 1 | 0.0% |
 
-The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, religion 59, football 49, music 42, tech-business 35, arts 31, science 8, sport 8, anime-games 5, crime 2, celebrities 1.
+The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, religion 59, football 52, music 42, tech-business 35, arts 31, science 8, anime-games 5, sport 5, crime 2, celebrities 1.
 
 - **A person's kind is the one the description names first.** Of the 790 things kept both times, 66 changed kind, all of them people. 15 singers became actors. 14 caliphs and rulers moved from religion to politics, and ten commanders from politics to history. Six writers and poets left politics. Ibn Sina and Ibn Khaldun are scientists, and Osama bin Laden is a criminal. A few read worse: a guitarist is an actor, and a chief of Mecca a businessperson, as his description starts with "merchant".
 - **New kinds.** The Kaaba and a mosque are landmarks, three consorts are under politics, two songs and a region came in, and two architects are no longer painters.
@@ -97,6 +97,7 @@ The kept 800 by category: film-tv 218, politics 205, history 71, geography 66, r
 - **Rows for what the full build showed missing.** 28 kinds: tribes, peoples, families, languages, flags, currencies, surahs, religious concepts, treaties, revolutions, legislatures, ideologies, broadcasters and more. 55 pages here got a kind, and 16 of them are among the 800: the families of two Saudi kings, the Assads and Saddam Hussein's family, Arabs, Druze, Quraysh and Amazigh, three tribes, Arabic and English, the Ballon d'Or, and Tom and Jerry. One reads oddly as a thing: "إنا لله وإنا إليه راجعون", the verse said at a death. Sahih al-Bukhari is a book, by a row held to the class "written work" itself: a few steps under it Wikidata keeps the QR code. A ruling on masturbation came in as a religious concept, and its word joined `adult-words`.
 - **What reading the full build changed** ([below](#the-full-build)). Hamza ibn Abd al-Muttalib was an athlete, as a hunter is one to Wikidata: the athlete row leaves hunters out, and he is a commander. The hajj is a religious concept, through "fard". Three pages that searches land on joined `search-bait`. They had sat below the cut here.
 - **What reading the full English build changed** ([its review](2026-12-things-en.md#the-full-build)). The Champions League, the Africa Cup of Nations and the AFC Champions League Elite went from sport to football: each is a "sports league" or a "recurring sporting event" to Wikidata too, and the nearer class had won.
+- **A season's league and weapons**, in January 2027 ([below](#the-full-build)). Eleven pages moved here. Six World Cups, the 2027 Asian Cup and two Africa Cups of Nations went from sport to football, the 2030 World Cup got a kind there, and the AK-47 is a weapon.
 
 Still wrong, beside the list above: couscous has no kind, as to Wikidata it is a class of dish and no instance of anything. Of the first four caliphs two are under religion and two under politics.
 
@@ -108,9 +109,9 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 
 | | pages as built | pages now | share of views now |
 |---|---|---|---|
-| kept | 20,000 | 20,000 | 60.3% |
-| kind not mapped | 16,496 | 12,887 | 16.1% |
-| below the cut | 19,647 | 23,378 | 13.4% |
+| kept | 20,000 | 20,000 | 60.4% |
+| kind not mapped | 16,496 | 12,469 | 15.7% |
+| below the cut | 19,647 | 23,796 | 13.7% |
 | internal page | 2,019 | 1,887 | 5.0% |
 | not an article | 1,371 | 1,371 | 3.0% |
 | excluded: adult | 222 | 222 | 1.4% |
@@ -120,7 +121,7 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 | page gone | 80 | 80 | 0.1% |
 | no item, read by programs, adult items | 13 | 13 | 0.0% |
 
-The kept 20,000 by category: film-tv 5,886, politics 3,095, geography 2,354, history 1,643, football 1,638, religion 1,249, arts 1,129, science 837, music 786, tech-business 740, sport 340, anime-games 125, food 63, crime 52, celebrities 36, cars 27. 10,456 are people. The least read has 400 views a month.
+The kept 20,000 by category: film-tv 5,861, politics 3,078, geography 2,348, football 1,708, history 1,632, religion 1,241, arts 1,123, science 831, music 779, tech-business 736, sport 260, anime-games 124, vehicles 87, food 63, crime 52, weapons 41, celebrities 36. 10,308 are people. The least read has 403 views a month.
 
 What it showed, and what changed:
 
@@ -130,10 +131,12 @@ What it showed, and what changed:
 - **Phones.** Half the kept things get 89% or more of their views from phones, and one in a hundred 96% or more. 45 get 97% or more. Most of those are harmless pages a search lands on, a Ukrainian band and a French film among them, and a few are real stars: Kareena Kapoor is at 98%. No share splits the two, so there is still no ceiling.
 - **A word inside a name draws searches too.** The keyword rule matches whole words. The kings of Wessex ("وسكس"), succinic acid ("السكسينيك"), a nude by Renoir and the Bourne films, whose name is "porn" in Arabic letters, are all read far more than they are known. Matching inside words would take Sussex and Saxony with them. So the three found among the 2,000 best known were listed by hand: the Bourne series, another film series named "X", and a hawk whose Arabic name holds the words "big black". The rest stay, real things ranked too high.
 - **What the English build of this size changed** ([its review](2026-12-things-en.md#the-full-build)). 81 pages moved here. 41 went from sport to football, the Champions League and its seasons most of them. 20 air crashes and accidents got a kind, Saudia Flight 163 and the Bhopal disaster among them. Eight unions are no longer international organizations: the unification of Yemen, the union of the Emirates, a United Arab Republic that was only planned. Nissan, Mazda and Jetour are car makers and no brands. Two deaths and a suicide are no disasters. And a companion of the Prophet went from religion to history: he had been a religious figure as a scribe, which is a cleric to Wikidata, and is a commander now.
+- **What January 2027 changed** ([the English review](2026-12-things-en.md#the-full-build)). 416 pages got a kind under the new `vehicles` and `weapons`: 179 aircraft, 174 weapons, 32 ships and 31 military vehicles, the F-35, the AK-47 and the M1 Abrams first among them. 102 things of those kinds are among the 20,000. A season goes by its league: 250 pages went from sport to football, World Cups, Asian Cups, Africa Cups of Nations and seasons of the Saudi, Egyptian, Spanish and English leagues, and the 2030 and 2034 World Cups got a kind. The kind `singer` is `musician`.
 
 Still wrong at this size, beside the lists above:
 
-- 4,561 pages with no kind have no class at all on Wikidata, 5.6% of the views. Next come aircraft, letters of the alphabet, signs of the zodiac, anatomy, and people whose occupations have no row: 88 journalists, 78 civil servants, 69 diplomats, 40 judges.
+- 4,561 pages with no kind name no class and no occupation on Wikidata, 5.6% of the views. 1,916 of them are people, 2.5% of the views: relatives of kings and figures of early Islam mostly. Next come letters of the alphabet, signs of the zodiac, anatomy, and people whose occupations have no row: 88 journalists, 78 civil servants, 69 diplomats, 40 judges.
+- Two ferries are ships under pages about their sinking: the item is the ship, the page its accident. Dhu al-Fiqar is a weapon.
 - Thin occupations sort people oddly. A princess who played field hockey is an athlete, and so is a knight and poet of early Islam, as an equestrian. A cleric and two companions of the Prophet are scientists. Jeffrey Epstein is a businessperson.
 - Five kept names start with "قائمة", list. One is a dynasty by its facts under a page titled as a list: "قائمة السلالة العثمانية", the 123rd best known. The other four are lists that Wikidata files as what they list: a book, a mountain, a region and a planned community.
 - English is a home thing. A language takes its countries from Wikidata, which lists several Arab ones for English.

@@ -83,7 +83,9 @@ The page views are 25 GB to download, 91 minutes from a mirror. The reader's 3.5
 
 **What the full build changed** ([below](#the-full-build)). Four pages moved here. The Challenger disaster got a kind, and the Champions League and two of its seasons went from sport to football.
 
-Rebuilt with all of the above: 800 kept (34.8% of views), 993 below the cut, 99 with no kind (4.1%), 65 internal.
+**Vehicles, a season's league and an allowance**, in January 2027 ([below](#the-full-build)). Six pages moved here. The 2026 World Cup and two Premier League seasons went from sport to football, the 2030 World Cup got a kind there, the F-35 is an aircraft, and XXXTentacion is back: `adult-words` had taken him for an alias.
+
+Rebuilt with all of the above: 800 kept (34.8% of views), 996 below the cut, 97 with no kind (4.0%), 65 internal.
 
 ## The full build
 
@@ -93,19 +95,19 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 
 | | pages as built | pages now | share of views now |
 |---|---|---|---|
-| kept | 20,000 | 20,000 | 53.4% |
-| below the cut | 27,026 | 27,136 | 21.6% |
-| kind not mapped | 10,352 | 10,229 | 12.0% |
+| kept | 20,000 | 20,000 | 53.6% |
+| below the cut | 27,026 | 28,020 | 22.4% |
 | internal page | 2,212 | 2,212 | 11.2% |
+| kind not mapped | 10,352 | 9,351 | 11.0% |
 | not an article | 161 | 161 | 0.9% |
 | excluded: adult | 194 | 193 | 0.4% |
-| excluded: adult words | 18 | 23 | 0.2% |
+| excluded: adult words | 18 | 17 | 0.2% |
 | read by programs | 28 | 28 | 0.2% |
 | excluded: read by programs, named | 2 | 2 | 0.1% |
 | excluded: search bait | 0 | 9 | 0.0% |
 | page gone, no item, adult items | 7 | 7 | 0.0% |
 
-The kept 20,000 by category: film-tv 8,717, music 1,992, politics 1,489, sport 1,419, geography 1,263, science 917, tech-business 907, arts 832, history 729, football 697, anime-games 246, crime 226, religion 208, celebrities 207, cars 101, food 50. 10,478 are people. The least read has 26,202 views a month.
+The kept 20,000 by category: film-tv 8,618, music 1,957, politics 1,467, sport 1,350, geography 1,249, science 899, tech-business 891, arts 821, football 734, history 720, vehicles 293, anime-games 238, crime 226, religion 207, celebrities 206, weapons 76, food 48. 10,325 are people. The least read has 26,372 views a month.
 
 What it showed, and what changed:
 
@@ -121,12 +123,18 @@ What it showed, and what changed:
 - **The unification of Germany was an international organization**, as a "political union". The row leaves that class out. Four pages lost it: the Italian unification, the two German ones, and French Indochina, which has no kind now.
 - **A row for "historical period" was tried and taken back.** It gave 86 pages a kind, the Middle Ages and the Industrial Revolution among them. But the class sits directly on the two world wars and the Cold War, nearer than "war", and it took them, six Chinese dynasties and eight art movements.
 
+Changed in January 2027, on the same state:
+
+- **Aircraft and military hardware had no kind**, and no category to put them in. `cars` is `vehicles` now, with rows for aircraft, ships and military vehicles, and `weapons` is a category beside it. 866 pages got a kind: 350 aircraft, 319 weapons, 138 ships and 59 military vehicles, the F-35, the AK-47 and the USS Gerald R. Ford among them. Thirteen more became ships: HMS Victory and six other museum ships had been landmarks, five cruise ships companies. 269 things of the four kinds are among the 20,000. The class "weapon" holds the Infinity Stones, Excalibur and Mjölnir, so the row leaves out the weapons of fiction, legend and myth.
+- **A season goes by its league.** To Wikidata a season of the Premier League is a "sports season" and nothing of football, and the 2026 World Cup was under sport. What a thing is a season of now makes its kind finer: 123 pages went from sport to football, and the 2030 and 2034 World Cups got a kind. Ten more got one as sports competitions, nine NHL entry drafts among them. Taken as it stands the league made a sport of three MotoGP seasons, as MotoGP is a sports discipline too, and a television series of three WrestleManias. So it only refines: its row must be a finer kind of the thing's own.
+- **Every musician was a `singer`.** The row takes composers and producers too, and Mozart was one. The kind is `musician` now. A row for singers apart from the other musicians was measured and taken back: 1,351 people moved, Lionel Richie and Phil Collins were no singers by it, and 44 singers became actors or something else, their count split in two.
+- **Three x's.** `adult-words` took 23 pages, six of them for a numeral or an alias: XXXTentacion, the 2012 Olympics as the "Games of the XXX Olympiad", Super Bowl XXX, WrestleMania XXX, an army corps and trisomy X. A rule can now name the items it lets through, and the release check lets those hold the word. A thing let through is published with every accepted spelling, so a film whose only match is a stray alias "Xxx" stays out.
+
 Still wrong at this size, beside the lists above:
 
-- 1,972 pages with no kind have no class at all on Wikidata, 2.1% of the views. Next comes military hardware: aircraft, firearms, ships, tanks and missiles, about 670 pages and 0.8% of the views, with no category to put them in. Then 218 seasons of television series, academic disciplines, offices, and people whose occupations have no row: 38 journalists, 36 lawyers, 23 socialites. 191 people have no occupation at all, criminals and relatives of the famous mostly.
-- 51 football seasons are under sport, the 2026 World Cup first among them. To Wikidata each is a "sports season" and nothing more, and what it is a season of is not read.
+- 1,972 pages with no kind name no class and no occupation on Wikidata, 2.1% of the views. 188 of them are people, criminals and relatives of the famous mostly. Next come 218 seasons of television series, then academic disciplines, offices, and people whose occupations have no row: 38 journalists, 36 lawyers, 23 socialites. No row was added for these: a season repeats its series, and each of the others is under a tenth of a percent of the views.
+- Nine NHL entry drafts are sports competitions, as seasons of the league. The Flying Dutchman is a ship, and the Holy Lance and Aegis are weapons.
 - Wikidata's facts sort some people oddly. Seth Rollins, a wrestler, is a chef: it is his only occupation there. A serial killer is a painter, Jack Ruby a businessperson, Prince Harry an athlete for his polo, and Ruth Ellis, the last woman hanged in Britain, a model.
-- Every musician is a `singer`: the row takes composers and producers too, and Mozart is one.
 - Bitcoin is a currency, and so under geography. The Titanic is a landmark, as a shipwreck. An apple is a dish.
 - Anna's Archive is second on the list, above YouTube, and Z-Library 43rd. Views measure reading, and a page can be read far more than its thing is known.
 - Film and television are 44% of the kept things and half of the 2,000 best known.
