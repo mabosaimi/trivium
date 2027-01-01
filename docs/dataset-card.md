@@ -75,6 +75,8 @@ A person has one kind: what they are known for. Most have several occupations on
 
 A thing has a name only in its profile's languages. A name is never borrowed from another language.
 
+A name is not unique. A few hundred in each list are shared: a film and the book behind it, or the interior ministries of several countries. `kind` and `regions` tell them apart.
+
 ## Fame
 
 `raw = log10(1 + views) + w_affinity × affinity + w_home × home`
