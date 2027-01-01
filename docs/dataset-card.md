@@ -32,6 +32,17 @@ One folder for each audience, holding its newest release: the 20,000 best known 
 
 Every release is also kept under its number, never edited, as a GitHub release of the engine's repo: `reference-ar-0001` and on.
 
+## Read it
+
+The ten best known to Arabic readers, with DuckDB:
+
+```sql
+select names.ar.name, kind, fame
+from 'hf://datasets/mabosaimi/trivium/reference-ar/latest/things.parquet'
+order by fame desc
+limit 10;
+```
+
 ## Files
 
 | File | Holds |

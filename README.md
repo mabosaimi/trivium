@@ -14,7 +14,7 @@ Each layer is published and usable alone.
 
 ## Try it in ten seconds
 
-A small frozen sample of every source is checked in, so the whole pipeline runs with no network:
+A small frozen sample of every source is checked in, so the whole pipeline runs with no network. It needs [uv](https://docs.astral.sh/uv/), which brings the Python and the packages:
 
 ```
 uv run trivium run --profile fixtures/profile-ar.yaml --state state --out out --fixtures fixtures --now 2026-12-24
@@ -49,7 +49,7 @@ release-0001/
   changes.json             IDs added, changed and removed since the last release
 ```
 
-The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/).
+The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/). [examples/quiz-cli/](examples/quiz-cli/) reads a release with Python's standard library alone.
 
 ## The reference run
 
