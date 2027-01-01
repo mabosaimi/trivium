@@ -5,9 +5,6 @@ audience:
   home: [SA, AE, KW, QA, BH, OM]
 categories: [geography, football, music, film-tv, tech-business, science]
 exclude: [adult, adult-words]
-exclusions:
-  adult-words:
-    keywords: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx]
 fame: { months: 3 }
 things: { keep: 12, candidates: 40 }
 pools:

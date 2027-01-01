@@ -168,7 +168,7 @@ ai: { enabled: false }
 
 ## 6. Things: audience and fame
 
-This section is the first layer. It needs no language pack: names come from the wiki's own titles and from Wikidata's labels, and screening works on kinds of thing, not on words. So it can be built for any language that has a Wikipedia.
+This section is the first layer. It needs no language pack: names come from the wiki's own titles and from Wikidata's labels, and screening works on kinds of thing. The one built-in rule made of words, `adult-words`, is there for the languages the engine has a list for, Arabic and English so far. So the layer can be built for any language that has a Wikipedia.
 
 **Fame** answers one question: will this group have heard of it? Per thing, it combines:
 
@@ -188,7 +188,7 @@ The two weights are the profile's. A wiki read almost only by its audience alrea
 
 **Screening.** Raw popularity is not a list of good subjects. The most-read Arabic Wikipedia articles in November 2026 were heavy with adult topics, a school portal, and people in that month's news. A thing is used only if:
 - its kind maps to one of the profile's categories (below);
-- no exclusion rule in the profile matches it (rules name kinds, topics, keywords or single items. One that names classes can except some of them, and any rule can name items it lets through: a word takes a Super Bowl numbered XXX too. A keyword is looked for, as whole words, in the thing's names, its labels and the titles of its pages. In another accepted spelling it takes that spelling and leaves the thing: the London Olympics are also the Games of the XXX Olympiad. The built-in profiles exclude adult content);
+- no exclusion rule in the profile matches it (rules name kinds, topics, keywords or single items. Keywords can be listed by language, and a profile then gets the lists of its languages. One that names classes can except some of them, and any rule can name items it lets through: a word takes a Super Bowl numbered XXX too. A keyword is looked for, as whole words, in the thing's names, its labels and the titles of its pages. In another accepted spelling it takes that spelling and leaves the thing: the London Olympics are also the Games of the XXX Olympiad. The built-in profiles exclude adult content);
 - it has a name in the language being built. The engine does not fall back to another language's name.
 
 **Building the candidate set.**

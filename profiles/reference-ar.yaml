@@ -6,8 +6,6 @@ audience:
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, vehicles, weapons, science, arts, food, crime]
 exclude: [adult, erotica, adult-words, adult-items, search-bait]
 exclusions:
-  adult-words:
-    keywords: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx, النيك, استمناء, الاستمناء]
   # Adult, with nothing in the facts a rule reads to say so: a television channel, a company whose sites
   # are adult, a book on sex that only its main subject names, and two old manuals filed as literary works.
   adult-items:

@@ -117,6 +117,31 @@ def test_a_keyword_with_no_word_in_it_matches_nothing():
     assert not matches(Condition(keywords=["", "--"]), facts(), ["a - b", ""], REFS)
 
 
+def speaking(tmp_path, languages, rule):
+    audience = {**AR.audience.model_dump(), "languages": languages}
+    return custom(tmp_path, audience=audience, exclude=["words"], exclusions={"words": rule})
+
+
+def test_keywords_by_language_are_those_of_the_profiles_languages(tmp_path):
+    rule = {"keywords": {"ar": ["سكس"], "en": ["porno"]}}
+    arabic, both = speaking(tmp_path, ["ar"], rule), speaking(tmp_path, ["ar", "en"], rule)
+    assert out(facts(), "سكس", profile=arabic) == "words" and out(facts(), "Porno", profile=arabic) is None
+    assert out(facts(), "Porno", profile=both) == "words"
+
+
+def test_keywords_by_language_need_a_list_for_each_language(tmp_path):
+    # Without one the names in that language would go unread, and nothing would say so.
+    nested = {"any": [{"keywords": {"ar": ["سكس"]}}]}
+    with pytest.raises(ValueError, match="words.*fr"):
+        load_rules(speaking(tmp_path, ["ar", "fr"], nested))
+
+
+def test_keywords_by_language_are_not_matched_as_they_stand():
+    # The language codes would be taken for the keywords.
+    with pytest.raises(TypeError):
+        matches(Condition(keywords={"ar": ["سكس"]}), facts(), ["ar"], REFS)
+
+
 def test_a_living_office_holder():
     assert matches(OFFICIALS, facts(P31=["Q5"], P106=["Q43845"], P39=["Q1476165"]), [], REFS)
 

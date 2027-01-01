@@ -58,7 +58,8 @@ class Condition(Model):
     except_: list[str] | None = Field(None, alias="except")
     present: bool | None = None
     living: bool | None = None
-    keywords: list[str] | None = None
+    # As one list, or a list for each language: a profile then gets those of its languages.
+    keywords: list[str] | dict[str, list[str]] | None = None
     items: list[str] | None = None
     # The share of the thing's views that came from phones is this or more.
     min_mobile_share: float | None = Field(None, ge=0, le=1)

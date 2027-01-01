@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from importlib import resources
 
@@ -24,6 +24,20 @@ def words(text: str) -> set[str]:
     return set(folded(text))
 
 
+def _spoken(cond: Condition, languages: Sequence[str], rule: str) -> Condition:
+    """The condition with its keywords by language cut down to one list, those of these languages."""
+    changed: dict = {}
+    if isinstance(cond.keywords, dict):
+        # Without a list the names in that language would go unread, and nothing would say so.
+        if missing := [lang for lang in languages if lang not in cond.keywords]:
+            raise ValueError(f"exclusion rule {rule} has no keywords for: {', '.join(missing)}")
+        changed["keywords"] = list(dict.fromkeys(word for lang in languages for word in cond.keywords[lang]))
+    for group in ("any", "all"):
+        if (parts := getattr(cond, group)) is not None:
+            changed[group] = [_spoken(part, languages, rule) for part in parts]
+    return cond.model_copy(update=changed)
+
+
 def load_rules(profile: Profile) -> dict[str, Condition]:
     """The rules the profile excludes by, in its order. A rule of its own replaces a built-in one of that name."""
     text = resources.files("trivium").joinpath("data", "exclusions.yaml").read_text(encoding="utf-8")
@@ -32,7 +46,14 @@ def load_rules(profile: Profile) -> dict[str, Condition]:
     unknown = [name for name in profile.exclude if name not in known]
     if unknown:
         raise ValueError(f"no exclusion rule named: {', '.join(unknown)}")
-    return {name: known[name] for name in profile.exclude}
+    return {name: _spoken(known[name], profile.audience.languages, name) for name in profile.exclude}
+
+
+def _listed(cond: Condition) -> list[str]:
+    if isinstance(cond.keywords, dict):
+        # The language codes would be taken for the keywords.
+        raise TypeError("keywords by language are cut down to a profile's languages by load_rules")
+    return cond.keywords or []
 
 
 def _properties(cond: Condition) -> set[str]:
@@ -47,7 +68,7 @@ def rule_properties(rules: dict[str, Condition]) -> set[str]:
 
 def _alone(cond: Condition, allowed: frozenset[str] = frozenset()) -> Iterator[tuple[str, frozenset[str]]]:
     allowed |= frozenset(cond.allow or [])
-    yield from ((keyword, allowed) for keyword in cond.keywords or [])
+    yield from ((keyword, allowed) for keyword in _listed(cond))
     for part in cond.any or []:
         yield from _alone(part, allowed)
 
@@ -77,7 +98,7 @@ def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Ref
         return signals.home == cond.home
     if cond.keywords is not None:
         # A keyword with no word in it would be part of every text.
-        wanted = [found for keyword in cond.keywords if (found := words(keyword))]
+        wanted = [found for keyword in _listed(cond) if (found := words(keyword))]
         return any(keyword <= text for keyword in wanted for text in seen)
     if cond.items is not None:
         return thing.qid in cond.items

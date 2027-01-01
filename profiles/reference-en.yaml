@@ -6,13 +6,8 @@ audience:
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, vehicles, weapons, science, arts, food, crime]
 exclude: [adult, adult-words, adult-items, search-bait, automated-items]
 exclusions:
-  # Read for another reason than the thing: an adult search lands on a film series and a beer of that name.
-  adult-words:
-    keywords: [xxx, xxxx, porno]
-    # Named or numbered with three x's and read for themselves: a rapper, the London Olympics, a Super Bowl,
-    # a WrestleMania, an army corps and a syndrome.
-    allow: [Q28561969, Q8577, Q1065229, Q4879177, Q8042640, Q510912]
-  # The same where no word would do: "sex" takes Sex and the City and the Sex Pistols too. An extension to the
+  # Read for another reason than the thing, where no word would do: "sex" takes Sex and the City and the
+  # Sex Pistols too. An extension to the
   # X Window System, four songs, an album and three films, each read 95% or more on phones, found on the
   # sheet of the full build in 2026-12.
   search-bait:
