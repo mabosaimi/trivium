@@ -51,6 +51,11 @@ def test_adult_by_what_it_is():
     assert out(facts(P31=["Q185529"])) == "adult"
 
 
+def test_adult_by_industry():
+    # A company whose other facts say only "business".
+    assert out(facts(P31=["Q4830453"], P452=["Q4373046"])) == "adult"
+
+
 def test_an_actor_is_not_adult():
     assert out(facts(P31=["Q5"], P106=["Q10800557"])) is None
 
@@ -192,7 +197,7 @@ def test_all_needs_every_part_and_any_needs_one():
 
 def test_rule_properties_lists_what_rules_read():
     assert rule_properties({"o": OFFICIALS}) == {"P106", "P39", "P97", "P53"}
-    assert rule_properties(load_rules(AR)) == {"P106", "P136", "P31"}
+    assert rule_properties(load_rules(AR)) == {"P106", "P136", "P31", "P452"}
 
 
 def test_the_first_matching_rule_is_named(tmp_path):

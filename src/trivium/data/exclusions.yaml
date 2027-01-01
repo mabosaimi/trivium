@@ -1,5 +1,5 @@
 # Built-in exclusion rules. A profile switches one on by naming it under `exclude`.
-# Every ID was checked against its English label on 2026-12-24.
+# Every ID was checked against its English label on 2026-12-24, the industry on 2027-01-01.
 adult:
   any:
     - { property: P106, under: [Q852857, Q488111, Q1027930], except: [Q3286043] }
@@ -9,6 +9,8 @@ adult:
         # pornography, pornographic film, hentai
     - { property: P31,  under: [Q291, Q185529, Q11074464, Q608] }
         # pornography, pornographic film, pornography website, human sexual behavior
+    - { property: P452, under: [Q4373046] }
+        # pornography industry: what says so of a company or a site whose other facts say "business"
 # Softer than `adult`: one such claim sits on many a film star's item.
 erotica:
   any:
