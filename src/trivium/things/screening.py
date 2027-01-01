@@ -70,7 +70,7 @@ def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Ref
         return thing.is_human and thing.has("P570") != cond.living
     if cond.present is not None:
         return thing.has(cond.property) == cond.present
-    return any(refs.under(value, cond.under, apart=cond.except_) for value in thing.values(cond.property))
+    return any(refs.under(value, cond.under, apart=cond.except_) for value in thing.every(cond.property))
 
 
 def matches(cond: Condition, thing: ThingFacts, texts: Iterable[str], refs: Refs) -> bool:

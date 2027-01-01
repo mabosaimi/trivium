@@ -64,11 +64,11 @@ SOME, NONE = ("somevalue", ""), ("novalue", "")
 
 
 def facts(
-    qid="Q9000000002", labels=None, aliases=None, deprecated=None, descriptions=None, **claims
+    qid="Q9000000002", labels=None, aliases=None, deprecated=None, descriptions=None, preferred=None, **claims
 ) -> ThingFacts:
     """A thing. `P31=["Q5"]` makes item claims of normal rank. SOME and NONE stand for an unknown value and none."""
     found: dict[str, list[tuple[str, str, str]]] = {}
-    for rank, group in (("normal", claims), ("deprecated", deprecated or {})):
+    for rank, group in (("normal", claims), ("preferred", preferred or {}), ("deprecated", deprecated or {})):
         for prop, values in group.items():
             for value in values:
                 found.setdefault(prop, []).append(

@@ -74,6 +74,11 @@ def test_a_deprecated_value_excludes_nothing():
     assert out(facts(P31=["Q5"], P106=["Q33999"], deprecated={"P106": ["Q488111"]})) is None
 
 
+def test_a_rule_reads_the_claims_under_the_preferred_one_too():
+    # The rank says which job is the main one. The other was still held.
+    assert out(facts(P31=["Q5"], P106=["Q488111"], preferred={"P106": ["Q33999"]})) == "adult"
+
+
 def test_keyword_is_a_whole_word():
     assert out(facts(), "كلب", "كلب (جنس)") == "adult-words"
     assert out(facts(), "سكس بستلس") == "adult-words"

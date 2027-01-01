@@ -24,6 +24,11 @@ class ThingFacts:
         best = best or [claim for claim in claims if claim[2] == "normal"]
         return [value for value_type, value, _ in best if value_type == "item"]
 
+    def every(self, prop: str) -> list[str]:
+        """The item values of every claim that is not deprecated: the rank picks the main one, the others still hold."""
+        claims = self.claims.get(prop, [])
+        return [value for value_type, value, rank in claims if value_type == "item" and rank != "deprecated"]
+
     def has(self, prop: str) -> bool:
         """True when a claim that is not deprecated gives a value, known or unknown."""
         claims = self.claims.get(prop, [])
