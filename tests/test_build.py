@@ -280,16 +280,9 @@ def test_the_dump_title_is_screened_too(tmp_path):
     assert reasons(s) == {11: "excluded:adult-words"}
 
 
-@pytest.mark.parametrize(
-    "spelled",
-    [
-        {"labels": {"ar": "مدينة سكس"}},
-        {"aliases": {"ar": ["سكس"]}},
-        {"labels": {"en": "XXX City"}},
-    ],
-)
-def test_every_name_and_accepted_spelling_is_screened(tmp_path, spelled):
-    s = seed(tmp_path, [page(11, [9, 9, 9], title="مدينة", facts=facts("Q11", **spelled, **CITY))])
+@pytest.mark.parametrize("labels", [{"ar": "مدينة سكس"}, {"en": "XXX City"}])
+def test_every_name_and_label_is_screened(tmp_path, labels):
+    s = seed(tmp_path, [page(11, [9, 9, 9], title="مدينة", facts=facts("Q11", labels=labels, **CITY))])
     build(s, profile(languages=["ar", "en"]))
     assert reasons(s) == {11: "excluded:adult-words"}
 
@@ -397,6 +390,20 @@ def test_between_two_middle_months_both_are_judged(tmp_path):
 def test_the_least_share_from_phones_comes_from_the_profile(tmp_path):
     s = seed(tmp_path, [city(11, [1000, 1000, 1000], mobile=0.02)])
     assert build(s, profile(fame={"min_mobile_share": 0.01})) == {"kept": 1}
+
+
+def test_a_word_in_another_spelling_takes_the_spelling_and_not_the_thing(tmp_path):
+    games = facts("Q11", aliases={"ar": ["دورة XXX", "لندن 2012"]}, **CITY)
+    s = seed(
+        tmp_path,
+        [
+            page(11, [9, 9, 9], title="أولمبياد لندن", facts=games),
+            page(12, [8, 8, 8], title="سوبر بول XXX", facts=facts("Q12", **CITY)),
+        ],
+    )
+    build(s, profile(exclude=["adult-words"]))
+    assert reasons(s) == {12: "excluded:adult-words"}
+    assert rows(s, "things", "names.ar.accept") == [(["لندن 2012"],)]
 
 
 def test_a_rule_on_the_share_from_phones_spares_what_is_home(tmp_path):

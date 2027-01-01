@@ -12,7 +12,7 @@ from trivium.things.facts import Refs, ThingFacts
 from trivium.things.fame import affinity, median_views, raw_fame
 from trivium.things.kinds import PART_OF, SEASON_OF, Dropped, classify, load_kinds
 from trivium.things.names import name_in
-from trivium.things.screening import Signals, excluded_by, load_rules, rule_properties
+from trivium.things.screening import Signals, excluded_by, keywords, load_rules, rule_properties, words
 
 CANDIDATES = {
     "wiki": "VARCHAR",
@@ -227,6 +227,7 @@ def sort_things(
     audience = _audience(state, profile, months)
     (world,) = state.con.execute(f"select max(total) from {state.table('qrank_meta', META)}").fetchone()
     fame, home, languages = profile.fame, set(profile.audience.home), profile.audience.languages
+    banned = [(found, allowed) for keyword, allowed in keywords(rules).items() if (found := words(keyword))]
 
     def judge(thing: ThingFacts, pages: list[dict], qrank: int | None) -> dict | Dropped:
         sorted_as = classify(thing, kinds, internal, refs, profile.categories, languages)
@@ -236,8 +237,17 @@ def sort_things(
         names = {lang: name_in(thing, lang, titles.get(lang)) for lang in languages}
         if not any(names.values()):
             return Dropped("no-name")
-        texts = [text for name in names.values() if name for text in (name["name"], *name["accept"])]
+        # A banned word in a name, a label or a title takes the thing. In another spelling it takes only
+        # that spelling: the London Olympics are also the "Games of the XXX Olympiad".
+        texts = [name["name"] for name in names.values() if name]
+        texts += [label for lang in languages if (label := thing.labels.get(lang))]
         texts += [page[title] for page in pages for title in ("title", "dump_title")]
+        for name in filter(None, names.values()):
+            name["accept"] = [
+                spelling
+                for spelling in name["accept"]
+                if not any(word <= words(spelling) and thing.qid not in allowed for word, allowed in banned)
+            ]
         where = regions(thing, refs)
         at_home = any(code in home for code in where)
         # Over all of its pages, each weighing what it is read.
