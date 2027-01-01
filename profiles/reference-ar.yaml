@@ -3,7 +3,7 @@ audience:
   languages: [ar]
   wikis: [ar.wikipedia]
   home: [DZ, BH, KM, DJ, EG, IQ, JO, KW, LB, LY, MR, MA, OM, PS, QA, SA, SO, SD, SY, TN, AE, YE]
-categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, cars, science, arts, food, crime]
+categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, vehicles, weapons, science, arts, food, crime]
 exclude: [adult, erotica, adult-words, adult-items, search-bait]
 exclusions:
   adult-words:

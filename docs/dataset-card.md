@@ -58,9 +58,9 @@ The pool `names` holds the 2,000 best known, each with its fame as the weight to
 | `fame_parts` | What the ranking was made from: `views`, `affinity`, `home` and `raw`. |
 | `names` | For each language, the `name` and the other spellings to `accept`. |
 
-The categories are `geography`, `history`, `politics`, `religion`, `sport`, `football`, `film-tv`, `music`, `celebrities`, `anime-games`, `tech-business`, `cars`, `science`, `arts`, `food` and `crime`. An app takes the ones it wants.
+The categories are `geography`, `history`, `politics`, `religion`, `sport`, `football`, `film-tv`, `music`, `celebrities`, `anime-games`, `tech-business`, `vehicles`, `weapons`, `science`, `arts`, `food` and `crime`. An app takes the ones it wants.
 
-A person has one kind: what they are known for. Most have several occupations on Wikidata, and the one its description of them names first decides, so a singer who also acts is a `singer`.
+A person has one kind: what they are known for. Most have several occupations on Wikidata, and the one its description of them names first decides, so a singer who also acts is a `musician`.
 
 A thing has a name only in its profile's languages. A name is never borrowed from another language.
 

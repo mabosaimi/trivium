@@ -65,14 +65,14 @@ def test_a_changed_profile_shows_what_moved_and_the_state_is_left_as_it_was(stat
     before.write_text("\n".join(sorting(state)) + "\n", encoding="utf-8")
     settings = yaml.safe_load(PROFILE.read_text(encoding="utf-8"))
     changed = tmp_path / "profile.yaml"
-    settings |= {"mapping": {"singer": "film-tv"}, "categories": [*settings["categories"], "politics"]}
+    settings |= {"mapping": {"musician": "film-tv"}, "categories": [*settings["categories"], "politics"]}
     changed.write_text(yaml.safe_dump(settings, allow_unicode=True), encoding="utf-8")
     assert sorting(state, "--since", str(before), profile=changed) == [
-        "       8,600  تايلور سويفت: singer (music) -> singer (film-tv)",
-        "       8,100  محمد عبده: singer (music) -> singer (film-tv)",
+        "       8,600  تايلور سويفت: musician (music) -> musician (film-tv)",
+        "       8,100  محمد عبده: musician (music) -> musician (film-tv)",
         "         400  عبد الرحمن السيد: category-not-listed [politics] -> politician (politics)",
         "3 moved",
-        "     2  singer (music) -> singer (film-tv)",
+        "     2  musician (music) -> musician (film-tv)",
         # A move is counted without the detail of why a thing was dropped, or each would be a move of its own.
         "     1  category-not-listed -> politician (politics)",
     ]

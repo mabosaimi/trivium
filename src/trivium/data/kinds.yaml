@@ -8,7 +8,7 @@
 # A row's `except` names classes that take a value back out of it, where they are nearer to the value than the row.
 # A row's `steps` says how far up "subclass of" it reaches, four when not given. With 0 it takes only what names one
 # of its own classes or occupations.
-# Every ID was checked against its English label on 2026-12-25.
+# Every ID was checked against its English label on 2026-12-25, the vehicle and weapon rows on 2027-01-01.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
   # Wikimedia category, disambiguation page, list article, project page, internal item, portal
 people:
@@ -23,7 +23,7 @@ people:
   # A hunter is an athlete to Wikidata, which made one of an uncle of the Prophet.
   - { kind: athlete,          category: sport,         occupations: [Q2066131, Q378622], except: [Q1714828], group: count } # athlete, racing driver
   - { kind: coach,            category: sport,         occupations: [Q41583], group: count }
-  - { kind: singer,           category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
+  - { kind: musician,         category: music,         occupations: [Q177220, Q639669, Q36834, Q183945], group: count } # singer, musician, composer, record producer
   - { kind: actor,            category: film-tv,       occupations: [Q33999], group: count }
   - { kind: director,         category: film-tv,       occupations: [Q2526255, Q3455803, Q1414443], group: count } # film director, director, filmmaker
   # Ahead of businessperson: Wikidata files the producer under entrepreneur.
@@ -145,8 +145,14 @@ things:
   - { kind: app,              category: tech-business, classes: [Q620615, Q7397] }        # mobile app, software
   - { kind: programming-language, category: tech-business, classes: [Q9143, Q629206] } # programming language, computer language
   - { kind: company,          category: tech-business, classes: [Q4830453, Q783794] }     # business, company
-  - { kind: car-maker,        category: cars,          classes: [Q786820, Q10429667] }    # automobile manufacturer, car brand
-  - { kind: car,              category: cars,          classes: [Q3231690, Q59773381] }   # car model, car model series
+  - { kind: car-maker,        category: vehicles,      classes: [Q786820, Q10429667] }    # automobile manufacturer, car brand
+  - { kind: car,              category: vehicles,      classes: [Q3231690, Q59773381] }   # car model, car model series
+  - { kind: aircraft,         category: vehicles,      classes: [Q15056993, Q15056995] }  # aircraft family, aircraft model
+  - { kind: military-vehicle, category: vehicles,      classes: [Q137188255, Q137188246] } # military vehicle family, military vehicle model
+  - { kind: ship,             category: vehicles,      classes: [Q11446, Q18758641, Q16335899] } # ship, watercraft class, watercraft type
+  # Excalibur and the Infinity Stones are weapons to Wikidata, of fiction, legend or myth.
+  - { kind: weapon,           category: weapons,       classes: [Q15142894, Q15142889, Q124078422, Q728], except: [Q125749741] }
+      # weapon model, weapon family, weapon type, weapon
   - { kind: element,          category: science,       classes: [Q11344] }                # chemical element
   - { kind: planet,           category: science,       classes: [Q634, Q2199] }           # planet, dwarf planet
   - { kind: star,             category: science,       classes: [Q523] }

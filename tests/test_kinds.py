@@ -60,9 +60,9 @@ def test_politics_before_entertainment():
 
 
 def test_rows_in_a_group_go_by_the_most_occupations():
-    # An actor who also sang is an actor, though singer is the earlier row.
+    # An actor who also sang is an actor, though musician is the earlier row.
     assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999", "Q10800557"])) == Kept("actor", "film-tv")
-    assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999"])) == Kept("singer", "music")
+    assert kind(facts(P31=["Q5"], P106=["Q177220", "Q33999"])) == Kept("musician", "music")
 
 
 def test_an_occupation_counts_for_the_row_nearest_to_it():
@@ -91,12 +91,12 @@ def test_a_row_of_classes_takes_an_exception_too(tmp_path):
 def test_the_description_says_what_a_person_is_known_for():
     # Three of the occupations are a musician's and two an actor's.
     jobs = ["Q33999", "Q10800557", "Q177220", "Q639669", "Q36834"]
-    assert kind(person(*jobs), languages=EN) == Kept("singer", "music")
+    assert kind(person(*jobs), languages=EN) == Kept("musician", "music")
     assert kind(person(*jobs, said="Canadian actor (born 1980)"), languages=EN) == Kept("actor", "film-tv")
     # Of two rows named, the first.
     assert kind(person(*jobs, said="American actress and singer"), languages=EN) == Kept("actor", "film-tv")
     assert kind(person(*jobs[:3], said="American singer and actress"), languages=EN) == Kept(
-        "singer", "music"
+        "musician", "music"
     )
 
 
@@ -141,13 +141,13 @@ def test_a_position_held_three_times_counts_once():
 def test_a_name_shared_by_every_language_is_read_in_each():
     dj = {"qid": "Q9000000202", "label": "DJ", "p279": ["Q639669"], "names": {"mul": ["DJ"]}}
     star = person("Q9000000202", "Q33999", "Q10800557", said="American DJ and actor")
-    assert kind(star, refs=Refs([*REF_ROWS, dj]), languages=EN) == Kept("singer", "music")
+    assert kind(star, refs=Refs([*REF_ROWS, dj]), languages=EN) == Kept("musician", "music")
 
 
 def test_an_occupation_lends_its_own_name():
-    # The singer row names singer, musician and composer. The rapper under it is the person's own.
+    # The musician row names singer, musician and composer. The rapper under it is the person's own.
     cube = person("Q2252262", "Q33999", "Q10800557", said="American rapper and actor")
-    assert kind(cube, languages=EN) == Kept("singer", "music")
+    assert kind(cube, languages=EN) == Kept("musician", "music")
 
 
 def test_an_occupation_as_near_to_two_rows_lends_its_name_to_neither():
@@ -164,7 +164,7 @@ def test_two_rows_named_at_one_place_go_by_what_they_cover():
 
 def test_a_name_is_matched_by_whole_words():
     assert kind(person("Q33999", "Q177220", said="benefactor and singer"), languages=EN) == Kept(
-        "singer", "music"
+        "musician", "music"
     )
 
 
@@ -172,17 +172,17 @@ def test_the_description_is_read_in_the_profiles_languages_in_order():
     jobs = ["Q33999", "Q177220", "Q639669"]
     star = facts(P31=["Q5"], P106=jobs, descriptions={"ar": "ممثلة مصرية", "en": "Egyptian singer"})
     assert kind(star, languages=["ar", "en"]) == Kept("actor", "film-tv")
-    assert kind(star, languages=["en", "ar"]) == Kept("singer", "music")
+    assert kind(star, languages=["en", "ar"]) == Kept("musician", "music")
     # A language that names no row leaves it to the next. One the profile lacks is not read.
     quiet = facts(P31=["Q5"], P106=jobs, descriptions={"ar": "فنانة مصرية", "en": "Egyptian actress"})
     assert kind(quiet, languages=["ar", "en"]) == Kept("actor", "film-tv")
-    assert kind(quiet, languages=["ar"]) == Kept("singer", "music")
+    assert kind(quiet, languages=["ar"]) == Kept("musician", "music")
 
 
 def test_names_and_descriptions_are_folded_alike():
     # The label is written with its vowel marks and the description without.
     singer = person("Q33999", "Q10800557", "Q177220", said="مغن مصري", lang="ar")
-    assert kind(singer) == Kept("singer", "music")
+    assert kind(singer) == Kept("musician", "music")
 
 
 def test_an_occupation_through_a_subclass():
@@ -259,12 +259,12 @@ def test_a_thing_is_classified_by_class_alone():
 
 
 def test_a_profile_renames_a_category(tmp_path):
-    profile = custom(tmp_path, categories=["celebs"], mapping={"singer": "celebs"})
-    assert kind(facts(P31=["Q5"], P106=["Q177220"]), profile) == Kept("singer", "celebs")
+    profile = custom(tmp_path, categories=["celebs"], mapping={"musician": "celebs"})
+    assert kind(facts(P31=["Q5"], P106=["Q177220"]), profile) == Kept("musician", "celebs")
 
 
 def test_a_category_the_profile_does_not_list(tmp_path):
-    profile = custom(tmp_path, categories=["celebs"], mapping={"singer": "celebs"})
+    profile = custom(tmp_path, categories=["celebs"], mapping={"musician": "celebs"})
     assert kind(facts(P31=["Q110571169"]), profile) == Dropped("category-not-listed", "geography")
 
 
