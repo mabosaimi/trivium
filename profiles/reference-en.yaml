@@ -4,7 +4,7 @@ audience:
   wikis: [en.wikipedia]
   home: []
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, vehicles, weapons, science, arts, food, crime]
-exclude: [adult, adult-words, adult-items, search-bait, automated-items]
+exclude: [adult, erotica, adult-words, adult-items, search-bait, automated-items]
 exclusions:
   # Read for another reason than the thing: an adult search lands on a song, a film or an extension to the
   # X Window System with a similar name, and such a page is read 95% or more on phones. Half of the list
