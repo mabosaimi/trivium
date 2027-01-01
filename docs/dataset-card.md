@@ -57,6 +57,8 @@ limit 10;
 
 The pool `names` holds the 2,000 best known, each with its fame as the weight to draw by.
 
+`fame` is a place in the ranking, so one thing that comes in moves every thing below it, and `changes.json` then lists most IDs as changed.
+
 ## A thing
 
 | Field | Holds |
