@@ -2,6 +2,8 @@
 
 trivium builds the list of things an audience knows: people, places, clubs, films and more, ranked by how much that audience reads about them. The ranking comes from Wikimedia's monthly page views, and the names, kinds and countries come from Wikidata. Each build is checked and published as a numbered release that any app can read as plain files.
 
+Two lists are built here, for readers of Arabic Wikipedia and of English Wikipedia. They are a [dataset on Hugging Face](https://huggingface.co/datasets/mabosaimi/trivium) and the [releases](https://github.com/mabosaimi/trivium/releases) of this repo.
+
 Early. [docs/architecture.md](docs/architecture.md) maps what is built, and [docs/design.md](docs/design.md) says why.
 
 ## Three layers
@@ -56,7 +58,7 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 [reference.yml](.github/workflows/reference.yml) builds each profile in [profiles/](profiles/) on GitHub Actions and publishes what changed. It is started by hand.
 
 - A build that changed anything becomes a GitHub release, `reference-ar-0001` and on, never edited, and a line in `releases.log`.
-- The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page.
+- The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page. Here that is [mabosaimi/trivium](https://huggingface.co/datasets/mabosaimi/trivium).
 - The state is kept between runs in a draft release named `state`, so a run fetches only what is new. It lists the pages that were dropped, so a run stops if that release is ever published.
 - A review sheet is not published. To read one, bring the kept state down into a clone you can push from, then write the sheet from it: `uv run python tools/publish.py restore reference-ar` and `uv run trivium sample --profile profiles/reference-ar.yaml --state state/reference-ar --out out/reference-ar`.
 
