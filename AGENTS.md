@@ -52,6 +52,7 @@ The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh
 - A profile's `mapping` names kinds, and a name no row has is refused. So renaming or splitting a kind breaks every profile that maps it: say so in the commit message.
 - Two rows for near occupations split a person's count between them. Singers apart from other musicians was measured and taken back: 1,351 English people moved, Lionel Richie and Phil Collins were no singers, and 44 singers lost to the actor row.
 - What a thing is a season of may only make its kind finer. Taken as it stands, it made a sport of a MotoGP season and a television series of three WrestleManias: the league is a sports discipline too, the event a series.
+- An item a rule allows is published with every accepted spelling, the one that matched too. A film whose only match is a stray alias "Xxx" stays out.
 - Two rows that name a thing's classes at the same distance go by their order. A row for figures placed after the row for concepts leaves a page that is both a concept.
 - Arabic writes "and" onto the next word, so a name behind one is not matched in a description. Matching behind the "و" was tried on real data and taken back: it set coaches right and made actors of Umm Kulthum and Fairuz, whose "مطربة" is no name Wikidata holds for the singer, so the actress named second won alone.
 - Wikidata gives some occupations two parents: a television presenter is an actor too. Such an occupation counts for both rows and lends its name to neither, so name it in the row that should have it.

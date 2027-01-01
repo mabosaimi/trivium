@@ -131,6 +131,19 @@ def test_a_keyword_is_banned_under_any_and_not_as_one_part_of_all(tmp_path):
     assert failed(tmp_path / "b", exclude=["both"], exclusions={"both": Condition(all=parts)}) == {}
 
 
+def test_an_item_a_rule_allows_may_hold_its_keyword(tmp_path):
+    banned = [("wd:Q79", "جمهوريّة مصر العربيّة", "مصر"), ("wd:Q79", "مصر", "مصر")]
+    word = Condition(keywords=["مصر"])
+    allowing = Condition(keywords=["مصر"], allow=["Q79"])
+    assert failed(tmp_path, exclude=["one"], exclusions={"one": word}) == {"banned_words": banned}
+    assert failed(tmp_path / "b", exclude=["one"], exclusions={"one": allowing}) == {}
+    outer = Condition(any=[word], allow=["Q79"])
+    assert failed(tmp_path / "c", exclude=["one"], exclusions={"one": outer}) == {}
+    # A second rule that bans the word and allows nothing would have taken the item.
+    both = {"exclude": ["one", "two"], "exclusions": {"one": allowing, "two": word}}
+    assert failed(tmp_path / "d", **both) == {"banned_words": banned}
+
+
 def test_a_pool_that_was_never_filled_is_empty(tmp_path):
     state, profile = good(tmp_path)
     state.path("pools/names").unlink()

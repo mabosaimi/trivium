@@ -186,7 +186,7 @@ The two weights are the profile's. A wiki read almost only by its audience alrea
 
 **Screening.** Raw popularity is not a list of good subjects. The most-read Arabic Wikipedia articles in November 2026 were heavy with adult topics, a school portal, and people in that month's news. A thing is used only if:
 - its kind maps to one of the profile's categories (below);
-- no exclusion rule in the profile matches it (rules name kinds, topics, keywords or single items, and one that names classes can except some of them; the built-in profiles exclude adult content);
+- no exclusion rule in the profile matches it (rules name kinds, topics, keywords or single items. One that names classes can except some of them, and any rule can name items it lets through: a word takes a Super Bowl numbered XXX too. The built-in profiles exclude adult content);
 - it has a name in the language being built. The engine does not fall back to another language's name.
 
 **Building the candidate set.**

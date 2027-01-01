@@ -47,9 +47,12 @@ def views(state: State, profile: Profile) -> duckdb.DuckDBPyConnection:
     con.execute(f"create temp view thing_names as {' union all '.join(names)}")
     text = {"id": "VARCHAR", "text": "VARCHAR", "word": "VARCHAR"}
     _table(con, "thing_words", text, _words(con.execute("select id, names from things").fetchall()))
-    # A set: a keyword that two rules share is still one keyword.
-    banned = {(keyword, word) for keyword in keywords(load_rules(profile)) for word in words(keyword)}
+    # A keyword that two rules share is still one keyword.
+    found = keywords(load_rules(profile))
+    banned = [(keyword, word) for keyword in found for word in words(keyword)]
     _table(con, "banned_words", {"keyword": "VARCHAR", "word": "VARCHAR"}, banned)
+    allowed = [(keyword, f"wd:{qid}") for keyword, items in found.items() for qid in sorted(items)]
+    _table(con, "allowed_items", {"keyword": "VARCHAR", "id": "VARCHAR"}, allowed)
 
     items = "select null::VARCHAR as pool, null::VARCHAR as item, null::DOUBLE as weight where false"
     for name in profile.pools:

@@ -1,4 +1,4 @@
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from importlib import resources
 
 import yaml
@@ -34,16 +34,28 @@ def rule_properties(rules: dict[str, Condition]) -> set[str]:
     return set().union(*map(_properties, rules.values()))
 
 
-def _alone(cond: Condition) -> list[str]:
-    return [*(cond.keywords or []), *(keyword for part in cond.any or [] for keyword in _alone(part))]
+def _alone(cond: Condition, allowed: frozenset[str] = frozenset()) -> Iterator[tuple[str, frozenset[str]]]:
+    allowed |= frozenset(cond.allow or [])
+    yield from ((keyword, allowed) for keyword in cond.keywords or [])
+    for part in cond.any or []:
+        yield from _alone(part, allowed)
 
 
-def keywords(rules: dict[str, Condition]) -> list[str]:
-    """Every keyword that excludes a thing by itself. One inside an `all` needs the other parts too."""
-    return [keyword for rule in rules.values() for keyword in _alone(rule)]
+def keywords(rules: dict[str, Condition]) -> dict[str, frozenset[str]]:
+    """Every keyword that excludes a thing by itself, with the items it lets through.
+
+    One inside an `all` needs the other parts too. A keyword of two rules lets through what both allow.
+    """
+    found: dict[str, frozenset[str]] = {}
+    for rule in rules.values():
+        for keyword, allowed in _alone(rule):
+            found[keyword] = found.get(keyword, allowed) & allowed
+    return found
 
 
 def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Refs) -> bool:
+    if thing.qid in (cond.allow or ()):
+        return False
     if cond.any is not None:
         return any(_matches(part, thing, seen, refs) for part in cond.any)
     if cond.all is not None:

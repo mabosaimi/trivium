@@ -60,6 +60,8 @@ class Condition(Model):
     items: list[str] | None = None
     any: list[Condition] | None = None
     all: list[Condition] | None = None
+    # Items the condition never matches, whatever its form: a word takes a Super Bowl numbered XXX too.
+    allow: list[str] | None = None
 
     @model_validator(mode="after")
     def _one_form(self) -> Condition:

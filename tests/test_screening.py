@@ -189,6 +189,16 @@ def test_a_rule_can_name_items():
     assert matches(rule, facts(qid="Q3100749"), [], REFS) and not matches(rule, facts(qid="Q31007"), [], REFS)
 
 
+def test_a_rule_lets_through_the_items_it_allows():
+    bowl, film = facts(qid="Q1065229"), facts(qid="Q25136249")
+    rule = Condition(keywords=["xxx"], allow=["Q1065229"])
+    assert not matches(rule, bowl, ["Super Bowl XXX"], REFS) and matches(rule, film, ["XXX"], REFS)
+    # The allowance is the condition's own: another one still takes the item.
+    other = Condition(keywords=["bowl"])
+    assert matches(Condition(any=[rule, other]), bowl, ["Super Bowl XXX"], REFS)
+    assert not matches(Condition(any=[rule, other], allow=["Q1065229"]), bowl, ["Super Bowl XXX"], REFS)
+
+
 def test_what_the_first_real_build_let_through():
     # An obscene word in a book's title, and an adult channel whose facts say only "specialty channel".
     assert out(facts(), "نواضر الأيك في معرفة النيك") == "adult-words"
