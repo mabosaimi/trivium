@@ -69,7 +69,9 @@ This bet is unproven. It is checked as the build goes, on each step's review she
 ## 3. Words used here
 
 - **Thing:** anything a question can be about (a person, a city, a film, a club). Its ID names its source: `wd:Q42` for a Wikidata item, a table file's own ID for a thing outside Wikidata.
+- **Type:** what Wikidata says a thing is: a class it is an instance or a subclass of, or an occupation. A thing has one kind, which the engine chose, and as many types as Wikidata gives it.
 - **Fact:** one sourced statement about a thing, kept language-neutral.
+- **Tie:** a fact whose value is another thing. Things and their ties make a graph.
 - **Pattern:** one kind of fact and how to say it: the kind of thing, the property, how complete the data is, and the wording.
 - **Statement:** a pattern applied to a fact in one language, with the answer marked. "The capital of Australia is [Canberra]."
 - **Format:** a way of asking (multiple choice, closest number, and so on). Each format is a rule that turns one or more statements into a question.
@@ -208,8 +210,11 @@ A first build reads twelve monthly files. Each file is about 4 GB and, as measur
 - Two things hold the description back. A footballer, football coach, cleric or politician by more of the person's occupations than any other row stays one, whatever is named first. A description that names none of the rows leaves the count to decide: the first of those four rows, or else the row covering most. A name is matched as whole words, and Arabic writes "and" onto the word after it, so there a name behind one is not read. Positions held lend their names, and by themselves sort only a person no occupation does: a general who governed a province is no politician. A group the item says a person is part of sorts only one whom neither does, and only a group a row names: of many companions of the Prophet Wikidata says that they were one, and little else.
 - **Region** is a separate label from the thing's country links. A question about a Saudi football club is both sport and Saudi.
 - Prose facts and ready-made questions get categories from their source (Wikipedia categories, or a column in the file).
+- The table stays coarse. Every row is read against real data, and a row beside a near one takes things from it. What is finer than a kind is a thing's types (below), not more rows. A row could not reach most of it anyway: Wikidata keeps a model's fine type on the item's own "subclass of", so the AK-47 is an instance of "firearm model" and a subclass of "assault rifle", and no page on the English list is an instance of "assault rifle" or "sports car".
 
 **What the layer holds.** Per thing: its ID, its name and accepted spellings (from Wikidata's aliases) in each language of the profile, its kind, category and regions, its fame with the parts that made it up, and later a picture (step 8). A guessing game can use this file and nothing else.
+
+**Types.** From step 1b a thing also carries its types: the classes its item names under "instance of" and "subclass of", and its occupations. The kind is the engine's word, and the types are Wikidata's: they pass the stability gate (§10) and no other check, a wrong one is passed on, and a missing one does not mean no. A terms file gives each type its name, the classes above it and how many things carry it, so an app can ask for every sports car and know how many it will get. Measured on the English list on 2027-01-01: 6,018 types, three to a thing at the median, 340 of them on 20 things or more and 3,387 on one alone.
 
 ## 7. Facts and sources
 
@@ -221,6 +226,13 @@ A first build reads twelve monthly files. Each file is about 4 GB and, as measur
 A statement with an end date is history. Only patterns about the past use it.
 
 A fact's ID comes from the thing, the property and the context, not from the value. The context is whatever narrows the statement, such as a season or a role. When the value is updated, the fact keeps its ID and its history: "population of Riyadh" is one fact however often the number changes.
+
+**Which facts are kept.** Of a kept thing: its dates, its numbers, and its ties to other kept things, for the properties on a list.
+- The list is data, starts short and grows by the rule below. It leaves out what is personal about a living person: religion, ethnicity, health, partners, convictions. Measured on 2027-01-01: religion alone is 4,579 of the 142,280 ties within the Arabic list.
+- Both ends of a tie are kept things, so both have a name and passed screening, and nothing a profile excluded comes back as a value. A value that is no kept thing is fetched and screened only when a pattern needs it. Measured the same day, across every property: the 20,000 things of the English list point at 296,341 items, 14,529 of them on the list, and 190,209 ties join one of its things to another.
+- A kept fact is published with the stability gate behind it and nothing more (§10). It is Wikidata's word until a statement stands on it.
+
+Things and ties make a graph, and it is published as the same tables (§11): no graph store, and no copy of Wikidata.
 
 **Prose facts** ("hooks") are sentences in their own language, with links to the things they mention.
 
@@ -234,7 +246,7 @@ A fact's ID comes from the thing, the property and the context, not from the val
 | Page-view dumps, QRank | 1 | Fame (§6). Refreshed monthly. |
 | Table file: CSV, JSON or YAML from a path or a link | 1 | The generic "bring your own things, facts or questions" source. A developer drops in a file. A non-technical person publishes a Google Sheet as a CSV link, which needs no Google login or API. An app's existing hand-written questions come in this way, so they get scored by answers like everything else. |
 | World Bank indicators, Our World in Data | 2 | Clean, dated, comparable numbers per country, for closest number and which is more. |
-| Regional lists | 4 | Things of a kind in a region, such as Saudi TV series or Gulf football clubs, from Wikipedia category members and country-scoped Wikidata lookups. This is how a regional pop-culture gap gets filled without anyone typing. |
+| Topic and regional lists | 4 | Things a profile asks for by rule, such as Saudi TV series, Gulf football clubs or every assault rifle, from Wikipedia category members and scoped Wikidata lookups. They join the candidates and are screened and ranked like the rest. This is how a regional or topical gap gets filled without anyone typing. Measured on 2027-01-01: Wikidata files 283 items as assault rifles, and 12 of them are among the English list's 20,000. |
 | Ready-made question sets | 4 | Mintaka: 20,000 human-written questions with Arabic among its translations and answers linked to Wikidata. Its topics lean American, so the fame filter will keep only part of it. Open Trivia DB: about 4,000 English questions. |
 | Wikipedia "Did you know" / «هل تعلم» hooks | 5, needs AI | Surprising by design, but usually about obscure subjects. The English archive is large; the size of the Arabic one is unchecked. |
 | National statistics portals | 7 | Local numbers. Messy formats (Excel, PDF), so one plug-in per portal. |
@@ -407,6 +419,8 @@ Votes will be scarce, so fun is shared the same way as difficulty: by recipe, ca
 
 **Pools and purposes.** A profile defines one or more pools. A pool is a named selection from one layer for one purpose. It sets the layer, the formats and categories allowed, the purpose, the size, and a minimum per category and format so no choice in an app's menu runs dry. It can also set the least shelf life an item may have (§8), for an app that loads a release seldom.
 
+A pool can also take a rule, in the language of the exclusion rules (§6), and then holds only what the rule matches: every thing under "sports car", or every film of one country. A quiz on one topic is such a pool and no new kind. It is only as deep as the list is, and a topic list (§7) is what deepens it.
+
 A **purpose** says what "best" means: how the scores are blended into a weight, which difficulty band to aim for, and how strongly to favour untested items. Three are built in:
 
 | Purpose | Favours | Used for |
@@ -495,7 +509,8 @@ release-0012/
   statements.<lang>.parquet  layer 2: one file per language
   questions.<lang>.parquet   layer 3: one file per language
   pools/<name>.parquet       one file per pool: item IDs and weights
-  facts.parquet              the facts behind the statements
+  facts.parquet              the facts kept about the things: ties, dates and numbers (§7)
+  terms.parquet              the types, properties and units the other files name, with their names
   credits.json               sources and licences, ready to show
   changes.json               IDs added, changed and removed since the previous release, and why each was removed
   report.html                the run report (§12)
@@ -506,7 +521,10 @@ Every Parquet file also comes as `.jsonl.gz`. An app reads only the layers it us
 A **thing** carries:
 - `id`, `kind`, `category`, `regions`, `fame`;
 - `names`: per language, its name and accepted spellings;
+- `types` (from step 1b): the IDs of its types, which are Wikidata's word (§6);
 - `image` (optional, from step 8).
+
+A **fact** carries its `id`, its thing, its property and its value: another thing's ID, a number with its unit, or a date with its precision. It also carries the day the engine first saw the value and the day it last did.
 
 A **statement** carries:
 - `id`, `fact`, `pattern`, `fact_group`, `things`, `lang`, `category`, `regions`;
@@ -566,14 +584,14 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 - `sample` writes the review sheet: a readable table of random items per category and recipe, for a person to skim;
 - `export` writes a release in the public form.
 
-**State.** Everything the engine knows between runs is a folder of Parquet tables: snapshots, things, facts with their history, statements, questions, options, answers, scores, the AI cache and a run log. The engine reads and writes that folder locally. Getting it to and from wherever it is kept is the workflow's job, not the engine's: download the last kept state before a run, and after a build that passed, keep the new state and then publish. The kept state carries the last release folder and every one not published yet, so when publishing stops halfway the next run finishes it. If the build fails, nothing is kept and nothing is published, so the next run starts from the last good state. A state that an older version wrote is not read by guesswork: a table that lacks a column stops the run with one line that names it and what to delete, and the next run fetches that again.
+**State.** Everything the engine knows between runs is a folder of Parquet tables: snapshots, things, facts with their history, statements, questions, options, answers, scores, the AI cache and a run log. The engine reads and writes that folder locally. Getting it to and from wherever it is kept is the workflow's job, not the engine's: download the last kept state before a run, and after a build that passed, keep the new state and then publish. The kept state carries the last release folder and every one not published yet, so when publishing stops halfway the next run finishes it. If the build fails, nothing is kept and nothing is published, so the next run starts from the last good state. A state that an older version wrote is not read by guesswork: a table that lacks a column stops the run with one line that names it and what to delete, and the next run fetches that again. That stop suits a person at a laptop and not a run nobody watches, which then fails every week until someone replaces its state. So a table a run builds from the others (the candidates, the things, the pools) is to be built again with no stop, and a table that was fetched, or that no run can build again (a claim's history, the count of releases), is to be brought to its new shape by a step that ships with the change. Only the stop is built.
 
-**Schedule.** Weekly on GitHub Actions; fame is rebuilt monthly, when a new dump appears.
+**Schedule.** Weekly on GitHub Actions; fame is rebuilt monthly, when a new dump appears. November's and December's files of 2026 each appeared on the first day of the next month, so a new month is in a release within a week of it.
 - Each profile is its own job, and each job commits a line to a release log in the repo: the release it made, or that nothing changed. The log is the changelog, and it is also the activity that stops GitHub from switching the schedule off in a public repo.
 - A failed build publishes nothing and that profile's previous release stays current, while the other profiles go on. GitHub emails the maintainer about the failure.
 - A run with AI off needs no secrets beyond the tokens used to publish.
 
-**Run report.** Every run writes one page: counts by layer, source, recipe and category; what was added, changed and retired; what each check rejected; AI spend; how each model on the panel did, by fame band, region and category; how well difficulty predictions matched real answers, against simple baselines, once there are enough; the most and least fun questions; and a sample sheet. This page is the trail from question to source, and it is where the project's quality numbers are published.
+**Run report.** Every run writes one page: counts by layer, source, recipe and category; what was added, changed and retired; what each check rejected; AI spend; how each model on the panel did, by fame band, region and category; how well difficulty predictions matched real answers, against simple baselines, once there are enough; the most and least fun questions; and a sample sheet. It also lists what the sources lack, for an editor there to work through: the best-known pages whose item names no class, and those with no name in the language, passed through the profile's exclusion rules like any output. This page is the trail from question to source, and it is where the project's quality numbers are published.
 
 **Publishing.**
 - **Read-only.** Only the project's own runs build releases. There is no path for submitting questions.
@@ -616,7 +634,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 src/trivium/   the pipeline: fame, sources, facts, patterns, formats, wording, scores, checks, pools, release
   data/        what ships as data: kinds and exclusion rules now; language packs, pattern sets and purposes later
 profiles/      the open profiles behind the reference dataset
-examples/      quiz-cli: the example consumer
+examples/      quiz-cli, and later the explorer: the example consumers
 fixtures/      a tiny frozen sample of every source
 tests/
 ```
@@ -631,17 +649,24 @@ tests/
 
 **Keeping "general" honest.** `examples/quiz-cli` reads a release and runs a short session in the terminal in English: a name to describe, a statement with a blank, and a few questions. Then it writes answer records. It uses only §11, so a feature that works for one app only breaks this example.
 
+**The explorer** is the second example, and the one a visitor can click. It is one static page with no server and no build step, it reads the files of a release (§11) and nothing else, and the reference run publishes it beside the dataset.
+- A visitor finds a thing, opens its ties, and sees what the last run added and removed.
+- A tie is shown when its far end is tied to few things. "English" is at the far end of a tie from 11,723 of the English list's 20,000 things, and tells none of them apart. Measured on 2027-01-01: 14,303 of the English things and 10,067 of the Arabic are tied to three or more things that are each tied to a hundred at most.
+- A tie is labelled as Wikidata's word until a statement stands on it.
+- It is where a format is tried by hand before the engine builds it. "Who am I?" with a tie per clue, and the path from one thing to another, need the graph alone. These games draw on film, television, music and sport.
+- It sends no answers back (§16).
+
 ## 14. Build order
 
 Each step ends with something new to use, and with a read of its review sheet (§12): what reads dry is fixed before the next step starts.
 
 1. **The core, end to end, one layer at a time.** Each slice ends in a release that something uses.
-   - **1a. Things.** Fame from the dumps, screening, categories and names; the release folder with the things file and a `known` pool; the review sheet; the example consumer's first round. Snapshots of facts start being kept here, so the stability window (§10) is already served when statements arrive. If the public answer data in §9 turns out to be usable, fame is tested against it here. First public release: the things layer for Arabic and English, marked as an early version.
-   - **1b. Statements.** Wikidata facts, the first patterns, the Arabic and English packs, the stability gate, and the table-file source. The release gains statements.
+   - **1a. Things.** Fame from the dumps, screening, categories and names; the release folder with the things file and a `known` pool; the review sheet; the example consumer's first round. Snapshots of facts start being kept here, so the stability window (§10) is already served when statements arrive. If the public answer data in §9 turns out to be usable, fame is tested against it here. First public release: the things layer for Arabic and English, marked as an early version. Owed to this slice now that its run publishes unwatched: the release gate's comparison with the release before (§10), the look at the IDs the rules name (§10), and a state that outlives a change of shape (§12).
+   - **1b. Facts, then statements.** First the facts file behind the stability gate, a thing's types and the terms file (§6, §7), with the explorer as their first reader (§13). Then the first patterns, the Arabic and English packs, and the table-file source. The release gains facts, then statements.
    - **1c. Questions.** Multiple choice with provably wrong options, and typed answers; the checks and the release gate; pools with the `play` purpose; the run report; reading answer records, and setting a reported question aside. The reference run publishes its first full release.
 2. **Closest number, and which is more / which came first,** with World Bank and Our World in Data as sources. These are the formats most likely to fix "dry". The `stump` purpose arrives here, because numbers and years are the first statements worth bluffing on.
 3. **AI:** the model interface, the entrance test, the cap and the cache; then the answering panel and polish.
-4. **More sources and true or false:** regional lists and the ready-made sets.
+4. **More sources and true or false:** topic and regional lists and the ready-made sets.
 5. **Hooks:** statements and questions from "Did you know" text, with AI.
 6. **Who am I?, put in order, odd one out, pick all that apply.**
 7. **National statistics portals.**
@@ -675,7 +700,12 @@ The order after step 2 can be reshuffled as answers show what is most fun.
   - several named pools with purposes, not one pool (§9);
   - a shelf life on every pattern and an expiry day on what is built from it, and a fact left out while its value is in doubt (§8, §10);
   - a panel of models answers every question as one more check, when AI is on (§8);
-  - the reference run publishes the things layer for more languages than it has packs for (§12).
+  - the reference run publishes the things layer for more languages than it has packs for (§12);
+  - types on a thing as Wikidata's word, and a facts file held to a list of properties and to ties between kept things (§6, §7);
+  - the explorer before the first statements (§13, §14).
+- **Not settled:**
+  - whether the first questions are multiple choice, as in 1c, or the comparisons of step 2. "Which is older" needs no wrong options and one wording per property, and the facts file of 1b already holds the dates;
+  - whether the explorer ever sends answers back. It is the first place people would answer, and a static page has nowhere to keep a feed's key (§9), so it would take a small server.
 
 ## 17. Prior work
 
