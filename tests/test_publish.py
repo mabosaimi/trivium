@@ -20,7 +20,6 @@ from trivium.cli import app
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOL = ROOT / "tools" / "publish.py"
-FAKE = Path(__file__).with_name("fake_hub.py")
 RELEASE = ["ar-release-0001.tar.gz", "manifest.json"]
 
 
@@ -50,18 +49,6 @@ def fresh(tmp_path) -> Path:
     folder = tmp_path / "fresh"
     folder.mkdir()
     return folder
-
-
-@pytest.fixture
-def hub(tmp_path) -> Path:
-    """Where the fake hosts keep what they are sent, with `gh` and `hf` in its `bin`."""
-    hub = tmp_path / "hub"
-    (hub / "bin").mkdir(parents=True)
-    for name in ("gh", "hf"):
-        script = hub / "bin" / name
-        script.write_text(f'#!/bin/sh\nexec "{sys.executable}" -S "{FAKE}" {name} "$@"\n')
-        script.chmod(0o755)
-    return hub
 
 
 def tool(work: Path, hub: Path, command: str, **more: str) -> subprocess.CompletedProcess:
