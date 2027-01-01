@@ -140,3 +140,14 @@ def test_the_reference_run_gives_its_build_no_token():
     assert not [
         value for value in given.values() if "token" in str(value).lower() or "secrets." in str(value)
     ]
+
+
+def test_the_docs_say_when_the_reference_run_starts():
+    run = yaml.safe_load((ROOT / ".github" / "workflows" / "reference.yml").read_text(encoding="utf-8"))
+    # YAML reads the key `on` as true.
+    (timed,) = run[True]["schedule"]
+    *_, day, month, weekday = timed["cron"].split()
+    assert (day, month) == ("*", "*")
+    named = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][int(weekday)]
+    assert f"every {named}" in sections(ROOT / "README.md")["The reference run"]
+    assert f"every {named}" in sections(CARD)["Profiles"]

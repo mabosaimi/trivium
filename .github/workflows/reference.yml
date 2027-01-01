@@ -1,6 +1,9 @@
 name: reference
 on:
   workflow_dispatch:
+  schedule:
+    # Not on the hour, when GitHub starts runs late.
+    - cron: "17 3 * * 1"
 permissions: { contents: write }
 concurrency: { group: reference, cancel-in-progress: false }
 env:

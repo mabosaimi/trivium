@@ -23,7 +23,7 @@ Early. This is the first of three layers: statements and questions are designed,
 
 ## Profiles
 
-One folder for each audience, holding its newest release: the 20,000 best known things among its wiki's 60,000 most-read pages.
+One folder for each audience, holding its newest release: the 20,000 best known things among its wiki's 60,000 most-read pages. It is built again every Monday, and `manifest.json` says when and from which months.
 
 | Folder | Audience |
 | --- | --- |

@@ -55,7 +55,7 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 
 ## The reference run
 
-[reference.yml](.github/workflows/reference.yml) builds each profile in [profiles/](profiles/) on GitHub Actions and publishes what changed. It is started by hand.
+[reference.yml](.github/workflows/reference.yml) builds each profile in [profiles/](profiles/) on GitHub Actions and publishes what changed. It runs every Monday, and can be started by hand.
 
 - A build that changed anything becomes a GitHub release, `reference-ar-0001` and on, never edited, and a line in `releases.log`.
 - The newest release of each profile is copied to a Hugging Face dataset as `<profile>/latest/`, when the repo has the variable `HF_DATASET` and the secret `HF_TOKEN`. [docs/dataset-card.md](docs/dataset-card.md) becomes the dataset's front page. Here that is [mabosaimi/trivium](https://huggingface.co/datasets/mabosaimi/trivium).
