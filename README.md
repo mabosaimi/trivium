@@ -2,7 +2,7 @@
 
 trivium builds the list of things an audience knows: people, places, clubs, films and more, ranked by how much that audience reads about them. The ranking comes from Wikimedia's monthly page views, and the names, kinds and countries come from Wikidata. Each build is checked and published as a numbered release that any app can read as plain files.
 
-Two lists are built here, for readers of Arabic Wikipedia and of English Wikipedia. They are a [dataset on Hugging Face](https://huggingface.co/datasets/mabosaimi/trivium) and the [releases](https://github.com/mabosaimi/trivium/releases) of this repo.
+Two lists are built here, for readers of Arabic Wikipedia and of English Wikipedia. They are a [dataset on Hugging Face](https://huggingface.co/datasets/mabosaimi/trivium) and the [releases](https://github.com/mabosaimi/trivium/releases) of this repo, and the [explorer](https://mabosaimi.github.io/trivium/) shows both in a browser.
 
 Early. [docs/architecture.md](docs/architecture.md) maps what is built, and [docs/design.md](docs/design.md) says why.
 
@@ -51,7 +51,7 @@ release-0001/
   changes.json             IDs added, changed and removed since the last release
 ```
 
-The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/). [examples/quiz-cli/](examples/quiz-cli/) reads a release with Python's standard library alone.
+The files are described in [docs/design.md](docs/design.md) §11, and their JSON Schemas are in [docs/contract/](docs/contract/). [examples/quiz-cli/](examples/quiz-cli/) reads a release with Python's standard library alone, and [examples/explorer/](examples/explorer/) reads one in a browser with no package and no build step.
 
 ## The reference run
 
@@ -63,6 +63,8 @@ The files are described in [docs/design.md](docs/design.md) §11, and their JSON
 - A review sheet is not published. To read one, bring the kept state down into a clone you can push from, then write the sheet from it: `uv run python tools/publish.py restore reference-ar` and `uv run trivium sample --profile profiles/reference-ar.yaml --state state/reference-ar --out out/reference-ar`.
 
 [tools/publish.py](tools/publish.py) keeps the state and publishes, and says how the next run finishes one that stopped halfway.
+
+When a run on `main` ends well, [explorer.yml](.github/workflows/explorer.yml) puts the [explorer](examples/explorer/) on GitHub Pages with the newest release of each profile, which [tools/site.py](tools/site.py) gathers. It is a run of its own and can be started by hand: nothing in it can fail the reference run or make it wait.
 
 ## Measured
 
@@ -78,7 +80,7 @@ From the first real builds, December 2026, each a trial of 2,000 candidate pages
 
 ## Working on it
 
-[tools/check.sh](tools/check.sh) formats, lints and runs the tests. [tools/sorting.py](tools/sorting.py) shows what a change to a rule or a profile moves in a state you have built, without fetching anything. [AGENTS.md](AGENTS.md) has the rules for changes.
+[tools/check.sh](tools/check.sh) formats, lints and runs the tests. Beside uv it needs Node 18 or newer, with nothing installed: the explorer's tests run the page's own modules under it. [tools/sorting.py](tools/sorting.py) shows what a change to a rule or a profile moves in a state you have built, without fetching anything. [AGENTS.md](AGENTS.md) has the rules for changes.
 
 ## Licence
 

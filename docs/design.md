@@ -634,7 +634,7 @@ Without answers the engine uses its starting estimates. With them, scores sharpe
 src/trivium/   the pipeline: fame, sources, facts, patterns, formats, wording, scores, checks, pools, release
   data/        what ships as data: kinds and exclusion rules now; language packs, pattern sets and purposes later
 profiles/      the open profiles behind the reference dataset
-examples/      quiz-cli, and later the explorer: the example consumers
+examples/      quiz-cli and the explorer: the example consumers
 fixtures/      a tiny frozen sample of every source
 tests/
 ```
@@ -649,8 +649,10 @@ tests/
 
 **Keeping "general" honest.** `examples/quiz-cli` reads a release and runs a short session in the terminal in English: a name to describe, a statement with a blank, and a few questions. Then it writes answer records. It uses only §11, so a feature that works for one app only breaks this example.
 
-**The explorer** is the second example, and the one a visitor can click. It is one static page with no server and no build step, it reads the files of a release (§11) and nothing else, and the reference run publishes it beside the dataset. It lives in this repo beside the other example, so a change to the contract and the change to its reader are one commit.
-- A visitor finds a thing, opens its ties, and sees what the last run added and removed.
+**The explorer** is the second example, and the one a visitor can click. It is one static page with no server and no build step, it reads the files of a release (§11) and nothing else, and a workflow of its own publishes it with each reference profile's newest release, after the reference run and never as a part of it. It lives in this repo beside the other example, so a change to the contract and the change to its reader are one commit.
+- It starts on the things file, ahead of the facts. A visitor finds a thing by a name or an accepted spelling, folded as the engine folds a text, browses by category and kind, opens a thing to see its names, its place and the parts of its score, and sees what the last run added and removed.
+- Its first game needs fame alone: which of two things is better known to this audience. It is the comparison of step 1c (§14) tried by hand, on the one number a release holds today.
+- Ties come with the facts file (§7). Until a release holds one, the page says so and shows none. From then on a visitor opens a thing's ties.
 - A tie is shown when its far end is tied to few things. "English" is at the far end of a tie from 11,723 of the English list's 20,000 things, and tells none of them apart. Measured on 2027-01-01: 14,303 of the English things and 10,067 of the Arabic are tied to three or more things that are each tied to a hundred at most.
 - A tie is labelled as Wikidata's word until a statement stands on it.
 - It is where a format is tried by hand before the engine builds it. "Who am I?" with a tie per clue, and the path from one thing to another, need the graph alone. These games draw on film, television, music and sport.
@@ -661,8 +663,8 @@ tests/
 Each step ends with something new to use, and with a read of its review sheet (§12): what reads dry is fixed before the next step starts.
 
 1. **The core, end to end, one layer at a time.** Each slice ends in a release that something uses.
-   - **1a. Things.** Fame from the dumps, screening, categories and names; the release folder with the things file and a `known` pool; the review sheet; the example consumer's first round. Snapshots of facts start being kept here, so the stability window (§10) is already served when statements arrive. If the public answer data in §9 turns out to be usable, fame is tested against it here. First public release: the things layer for Arabic and English, marked as an early version. Owed to this slice now that its run publishes unwatched: the release gate's comparison with the release before (§10), the look at the IDs the rules name (§10), and a state that outlives a change of shape (§12).
-   - **1b. Facts, then statements.** First the facts file behind the stability gate, a thing's types and the terms file (§6, §7), with the explorer as their first reader (§13). Then the first patterns, the Arabic and English packs, and the table-file source. The release gains facts, then statements.
+   - **1a. Things.** Fame from the dumps, screening, categories and names; the release folder with the things file and a `known` pool; the review sheet; the example consumer's first round; the explorer on the things file alone (§13). Snapshots of facts start being kept here, so the stability window (§10) is already served when statements arrive. If the public answer data in §9 turns out to be usable, fame is tested against it here. First public release: the things layer for Arabic and English, marked as an early version. Owed to this slice now that its run publishes unwatched: the release gate's comparison with the release before (§10), the look at the IDs the rules name (§10), and a state that outlives a change of shape (§12).
+   - **1b. Facts, then statements.** First the facts file behind the stability gate, a thing's types and the terms file (§6, §7), with the explorer as their first reader: it gains its ties here (§13). Then the first patterns, the Arabic and English packs, and the table-file source. The release gains facts, then statements.
    - **1c. Questions.** Which came first and which is more, from the dates and numbers of 1b, and typed answers: the formats that need no wrong options. A comparison also needs only one wording per property, keeps for good when it compares dates, and takes its surprise from fame alone, since the better known is not always the older. Then the checks and the release gate; pools with the `play` purpose; the run report; reading answer records, and setting a reported question aside. The reference run publishes its first full release.
 2. **Multiple choice with provably wrong options, and closest number,** with World Bank and Our World in Data as sources, which feed the comparisons too. The `stump` purpose arrives here, because numbers and years are the first statements worth bluffing on.
 3. **AI:** the model interface, the entrance test, the cap and the cache; then the answering panel and polish.
@@ -702,7 +704,7 @@ The order after step 2 can be reshuffled as answers show what is most fun.
   - a panel of models answers every question as one more check, when AI is on (§8);
   - the reference run publishes the things layer for more languages than it has packs for (§12);
   - types on a thing as Wikidata's word, and a facts file held to a list of properties and to ties between kept things (§6, §7);
-  - the explorer before the first statements (§13, §14);
+  - the explorer before the first statements, and on the things file before the facts (§13, §14);
   - the comparisons as the first questions, ahead of multiple choice (§14).
 - **Not settled:**
   - whether the explorer ever sends answers back. It is the first place people would answer, and a static page has nowhere to keep a feed's key (§9), so it would take a small server;

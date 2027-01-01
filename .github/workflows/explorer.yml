@@ -1,0 +1,37 @@
+name: explorer
+on:
+  workflow_dispatch:
+  # After the reference run, as a run of its own: nothing here can fail that one or make it wait.
+  workflow_run:
+    workflows: [reference]
+    types: [completed]
+    # A trial of the reference run on another branch publishes no site.
+    branches: [main]
+permissions: { contents: read, pages: write, id-token: write }
+# One at a time, and one that is on its way to the site is left to finish.
+concurrency: { group: explorer, cancel-in-progress: false }
+env:
+  GH_REPO: ${{ github.repository }}
+jobs:
+  site:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # First: while Pages is off the run stops here, with nothing downloaded.
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: gather the page and the newest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/site.py site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

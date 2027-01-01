@@ -169,6 +169,23 @@ flowchart LR
 
 The numbers are the order. A kept state holds the tables, the last release folder and every folder GitHub has no release of, so step 1 is the one that counts: when a later step fails, the next run restores the folders and finishes the job, down to the lines the log lacks. When the build fails, nothing is kept and nothing is published, so the next run starts from the last kept state. A release number that GitHub holds with other content stops the run before step 1. So does a `state` release that is no longer a draft: a state lists the pages that were dropped, and only a draft keeps it to those who can write to the repo.
 
+## The explorer's site
+
+[examples/explorer/](../examples/explorer/) is a static page that shows a release in a browser. [explorer.yml](../.github/workflows/explorer.yml) publishes it to GitHub Pages, at https://mabosaimi.github.io/trivium/, with the newest release of each profile beside it.
+
+```mermaid
+flowchart LR
+  run(["reference run<br/>ends well on main"]) -. then .-> site(["site.py"])
+  hand(["started by hand"]) -.-> site
+  page["examples/explorer/"] --> site
+  numbered["GitHub releases<br/>profile-NNNN"] --> site
+  site --> pages["GitHub Pages<br/>the page<br/>releases/profile/"]
+```
+
+It is a workflow of its own that starts when the reference run has ended, so nothing in it can fail that run or make it wait. [site.py](../tools/site.py) reads GitHub and changes nothing there. A profile with no release yet is left out, and the page goes on without it. When a profile's build fails the run has not ended well, so the site keeps the releases it had until the next run, or until it is started by hand.
+
+The page reads `manifest.json`, `things.jsonl.gz`, `changes.json`, `credits.json` and the pools' `.jsonl.gz` files, by a relative address, and folds what a visitor types as [text.py](../src/trivium/things/text.py) does. The whole release folder is copied all the same, so the site is also a plain copy of each newest release.
+
 ## Code
 
 Under [src/trivium/](../src/trivium/):
@@ -206,8 +223,10 @@ Around it:
 - [profiles/](../profiles/): the reference profiles.
 - [fixtures/](../fixtures/): a small frozen sample of every source, built by [make_fixture.py](../tools/make_fixture.py) from [world.yaml](../fixtures/world.yaml). The tests run on it.
 - [examples/quiz-cli/](../examples/quiz-cli/): a quiz in the terminal that reads a release with the standard library alone.
-- [tools/check.sh](../tools/check.sh): format, lint, two guards and the tests. [CI](../.github/workflows/ci.yml) runs the same script.
+- [examples/explorer/](../examples/explorer/): a page in the browser that reads a release with no package and no build step: search, a thing's place and score, what a release changed, and one game.
+- [tools/check.sh](../tools/check.sh): format, lint, two guards and the tests. [CI](../.github/workflows/ci.yml) runs the same script. It needs Node, for the explorer's tests.
 - [tools/publish.py](../tools/publish.py): keeps the state between reference runs and publishes what a run built.
+- [tools/site.py](../tools/site.py): gathers the explorer's site: the page, and the newest release of each profile.
 - [tools/sorting.py](../tools/sorting.py): sorts what a state holds again, with no network and no table written, and lists what a change to a rule moved.
 - [docs/dataset-card.md](dataset-card.md): the front page of the Hugging Face dataset.
 
@@ -218,3 +237,5 @@ Statements and questions, layers 2 and 3 ([design.md](design.md) §7 to §9). Ea
 ## Keeping this page true
 
 [tests/test_docs.py](../tests/test_docs.py) fails when a module is missing from Code, when Commands is not the list of commands, when State leaves a table out or puts it under the wrong command, and when a link in any doc is dead. It holds the dataset card too: to a release's files, a thing's fields, the credits and the profiles the reference run builds. [tests/test_tables.py](../tests/test_tables.py) holds what State says of a table an older version wrote: for each table, the line names it, and a run after the deleting builds the same things. Nothing checks the diagrams: change them in the commit that changes what they show.
+
+What this page says of the explorer is held by [tests/test_explorer.py](../tests/test_explorer.py), which runs the page's own modules under Node: its folding is the engine's for every name of the sample, and it asks for no file a release lacks and reads no field the contract does not name. [tests/test_site.py](../tests/test_site.py) holds the site to the newest release of each profile, the page's list of folders to the profiles there are, and the explorer's workflow to the reference run's name. What the page draws is seen only in a browser.

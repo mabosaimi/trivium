@@ -4,11 +4,13 @@
 
 ## Check
 
-`tools/check.sh` must pass before every commit. Do not pipe it: a pipe hides its exit code. `uv run ruff format .` fixes the formatting it complains about.
+`tools/check.sh` must pass before every commit. Do not pipe it: a pipe hides its exit code. `uv run ruff format .` fixes the formatting it complains about. It needs Node 18 or newer on the path, with nothing installed: the explorer's tests run the page's modules under it.
 
 Code that talks to a source also runs once against the real one, into a scratch state folder, before it is done. The fakes in the tests know only what was put in them.
 
 The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh` and `hf`. To try a change for real, push a branch whose workflow builds `fixtures/profile-ar.yaml` under another name, with `--fixtures fixtures --now 2026-12-24` (the sample's months end there), and sets `HF_REVISION`. Then `gh workflow run reference --ref <branch>`, which needs the workflow on the default branch. Afterwards delete what the trial made and nothing else: its releases and their tags, its own `state-<name>-NNNN.tar.gz` files, the dataset's trial branch, the runs and the branch. Never delete the `state` release: it holds the real states, and a run that finds none builds from nothing and stops at release 0001.
+
+What the explorer draws has no test. After a change to it, serve the repo as [its README](examples/explorer/README.md) says and look at the page at a phone's width and a desktop's, in both languages, in light and dark, with the browser's console open. `tools/site.py` only reads GitHub, so run it for real into a scratch folder.
 
 ## Writing
 
@@ -69,6 +71,9 @@ The same holds for `tools/publish.py`, whose tests run against stand-ins for `gh
 - GitHub leaves a cut-short upload out of a release's list of files. It shows only at `releases/<id>/assets`, in state `starter`, and an upload under the same name replaces it.
 - GitHub scales a Mermaid diagram to the page's width, so a wide one gets small text. Keep a `flowchart LR` to about nine columns and break long labels with `<br/>`.
 - Ruff sorts an import of a module that does not exist yet among the third-party ones. Tests come first here, so run `uv run ruff check --fix` again once the module is written.
+- The explorer's content policy refuses a `style` attribute and says so only in the browser's console. Set a style as a property of the node.
+- A move to another `#` route loads nothing again. To see a changed file of the explorer in a browser, change the query as well.
+- Node's own code calls the global `JSON.parse` too. A probe that replaces it breaks Node, so `release.js` takes its parser as an argument.
 
 ## This file
 

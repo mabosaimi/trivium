@@ -12,6 +12,12 @@ forbid() {
   fi
 }
 
+# The explorer's tests run the page's modules under Node. Said here, ahead of a dozen failed tests.
+node -e 'DecompressionStream' 2>/dev/null || {
+  echo "node 18 or newer not found: the explorer's tests run the page's modules under it" >&2
+  exit 1
+}
+
 uv run ruff format --check .
 uv run ruff check .
 # The em-dash and the en-dash, as octal so this file holds neither.
