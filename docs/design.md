@@ -705,7 +705,8 @@ The order after step 2 can be reshuffled as answers show what is most fun.
   - the explorer before the first statements (§13, §14).
 - **Not settled:**
   - whether the first questions are multiple choice, as in 1c, or the comparisons of step 2. "Which is older" needs no wrong options and one wording per property, and the facts file of 1b already holds the dates;
-  - whether the explorer ever sends answers back. It is the first place people would answer, and a static page has nowhere to keep a feed's key (§9), so it would take a small server.
+  - whether the explorer ever sends answers back. It is the first place people would answer, and a static page has nowhere to keep a feed's key (§9), so it would take a small server;
+  - whether a thing's picture comes before step 8, for the explorer. 15,125 of the English list's things name one at Wikidata (measured 2027-01-01), and each needs its credit and licence from Commons.
 
 ## 17. Prior work
 
