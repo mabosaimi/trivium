@@ -1,6 +1,6 @@
 # trivium: design
 
-**Status:** step 1a (§14) is built, and its reference run is started by hand, not yet on a schedule. The rest is designed, not built. Figures marked "measured" were taken from the real sources. [architecture.md](architecture.md) maps what is built.
+**Status:** step 1a (§14) is built, and its reference run publishes every Monday. The rest is designed, not built. Figures marked "measured" were taken from the real sources. [architecture.md](architecture.md) maps what is built.
 
 ## 1. What this is and why
 

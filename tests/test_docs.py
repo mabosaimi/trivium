@@ -151,3 +151,5 @@ def test_the_docs_say_when_the_reference_run_starts():
     named = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][int(weekday)]
     assert f"every {named}" in sections(ROOT / "README.md")["The reference run"]
     assert f"every {named}" in sections(CARD)["Profiles"]
+    design = (ROOT / "docs" / "design.md").read_text(encoding="utf-8")
+    assert f"every {named}" in next(line for line in design.splitlines() if line.startswith("**Status:**"))
