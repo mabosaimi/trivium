@@ -268,6 +268,12 @@ Every pattern declares how complete the property is for that kind of thing:
 
 An item that breaks its pattern's declaration is skipped for that pattern: a country with two current capitals gets no capital statement.
 
+Every pattern also declares its shelf life, how long its fact keeps:
+- **For good:** a fact about a point in the past, such as a year of birth, a film's director or the winner of the 2010 World Cup. A measurement its source dates, such as a population, keeps for good too once the wording or the note names the date: "in 2022" stays right when the number moves.
+- **For a stated time** after its source last confirmed it: a fact that is true now and can change, such as a player's club, the holder of an office or a country's capital. A measurement with no date at its source is one of these.
+
+A pattern is written to keep for good wherever its fact allows: "which club did he join in 2023?" cannot go out of date, and "where does he play?" can. One that keeps for a time names what shows its fact still holds, a start date and no end date for example, and an item without that is skipped. The time starts as a judgement, and is then set from how often that property's values change in the engine's own snapshots. §10 says what the shelf life is used for.
+
 A **statement** is a pattern applied to one fact in one language. Statements are the second layer. An app can show one as a did-you-know line, blank the marked answer for people to fill in or bluff on, or put one on a flashcard.
 
 The catalogue starts small, with a few dozen kind-and-property pairs that are safe, and grows by the measure-first rule (§7).
@@ -399,7 +405,7 @@ Votes will be scarce, so fun is shared the same way as difficulty: by recipe, ca
 
 **Confidence** says how many answers stand behind a question's numbers: none, some or plenty.
 
-**Pools and purposes.** A profile defines one or more pools. A pool is a named selection from one layer for one purpose. It sets the layer, the formats and categories allowed, the purpose, the size, and a minimum per category and format so no choice in an app's menu runs dry.
+**Pools and purposes.** A profile defines one or more pools. A pool is a named selection from one layer for one purpose. It sets the layer, the formats and categories allowed, the purpose, the size, and a minimum per category and format so no choice in an app's menu runs dry. It can also set the least shelf life an item may have (§8), for an app that loads a release seldom.
 
 A **purpose** says what "best" means: how the scores are blended into a weight, which difficulty band to aim for, and how strongly to favour untested items. Three are built in:
 
@@ -452,7 +458,7 @@ In order. An item must pass all that apply to it.
 4. **Agreement.** When two sources give the same fact and differ by more than the fair gap, the fact is dropped.
 5. **Automatic checks,** written as SQL queries that must return no rows, plus tests: the answer is among the options, no two options are right, every option has a name in the language, length is sensible, required fields are present.
 6. **AI checks,** if AI is on (§8): the checks on polish and hooks, and the answering panel.
-7. **The release gate.** A run publishes only if every check passed and the release looks sane next to the previous one. For example: no pool shrank by more than a fifth, no source's count swung by more than half, and no category went empty. Otherwise nothing is published and the run fails loudly.
+7. **The release gate.** A run publishes only if every check passed and the release looks sane next to the previous one. For example: no pool shrank by more than a fifth, no source's count swung by more than half, no category went empty, and no kind lost most of its things. Otherwise nothing is published and the run fails loudly.
 8. **People answering** (§9).
 
 Gates 2 to 4 act on facts, so statements and questions inherit them. The things layer passes gate 1 and its own automatic checks.
@@ -463,6 +469,18 @@ Wikimedia runs a model that scores how likely a Wikidata edit is to be reverted.
 - Structured facts share an ID when they have the same thing, property and context, so the same fact from two sources collapses into one and feeds the agreement check.
 - Prose facts get the things they mention linked to Wikidata IDs, plus a near-duplicate text check, so near-copies join one fact group.
 - Different wordings, formats and languages of one fact are kept on purpose. They share a fact group.
+
+**Going out of date.** A release is right on the day it is built. These keep the next one right, and tell an app how long to trust the one it holds:
+
+- **Nothing is repaired in place.** Every run asks the sources again and derives every item again from what they say that day. The things layer does this now: an item is read again when its revision moved, a claim that left it stops counting, and every page is sorted from nothing. With weekly runs a change at the source is in the next release within a week for an item, and within a month for a page's title, the item a page belongs to, and what is read of the items a claim points at.
+- **In doubt, out.** A value that changed waits out the stability window like any new one, and until then its fact is left out: the old value is gone at the source, and the new one is not trusted yet. A fact whose claim left the source, or gained an end date, is retired with everything built on it. What comes back does so under its old ID (§8).
+- **Out with any of its parts.** A comparison, a ranking, a superlative or a set lists every fact it rests on. It is left out while one of them is, and keeps only as long as the one that keeps least. A superlative over a group that can still grow never keeps for good.
+- **Wording that does not age.** No template says "now", "latest" or "last year", or gives an age. Tense is a written variant picked from the fact's dates: "is" turns to "was" when a person dies or a club folds.
+- **An item says how long it keeps.** The shelf life of its pattern (§8) gives a statement or a question the day it expires, or none. An app drops what is past that day, and a pool can ask for a least shelf life (§9).
+- **A removal says why.** `changes.json` gives each removed ID its reason: no longer true, under check, or out of the pool. An app that keeps copies drops the first two at once.
+- **Rules age as data does.** The kinds table and the exclusion rules name Wikidata's IDs, and Wikidata merges and deletes items. A run asks about the IDs its rules name and takes a merged one under both. A thing whose own item was merged stays under the new ID, and `changes.json` says which became which. What a deletion moves is for the release gate to stop.
+
+Only the first is built. And none of them sees a source that is itself behind the world: a transfer nobody entered is not in the data. Against that stand dated wording, a second source where a pattern asks for one (gate 4), and reports from people (§9).
 
 ## 11. The contract: how any app plugs in
 
@@ -479,7 +497,7 @@ release-0012/
   pools/<name>.parquet       one file per pool: item IDs and weights
   facts.parquet              the facts behind the statements
   credits.json               sources and licences, ready to show
-  changes.json               IDs added, changed and removed since the previous release
+  changes.json               IDs added, changed and removed since the previous release, and why each was removed
   report.html                the run report (§12)
 ```
 
@@ -495,7 +513,7 @@ A **statement** carries:
 - `text`, with the position of the answer marked so an app can blank it; `answer` and `accept`;
 - `options`: the wrong candidates, as for a question;
 - `fame`, `surprise`, `p_known` (the predicted share of people who know the answer);
-- `sources`, `licence`, `updated`.
+- `sources`, `licence`, `updated`, and `expires` where its pattern keeps for a time: the day to stop showing it (§10).
 
 A **question** carries:
 - `id`, `fact_group`, `statements` (the IDs it was built from), `things` (the IDs of what it is about, its answer included), `format`, `lang`, `category`, `regions`;
@@ -503,7 +521,7 @@ A **question** carries:
 - `options`: the wrong candidates, each with an `id` and `text`, in the order to prefer them;
 - `note`: an optional line to show with the answer, such as the year and source of a figure;
 - `fame`, `surprise`, `p_correct` (the predicted share who get it right), `level` (easy, medium or hard, cut from `p_correct`), `fun`, `answers` (how many stand behind the numbers), `confidence`;
-- `sources`, `licence`, `updated`.
+- `sources`, `licence`, `updated`, and `expires` where its pattern keeps for a time: the day to stop showing it (§10).
 
 A **pool file** lists item IDs with their `weight` in that pool.
 
@@ -655,6 +673,7 @@ The order after step 2 can be reshuffled as answers show what is most fun.
 - **Cheap to reverse until built:**
   - wording is written once per pattern and shared by every format (§8);
   - several named pools with purposes, not one pool (§9);
+  - a shelf life on every pattern and an expiry day on what is built from it, and a fact left out while its value is in doubt (§8, §10);
   - a panel of models answers every question as one more check, when AI is on (§8);
   - the reference run publishes the things layer for more languages than it has packs for (§12).
 
