@@ -10,6 +10,7 @@ from trivium.things.facts import DEPTH, Refs, ThingFacts
 from trivium.things.text import folded
 
 SEASON_OF = "P3450"
+PART_OF = "P361"
 
 
 class Kept(NamedTuple):
@@ -108,6 +109,11 @@ def _of_person(
     # Positions sort only a person no occupation does: a general who governed a province is no politician.
     held = jobs if any(near[job] for job in jobs) else posts
     covered = Counter(order for value in held for order in near[value])
+    if not covered:
+        # Of many companions of the Prophet Wikidata says that they were one, and no more. A group counts by its
+        # own ID: what things are part of is not among the refs, so a climb up the classes would go by chance.
+        groups = set(thing.values(PART_OF))
+        return next((row for row in rows if groups.intersection(row.part_of)), None), jobs or posts
     ranked = covered.most_common(2)
     ahead = ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1])
     if ahead and not rows[ranked[0][0]].group:

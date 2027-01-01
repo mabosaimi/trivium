@@ -147,6 +147,19 @@ def test_a_position_held_three_times_counts_once():
     assert kind(held, refs=Refs([*REF_ROWS, mufti])) == Kept("religious-figure", "religion")
 
 
+def test_what_a_person_is_part_of_sorts_only_one_nothing_else_does():
+    companions, figure = "Q188711", Kept("religious-figure", "religion")
+    assert kind(facts(P31=["Q5"], P361=[companions])) == figure
+    # A companion who was a poet stays a writer.
+    assert kind(facts(P31=["Q5"], P106=["Q49757"], P361=[companions])) == Kept("writer", "arts")
+    # An occupation no row takes sorts nobody, so the group still does.
+    assert kind(facts(P31=["Q5"], P106=["Q3346582"], P361=[companions])) == figure
+    # A group counts by its own ID alone: what the refs hold of it must not change a kind.
+    within = {"qid": "Q9000000301", "label": "some of the companions", "p279": [companions]}
+    lone = facts(P31=["Q5"], P361=["Q9000000301"])
+    assert kind(lone, refs=Refs([*REF_ROWS, within])) == Dropped("unmapped-kind", "")
+
+
 def test_a_name_shared_by_every_language_is_read_in_each():
     dj = {"qid": "Q9000000202", "label": "DJ", "p279": ["Q639669"], "names": {"mul": ["DJ"]}}
     star = person("Q9000000202", "Q33999", "Q10800557", said="American DJ and actor")

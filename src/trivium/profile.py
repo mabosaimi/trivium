@@ -42,6 +42,8 @@ class KindRow(Model):
     category: str
     classes: list[str] = []
     occupations: list[str] = []
+    # Groups a person is part of. One sorts only a person whom no occupation and no position does.
+    part_of: list[str] = []
     # Classes that take a value back out of the row, when they are nearer to the value than the row is.
     except_: list[str] | None = Field(None, alias="except")
     # How far up "subclass of" the row reaches, four steps when not given. 0 takes only what names one of its own.

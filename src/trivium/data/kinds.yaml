@@ -5,19 +5,23 @@
 # (footballer, football coach, cleric, politician) that covers more of the occupations than any other row stays.
 # And when the description names no row, the first of those four wins, or else the row covering most of the
 # occupations, the earlier among equals.
+# A person whom no occupation and no position sorts goes to the first row that names, under `part_of`, a group
+# they are part of. The group counts by its own ID alone.
 # A row's `except` names classes that take a value back out of it, where they are nearer to the value than the row.
 # A row's `steps` says how far up "subclass of" it reaches, four when not given. With 0 it takes only what names one
 # of its own classes or occupations.
-# Every ID was checked against its English label on 2026-12-25, the vehicle and weapon rows on 2027-01-01.
+# Every ID was checked against its English label on 2026-12-25, the vehicle and weapon rows and the groups on
+# 2027-01-01.
 internal: [Q4167836, Q4167410, Q13406463, Q14204246, Q17442446, Q4663903]
   # Wikimedia category, disambiguation page, list article, project page, internal item, portal
 people:
   - { kind: footballer,       category: football,      occupations: [Q937857] }           # association football player
   - { kind: football-coach,   category: football,      occupations: [Q628099] }           # association football coach
-  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458, Q6090396, Q2892720], except: [Q499134], classes: [Q20643955] }
+  - { kind: religious-figure, category: religion,      occupations: [Q42857, Q2259532, Q15995642, Q125482, Q432386, Q1999841, Q185992, Q189459, Q1234713, Q3595924, Q42603, Q43115, Q188711, Q1172458, Q6090396, Q2892720], except: [Q499134], classes: [Q20643955], part_of: [Q188711, Q431712] }
       # prophet, cleric, religious leader, imam, preacher, Islamic jurist, mufti, ulema, theologian, qāriʾ, priest, saint,
       # companions of the Prophet, muhaddith, Qur'anic exegete, Sufi; and the class human biblical figure, which is not
       # marked human. An amanuensis is a cleric to Wikidata, and a stenographer one of those.
+      # Part of: companions of the Prophet, tabi‘un.
   - { kind: politician,       category: politics,      occupations: [Q82955, Q116, Q2478141, Q132050, Q1097498, Q5784340] }
       # politician, monarch, aristocrat, governor, ruler, consort
   # A hunter is an athlete to Wikidata, which made one of an uncle of the Prophet.

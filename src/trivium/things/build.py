@@ -10,7 +10,7 @@ from trivium.sources.wikidata import CLAIMS, ENTITIES, REFS
 from trivium.state import State, quote
 from trivium.things.facts import Refs, ThingFacts
 from trivium.things.fame import affinity, median_views, raw_fame
-from trivium.things.kinds import SEASON_OF, Dropped, classify, load_kinds
+from trivium.things.kinds import PART_OF, SEASON_OF, Dropped, classify, load_kinds
 from trivium.things.names import name_in
 from trivium.things.screening import excluded_by, load_rules, rule_properties
 
@@ -33,7 +33,7 @@ DROPPED = {
     "detail": "VARCHAR",
 }
 # What kinds and regions are read from, and the date of death a rule about the living reads.
-READ = {"P31", "P106", "P39", SEASON_OF, "P17", "P27", "P495", "P118", "P570"}
+READ = {"P31", "P106", "P39", PART_OF, SEASON_OF, "P17", "P27", "P495", "P118", "P570"}
 # True for a page `p` that is an article with an item. A page the wiki does not know has no namespace.
 ARTICLE = "coalesce(p.ns = 0 and p.qid is not null, false)"
 

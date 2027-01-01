@@ -326,6 +326,13 @@ def test_a_season_is_told_what_it_is_a_season_of(tmp_path):
     assert rows(s, "things", "id, kind") == [("wd:Q31", "football-competition")]
 
 
+def test_a_person_is_told_what_they_are_part_of(tmp_path):
+    companion = facts("Q41", P31=["Q5"], P361=["Q188711"])
+    s = seed(tmp_path, [page(41, [9, 9, 9], facts=companion)])
+    build(s, profile())
+    assert rows(s, "things", "id, kind") == [("wd:Q41", "religious-figure")]
+
+
 def test_fame_runs_from_one_down(tmp_path):
     s = seed(tmp_path, [city(11, [10] * 3), city(12, [40] * 3), city(13, [20] * 3), city(14, [30] * 3)])
     build(s, profile())
