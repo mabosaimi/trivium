@@ -110,30 +110,31 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 
 | | pages as built | pages now | share of views now |
 |---|---|---|---|
-| kept | 20,000 | 20,000 | 60.6% |
+| kept | 20,000 | 20,000 | 60.5% |
 | kind not mapped | 16,496 | 12,247 | 15.3% |
-| below the cut | 19,647 | 24,018 | 13.9% |
+| below the cut | 19,647 | 23,870 | 13.8% |
 | internal page | 2,019 | 1,887 | 5.0% |
 | not an article | 1,371 | 1,371 | 3.0% |
-| excluded: adult | 222 | 222 | 1.4% |
-| excluded: search bait | 10 | 13 | 0.3% |
-| excluded: adult words | 57 | 64 | 0.2% |
-| excluded: erotica | 85 | 85 | 0.2% |
+| excluded: adult | 222 | 226 | 1.4% |
+| excluded: search bait | 10 | 113 | 0.4% |
+| excluded: erotica | 85 | 120 | 0.3% |
+| excluded: adult words | 57 | 70 | 0.2% |
 | page gone | 80 | 80 | 0.1% |
-| no item, read by programs, adult items | 13 | 13 | 0.0% |
+| no item, read by programs, adult items | 13 | 16 | 0.0% |
 
-The kept 20,000 by category: film-tv 5,831, politics 3,061, geography 2,336, football 1,694, history 1,619, religion 1,354, arts 1,118, science 820, music 777, tech-business 731, sport 258, anime-games 123, vehicles 87, food 62, crime 52, weapons 41, celebrities 36. 10,367 are people. The least read has 406 views a month.
+The kept 20,000 by category: film-tv 5,820, politics 3,068, geography 2,336, football 1,702, history 1,624, religion 1,353, arts 1,115, science 824, music 766, tech-business 733, sport 259, anime-games 122, vehicles 87, food 62, crime 52, weapons 41, celebrities 36. 10,374 are people. The least read has 404 views a month.
 
 What it showed, and what changed:
 
 - **Kinds were missing.** More than one page in four had none. The 28 kinds named under "Since" came from reading them, and things with a kind went from 68.8% of the views to 73.7%.
 - **132 real things had been internal pages**: Hagia Sophia, Topkapi Palace, the Catholic Church, the House of Wisdom. "Museum" and "school" are instances of an internal class to Wikidata. This is the rule change told under "Since", found at this size.
 - **A figure of belief was a fictional character.** The Dajjal is a "literary character" to Wikidata, beside "Quranic figure". A row for that class makes religious figures of him and of ten pages that had no kind, Jesus in Islam, al-Khidr, Elijah and Lot among them. It sits after the religious concepts, so the page on God in Islam, which is both, stays a concept.
-- **Phones.** Half the kept things get 89% or more of their views from phones, and one in a hundred 96% or more. 45 get 97% or more. Most of those are harmless pages a search lands on, a Ukrainian band and a French film among them, and a few are real stars: Kareena Kapoor is at 98%. No share splits the two, so there is still no ceiling.
+- **Phones.** Half the kept things get 89% or more of their views from phones, and one in a hundred 96% or more. 45 get 97% or more. Most of those are harmless pages a search lands on, a Ukrainian band and a French film among them, and a few are real stars: Kareena Kapoor is at 98%. No share splits the two, and there was no ceiling until January 2027 (below).
 - **A word inside a name draws searches too.** The keyword rule matches whole words. The kings of Wessex ("وسكس"), succinic acid ("السكسينيك"), a nude by Renoir and the Bourne films, whose name is "porn" in Arabic letters, are all read far more than they are known. Matching inside words would take Sussex and Saxony with them. So the three found among the 2,000 best known were listed by hand: the Bourne series, another film series named "X", and a hawk whose Arabic name holds the words "big black". The rest stay, real things ranked too high.
 - **What the English build of this size changed** ([its review](2026-12-things-en.md#the-full-build)). 81 pages moved here. 41 went from sport to football, the Champions League and its seasons most of them. 20 air crashes and accidents got a kind, Saudia Flight 163 and the Bhopal disaster among them. Eight unions are no longer international organizations: the unification of Yemen, the union of the Emirates, a United Arab Republic that was only planned. Nissan, Mazda and Jetour are car makers and no brands. Two deaths and a suicide are no disasters. And a companion of the Prophet went from religion to history: he had been a religious figure as a scribe, which is a cleric to Wikidata, and is a commander now.
 - **What January 2027 changed** ([the English review](2026-12-things-en.md#the-full-build)). 416 pages got a kind under the new `vehicles` and `weapons`: 179 aircraft, 174 weapons, 32 ships and 31 military vehicles, the F-35, the AK-47 and the M1 Abrams first among them. 102 things of those kinds are among the 20,000. A season goes by its league: 250 pages went from sport to football, World Cups, Asian Cups, Africa Cups of Nations and seasons of the Saudi, Egyptian, Spanish and English leagues, and the 2030 and 2034 World Cups got a kind. The kind `singer` is `musician`.
 - **A person goes by what they are part of**, when no occupation and no position sorts them. Of many companions of the Prophet Wikidata says that they were one and names no occupation a row takes. 222 pages got a kind as religious figures, 215 companions and seven of the generation after them, and 118 are among the 20,000: Abdullah ibn Masud, Zaynab bint Ali, Umm Salama and Hafsa bint Umar first. No other page moved.
+- **Screening by rule**, in January 2027. `search-bait` was a list of pages found by reading, 18 in the end. It is a bar on the phone share now: a thing is dropped at 97%, or at 98% when it is of home, where well-known Arab actors sit at 96% and 97%. It takes 113 pages here. `erotica` names every erotic genre. A rule reads every claim that is not deprecated, and `adult` a company's industry as well. By these `erotica` takes 120 pages, from 85, and `adult` 226, from 222. `adult-words` ships with the engine, by language, and gained six words: "بورن" is Bourne and Born too, and two Bourne films go with it. Three old books on sex are listed by item. Against the third release of the weekly run, 60 things leave the list of 20,000: 30 by the bar, Kareena Kapoor at place 262 the best known, 18 by `erotica`, six by a word, three by `adult`, and the three books.
 
 Still wrong at this size, beside the lists above:
 

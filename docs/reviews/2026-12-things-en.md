@@ -44,7 +44,7 @@ All twelve totals equal the ones Wikimedia publishes. 24.7 GB was read in 91 min
 
 **The first name on the list was a village in Kentucky.** Programs read it: two million views a month, one in ten from a phone, where half of the top articles have three in four. The reader now keeps each page's views from phones, and a page with under 5% of them in its median month is dropped as `automated`. Nine pages went, a chemical compound and a monitoring product among them. The floor is low on purpose. Of the 60,000 most-read English pages 35 fall under it, and most of the 116 between 5% and 15% are pages people read at a desk. The village passes it, and so does a ball of twine at 15%. The profile names both.
 
-**The other end of the phone share is not cut.** A page read almost only on phones is often one an adult search lands on: of the 60,000 most-read pages 65 have 95% or more, most of them of that kind. No share splits them from real pages. A film series that such searches land on sits at 95.1%, a broadcaster and a phone above it, Cleopatra at 93% and Indian actors at 92%. The sheet now lists the kept things read most on phones, for a person to read.
+**The other end of the phone share is not cut.** A page read almost only on phones is often one an adult search lands on: of the 60,000 most-read pages 65 have 95% or more, most of them of that kind. No share splits them from real pages. A film series that such searches land on sits at 95.1%, a broadcaster and a phone above it, Cleopatra at 93% and Indian actors at 92%. The sheet now lists the kept things read most on phones, for a person to read. A bar came in January 2027 ([below](#the-full-build)).
 
 **An adult search lands on harmless pages.** Third, fifth and eighth on the first list were an action film series, a beer and a film, each named with three or four x's. The profile's `adult-words` rule lists the two spellings. A video site and a domain name whose items say nothing adult are named under `adult-items`.
 
@@ -95,19 +95,20 @@ The "now" columns are a rebuild with the rules as they stand. It fetched nothing
 
 | | pages as built | pages now | share of views now |
 |---|---|---|---|
-| kept | 20,000 | 20,000 | 53.6% |
-| below the cut | 27,026 | 28,020 | 22.4% |
+| kept | 20,000 | 20,000 | 53.4% |
+| below the cut | 27,026 | 27,838 | 22.2% |
 | internal page | 2,212 | 2,212 | 11.2% |
-| kind not mapped | 10,352 | 9,351 | 11.0% |
+| kind not mapped | 10,352 | 9,352 | 11.0% |
 | not an article | 161 | 161 | 0.9% |
-| excluded: adult | 194 | 193 | 0.4% |
+| excluded: adult | 194 | 201 | 0.4% |
+| excluded: erotica | 0 | 155 | 0.3% |
 | excluded: adult words | 18 | 17 | 0.2% |
 | read by programs | 28 | 28 | 0.2% |
 | excluded: read by programs, named | 2 | 2 | 0.1% |
-| excluded: search bait | 0 | 9 | 0.0% |
-| page gone, no item, adult items | 7 | 7 | 0.0% |
+| excluded: search bait | 0 | 28 | 0.1% |
+| page gone, no item, adult items | 7 | 6 | 0.0% |
 
-The kept 20,000 by category: film-tv 8,618, music 1,957, politics 1,467, sport 1,350, geography 1,249, science 899, tech-business 891, arts 821, football 734, history 720, vehicles 293, anime-games 238, crime 226, religion 207, celebrities 206, weapons 76, food 48. 10,325 are people. The least read has 26,372 views a month.
+The kept 20,000 by category: film-tv 8,587, music 1,963, politics 1,477, sport 1,354, geography 1,253, science 905, tech-business 890, arts 819, football 737, history 722, vehicles 295, anime-games 241, crime 226, religion 206, celebrities 200, weapons 77, food 48. 10,327 are people. The least read has 26,372 views a month.
 
 What it showed, and what changed:
 
@@ -130,6 +131,7 @@ Changed in January 2027, on the same state:
 - **Every musician was a `singer`.** The row takes composers and producers too, and Mozart was one. The kind is `musician` now. A row for singers apart from the other musicians was measured and taken back: 1,351 people moved, Lionel Richie and Phil Collins were no singers by it, and 44 singers became actors or something else, their count split in two.
 - **Three x's.** `adult-words` took 23 pages, six of them for a numeral or an alias: XXXTentacion, the 2012 Olympics as the "Games of the XXX Olympiad", Super Bowl XXX, WrestleMania XXX, an army corps and trisomy X. A rule can now name the items it lets through, and the release check lets those hold the word. A thing let through is published with every accepted spelling, so a film whose only match is a stray alias "Xxx" stays out.
 - **A person no occupation sorts goes by a group they are part of.** Nothing moved here: the eight companions of the Prophet among these pages each have an occupation a row takes. On Arabic Wikipedia 222 pages got a kind ([its review](2026-12-things-ar.md#the-full-build)).
+- **Screening by rule.** `search-bait` listed nine pages. It is a bar on the phone share now: a thing read 95% or more on phones is dropped, 28 pages here, the nine among them. The bar runs through real things: Cleopatra sits at 93%, and Indian actors are read 90% to 92% on phones for themselves. `adult-words` ships with the engine, by language. A word in another accepted spelling takes that spelling and leaves the thing, so no item needs letting through: XXXTentacion and the 2012 Olympics stay, and Super Bowl XXX leaves. A rule reads every claim that is not deprecated, and `adult` a company's industry as well: 201 pages from 193. `erotica` is on as in the Arabic profile, 155 pages. Against the second release of the weekly run, 87 things leave the list of 20,000. 73 go by `erotica`, eleven of them among the 2,000 best known, Madonna and Marilyn Monroe among those. Six go by `adult`, five by the bar, Doordarshan at place 484 the best known, two are pages that programs read, and one is Super Bowl XXX.
 
 Still wrong at this size, beside the lists above:
 
