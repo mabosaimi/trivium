@@ -22,8 +22,11 @@ exclusions:
     items: [Q57013596, Q2233787]
   # Read by programs, with enough views from phones to pass the floor: a village in Kentucky at 10%
   # and a ball of twine at 15%, found in the review of 2026-12.
+  # An ad blocker and a web server that programs read in about half of the months: 2% to 5% of the views
+  # came from phones then, and 16% to 29% in the months people read alone. The month of 2026-12 put one
+  # month of each kind in the middle, and the two together pass the floor.
   automated-items:
-    items: [Q6984524, Q4906916]
+    items: [Q6984524, Q4906916, Q19881587, Q306144]
 # The wiki is its audience's own, so its views already say what that audience reads, and the lean is light.
 fame: { w_affinity: 0.05 }
 things: { keep: 20000, candidates: 60000 }
