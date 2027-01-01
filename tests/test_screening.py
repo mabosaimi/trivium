@@ -65,7 +65,8 @@ def test_an_exception_takes_the_values_nearer_to_it():
 
 def test_erotica_is_a_rule_of_its_own(tmp_path):
     only_adult = custom(tmp_path, exclude=["adult"])
-    for soft in (facts(P31=["Q5"], P106=["Q33999", "Q3286043"]), facts(P31=["Q11424"], P136=["Q599558"])):
+    film, book = facts(P31=["Q11424"], P136=["Q599558"]), facts(P31=["Q7725634"], P136=["Q747483"])
+    for soft in (facts(P31=["Q5"], P106=["Q33999", "Q3286043"]), film, book):
         assert out(soft) == "erotica" and out(soft, profile=only_adult) is None
 
 

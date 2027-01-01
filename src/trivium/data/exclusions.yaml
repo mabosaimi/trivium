@@ -14,5 +14,5 @@ erotica:
   any:
     - { property: P106, under: [Q3286043] }
         # erotic photography model, and the Playboy Playmate under it
-    - { property: P136, under: [Q599558] }
-        # erotic film
+    - { property: P136, under: [Q181001] }
+        # erotica, with the erotic film, the erotic thriller and erotic literature under it

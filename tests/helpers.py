@@ -92,6 +92,8 @@ REF_ROWS = [
     {"qid": "Q1027930", "label": "webcam model", "p279": ["Q3286043", "Q852857"]},
     {"qid": "Q3286043", "label": "erotic photography model", "p279": ["Q4610556", "Q852857"]},
     {"qid": "Q185529", "label": "pornographic film", "p31": ["Q201658"], "p279": ["Q291"]},
+    {"qid": "Q599558", "label": "erotic film", "p279": ["Q181001"]},
+    {"qid": "Q747483", "label": "erotic literature", "p279": ["Q8242", "Q181001"]},
     {"qid": "Q131524", "label": "entrepreneur", "p279": ["Q43845"]},
     {"qid": "Q2006045", "label": "business oligarch", "p279": ["Q911554", "Q66384772"]},
     {"qid": "Q911554", "label": "business magnate", "p279": ["Q131524", "Q43845"]},
