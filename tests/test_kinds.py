@@ -49,6 +49,15 @@ def test_a_football_club_is_not_a_sports_team():
     assert kind(facts(P31=["Q476028"])) == Kept("football-club", "football")
 
 
+def test_a_season_goes_with_what_it_is_a_season_of():
+    # To Wikidata a season is a sports season and nothing of football: its league says which sport.
+    assert kind(facts(P31=["Q27020041"], P3450=["Q255633"])) == Kept("football-competition", "football")
+    # The league makes the kind finer, never another. MotoGP is a sports discipline too, and its season no sport.
+    assert kind(facts(P31=["Q27020041"], P3450=["Q10858737"])) == Kept("sports-competition", "sport")
+    # A thing with no kind of its own takes the league's.
+    assert kind(facts(P3450=["Q255633"])) == Kept("football-competition", "football")
+
+
 def test_a_person_by_occupation_in_table_order():
     assert kind(facts(P31=["Q5"], P106=["Q4610556", "Q33999", "Q937857"])) == Kept("footballer", "football")
 

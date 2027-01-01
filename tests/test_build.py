@@ -319,6 +319,13 @@ def test_a_person_is_sorted_by_description_and_by_position(tmp_path):
     assert rows(s, "things", "id, kind") == [("wd:Q21", "actor"), ("wd:Q22", "politician")]
 
 
+def test_a_season_is_told_what_it_is_a_season_of(tmp_path):
+    season = facts("Q31", P31=["Q27020041"], P3450=["Q255633"])
+    s = seed(tmp_path, [page(31, [9, 9, 9], facts=season)])
+    build(s, profile())
+    assert rows(s, "things", "id, kind") == [("wd:Q31", "football-competition")]
+
+
 def test_fame_runs_from_one_down(tmp_path):
     s = seed(tmp_path, [city(11, [10] * 3), city(12, [40] * 3), city(13, [20] * 3), city(14, [30] * 3)])
     build(s, profile())

@@ -9,6 +9,8 @@ from trivium.profile import KindRow, Profile
 from trivium.things.facts import DEPTH, Refs, ThingFacts
 from trivium.things.text import folded
 
+SEASON_OF = "P3450"
+
 
 class Kept(NamedTuple):
     kind: str
@@ -114,6 +116,23 @@ def _of_person(
     return _said(thing, covered, near, rows, refs, languages) or _by_count(covered, rows), jobs or posts
 
 
+def _of_thing(values: list[str], rows: list[KindRow], refs: Refs, instance: bool) -> KindRow | None:
+    """The row with the class nearest to any of the values, the earlier row among equals."""
+    near = [
+        (steps, order)
+        for order, row in enumerate(rows)
+        for value in values
+        if (steps := refs.distance(value, row.classes, _steps(row), row.except_, instance=instance))
+        is not None
+    ]
+    return rows[min(near)[1]] if near else None
+
+
+def _finer(row: KindRow, than: KindRow, refs: Refs) -> bool:
+    """True when a class of the row is a kind of one of the other's."""
+    return any(refs.under(cls, than.classes, instance=False) for cls in row.classes)
+
+
 def classify(
     thing: ThingFacts,
     rows: list[KindRow],
@@ -133,15 +152,12 @@ def classify(
         row, named = _of_person(thing, rows, refs, languages)
     else:
         named = classes
-        near = [
-            (steps, order)
-            for order, row in enumerate(rows)
-            for cls in classes
-            if (steps := refs.distance(cls, row.classes, _steps(row), row.except_, instance=False))
-            is not None
-        ]
-        # The nearest class wins, and the earlier row among equals.
-        row = rows[min(near)[1]] if near else None
+        row = _of_thing(classes, rows, refs, instance=False)
+        # What a thing is a season of makes its kind finer, never another. To Wikidata a season of the Premier
+        # League is a sports season and nothing of football, and MotoGP is a sports discipline too.
+        league = _of_thing(thing.values(SEASON_OF), rows, refs, instance=True)
+        if league and (row is None or _finer(league, row, refs)):
+            row = league
     if row is None:
         return Dropped("unmapped-kind", refs.label(named[0]) if named else "")
     if row.category not in categories:

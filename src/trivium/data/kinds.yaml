@@ -117,7 +117,8 @@ things:
   - { kind: football-club,    category: football,      classes: [Q476028] }
   - { kind: national-football-team, category: football, classes: [Q6979593] }
   # The two international classes fall under the second. They are named because a nearer class wins, and the
-  # Champions League is a "sports league" too. Its editions are sports seasons to Wikidata and nothing of football.
+  # Champions League is a "sports league" too. A season of a league is a "sports season" and nothing of football:
+  # it comes here by what it is a season of.
   - { kind: football-competition, category: football,  classes: [Q15991303, Q1478437, Q34542757, Q34542827, Q123724352] }
       # association football league, competition, international clubs cup, international national teams competition,
       # edition of the UEFA Champions League

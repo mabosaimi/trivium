@@ -564,6 +564,12 @@ def test_refs_follow_a_property_a_rule_names(tmp_path):
     assert refs_of(s, "qid, label") == [("Q2736", "association football")]
 
 
+def test_refs_follow_what_a_season_is_a_season_of(tmp_path):
+    s = State(tmp_path)
+    sync(s, D1, thing("Q1", P3450=["Q255633"]))
+    assert ids_asked(refs_sync(s, D1, ref("Q255633", "Saudi Pro League"))) == [["Q255633"]]
+
+
 def test_refs_stay_fresh_for_a_month(tmp_path):
     s = State(tmp_path)
     sync(s, D1, thing("Q1", P31=["Q515"]))

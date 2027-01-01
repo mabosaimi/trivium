@@ -8,7 +8,7 @@ from trivium.http import Http, HttpError, MwError
 from trivium.state import State, quote
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
-REF_PROPERTIES = ["P31", "P106", "P136", "P39", "P53", "P17", "P27", "P495", "P118"]
+REF_PROPERTIES = ["P31", "P106", "P136", "P39", "P53", "P17", "P27", "P495", "P118", "P3450"]
 ENTITIES = {
     "qid": "VARCHAR",
     "lastrevid": "BIGINT",
