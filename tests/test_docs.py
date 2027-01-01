@@ -9,7 +9,7 @@ from typer.testing import CliRunner
 from trivium.cli import app
 from trivium.contract import Thing
 from trivium.outputs.release import CREDITS
-from trivium.profile import load_profile
+from trivium.profile import Condition, load_profile
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHITECTURE = ROOT / "docs" / "architecture.md"
@@ -128,6 +128,23 @@ def test_the_card_gives_the_sizes_and_categories_the_profiles_ask_for():
         assert f"{profile.things.candidates:,} most-read" in said["Profiles"]
         assert f"the {profile.pools['names'].size:,} best known" in said["Files"]
         assert re.findall(r"`([^`]+)`", listed) == profile.categories
+
+
+def bars(cond: Condition) -> list[float]:
+    """Every bar on the phone share that a rule sets."""
+    found = [] if cond.min_mobile_share is None else [cond.min_mobile_share]
+    return found + [bar for part in (cond.any or []) + (cond.all or []) for bar in bars(part)]
+
+
+def test_the_docs_give_the_phone_bars_the_profiles_set():
+    design = (ROOT / "docs" / "design.md").read_text(encoding="utf-8")
+    # The paragraph gives other shares too, so only what follows this counts.
+    named = design.partition("So a profile sets its own bar")[2].partition("\n")[0]
+    left_out = sections(CARD)["What is left out"]
+    for file in sorted((ROOT / "profiles").glob("*.yaml")):
+        for bar in bars(load_profile(file).exclusions["search-bait"]):
+            assert f"{bar:.0%}" in named, file.stem
+            assert f"{bar:.0%}" in left_out, file.stem
 
 
 def test_the_reference_run_gives_its_build_no_token():

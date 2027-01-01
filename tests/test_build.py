@@ -190,15 +190,15 @@ def test_every_page_of_a_dropped_thing_gets_a_row(tmp_path):
     s = seed(
         tmp_path,
         [
-            page(11, [3, 3, 3], title="الرياض", facts=facts("Q11", **CITY)),
-            page(21, [2, 2, 2], wiki="en.wikipedia", qid="Q11", title="Riyadh"),
-            city(12, [50, 50, 50]),
+            page(11, [30, 30, 30], title="الرياض", facts=facts("Q11", **CITY)),
+            page(21, [20, 20, 20], wiki="en.wikipedia", qid="Q11", title="Riyadh"),
+            city(12, [500, 500, 500]),
         ],
     )
     counts = build(s, profile(wikis=BOTH), keep=1)
     assert rows(s, "dropped", "wiki, page_id, title, qid, views, reason") == [
-        ("ar.wikipedia", 11, "الرياض", "Q11", 3.0, "below-cut"),
-        ("en.wikipedia", 21, "Riyadh", "Q11", 2.0, "below-cut"),
+        ("ar.wikipedia", 11, "الرياض", "Q11", 30.0, "below-cut"),
+        ("en.wikipedia", 21, "Riyadh", "Q11", 20.0, "below-cut"),
     ]
     assert counts == {"kept": 1, "below-cut": 2}
 
@@ -499,7 +499,7 @@ def test_months_with_no_stored_total_cannot_be_built_from(tmp_path):
 
 
 def test_more_things_than_one_read_of_the_table_holds(tmp_path):
-    s = seed(tmp_path, [city(n, [n, n, n]) for n in range(1, 1206)])
+    s = seed(tmp_path, [city(n, [10 * n] * 3) for n in range(1, 1206)])
     assert build(s, profile()) == {"kept": 1205}
     assert rows(s, "things", "count(*), count(distinct id), min(fame), max(fame)") == [
         (1205, 1205, 0.00083, 1.0)

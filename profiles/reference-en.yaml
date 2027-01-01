@@ -6,15 +6,15 @@ audience:
 categories: [geography, history, politics, religion, sport, football, film-tv, music, celebrities, anime-games, tech-business, vehicles, weapons, science, arts, food, crime]
 exclude: [adult, adult-words, adult-items, search-bait, automated-items]
 exclusions:
-  # Read for another reason than the thing, where no word would do: "sex" takes Sex and the City and the
-  # Sex Pistols too. An extension to the
-  # X Window System, four songs, an album and three films, each read 95% or more on phones, found on the
-  # sheet of the full build in 2026-12.
+  # Read for another reason than the thing: an adult search lands on a song, a film or an extension to the
+  # X Window System with a similar name, and such a page is read 95% or more on phones. Half of the list
+  # sits at 74%. No word would do: "sex" takes Sex and the City and the Sex Pistols too.
+  # It takes some real things too, and a page near the bar can cross it when a month comes in.
   search-bait:
-    items: [Q4390685, Q7458862, Q5910356, Q131293205, Q74208810, Q113461555, Q39073689, Q137571681, Q28212248]
-  # Adult with nothing in the facts to say so: a video site, and a domain name that adult searches land on.
+    min_mobile_share: 0.95
+  # Adult with nothing in the facts to say so: a domain name whose site is adult.
   adult-items:
-    items: [Q57013596, Q2233787]
+    items: [Q2233787]
   # Read by programs, with enough views from phones to pass the floor: a village in Kentucky at 10%
   # and a ball of twine at 15%, found in the review of 2026-12.
   # An ad blocker and a web server that programs read in about half of the months: 2% to 5% of the views

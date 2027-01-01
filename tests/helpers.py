@@ -220,7 +220,7 @@ def seed(
 
     A page is {wiki, page_id, title, views, ns, qid, missing, facts, qrank}, with an optional dump_title
     and an optional `mobile`, the share of its views that came from phones, as one number or one a month:
-    all of them unless given.
+    nine in ten unless given. A month of under five views cannot show that share: it rounds to all of them.
     Each wiki's monthly total is `total_views`, or else the views of its pages added up.
     """
     state = State(tmp_path / "state")
@@ -232,7 +232,7 @@ def seed(
                     "page_id": page["page_id"],
                     "views": page["views"][slot],
                     "title": page.get("dump_title", page["title"].replace(" ", "_")),
-                    "mobile": round(page["views"][slot] * _share(page.get("mobile", 1), slot)),
+                    "mobile": round(page["views"][slot] * _share(page.get("mobile", 0.9), slot)),
                 }
                 for page in pages
                 if page["wiki"] == name and page["views"][slot]

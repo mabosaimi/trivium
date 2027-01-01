@@ -91,7 +91,7 @@ The two weights are the profile's. Things are ranked by `raw`, and `fame` is a t
 
 ## What is left out
 
-Pages that are not things, pages that programs read and people do not, kinds that no category covers, things with no name in the language, and adult topics. The screening reads what Wikidata says a thing is, so it misses what Wikidata does not say. Report what slipped through at the [engine's repo](https://github.com/mabosaimi/trivium/issues).
+Pages that are not things, pages that programs read and people do not, kinds that no category covers, things with no name in the language, and adult topics. A thing read almost only on phones is left out too, since an adult search often lands on such a page: at 95% of its views in the English profile, and in the Arabic one at 97%, or 98% for a thing of the home countries. Some real things go with it. The screening reads what Wikidata says a thing is, so it misses what Wikidata does not say. Report what slipped through at the [engine's repo](https://github.com/mabosaimi/trivium/issues).
 
 ## Sources
 
