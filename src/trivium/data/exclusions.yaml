@@ -21,7 +21,9 @@ erotica:
 # Words an adult search is made of. A page with one in its name is read for the word and not for the thing:
 # a film series and a beer in English, a dog's genus and a punk band in Arabic. A profile gets the lists of
 # its languages, and a language with no list is an error. A word is listed in each form it is written in.
+# Some are other words too, and those names go with the rest: "بورن" is also Bourne and Born, "جنس" a genus.
 adult-words:
   keywords:
-    ar: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, xxx, النيك, استمناء, الاستمناء]
+    ar: [جنس, الجنس, جنسي, الجنسي, سكس, إباحي, إباحية, الإباحية, بورن, عارية, العارية, عاهرة, العاهرة, والعاهرة,
+         xxx, النيك, استمناء, الاستمناء]
     en: [xxx, xxxx, porno]

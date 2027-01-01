@@ -248,6 +248,8 @@ def test_what_the_first_real_build_let_through():
     assert out(facts(), "نواضر الأيك في معرفة النيك") == "adult-words"
     assert out(facts(qid="Q3100749", P31=["Q561068"]), "إكس إكس إل") == "adult-items"
     assert out(facts(), "نيك جوناس") is None
+    # A coarse word behind "and" in a film's title. An empire whose name only starts like a listed word stays.
+    assert out(facts(), "الأم والعاهرة") == "adult-words" and out(facts(), "إمبراطورية كانيم-بورنو") is None
 
 
 def test_an_unknown_rule_name_is_an_error(tmp_path):
