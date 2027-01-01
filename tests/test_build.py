@@ -399,6 +399,20 @@ def test_the_least_share_from_phones_comes_from_the_profile(tmp_path):
     assert build(s, profile(fame={"min_mobile_share": 0.01})) == {"kept": 1}
 
 
+def test_a_rule_on_the_share_from_phones_spares_what_is_home(tmp_path):
+    bait = {"all": [{"min_mobile_share": 0.97}, {"home": False}]}
+    s = seed(
+        tmp_path,
+        [
+            city(11, [1000, 1000, 1000], mobile=0.98),
+            page(12, [900, 900, 900], mobile=0.98, facts=facts("Q12", P17=["Q851"], **CITY)),
+            city(13, [800, 800, 800], mobile=0.9),
+        ],
+    )
+    build(s, profile(exclude=["search-bait"], exclusions={"search-bait": bait}))
+    assert reasons(s) == {11: "excluded:search-bait"}
+
+
 def test_the_weights_and_the_clamp_come_from_the_profile(tmp_path):
     riyadh = page(11, [100, 100, 100], qrank=5000, facts=facts("Q11", P17=["Q851"], **CITY))
     s = seed(tmp_path, [riyadh], total_views=10_000)

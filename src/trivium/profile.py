@@ -60,6 +60,10 @@ class Condition(Model):
     living: bool | None = None
     keywords: list[str] | None = None
     items: list[str] | None = None
+    # The share of the thing's views that came from phones is this or more.
+    min_mobile_share: float | None = Field(None, ge=0, le=1)
+    # Whether the thing belongs to one of the audience's home countries.
+    home: bool | None = None
     any: list[Condition] | None = None
     all: list[Condition] | None = None
     # Items the condition never matches, whatever its form: a word takes a Super Bowl numbered XXX too.
@@ -68,9 +72,20 @@ class Condition(Model):
     @model_validator(mode="after")
     def _one_form(self) -> Condition:
         on_property = self.property is not None or self.under is not None or self.present is not None
-        others = [self.living, self.keywords, self.items, self.any, self.all]
+        others = [
+            self.living,
+            self.keywords,
+            self.items,
+            self.min_mobile_share,
+            self.home,
+            self.any,
+            self.all,
+        ]
         if on_property + sum(v is not None for v in others) != 1:
-            raise ValueError("a condition takes exactly one of: property, living, keywords, items, any, all")
+            raise ValueError(
+                "a condition takes exactly one of: "
+                "property, living, keywords, items, min_mobile_share, home, any, all"
+            )
         if on_property and (self.property is None or (self.under is None) == (self.present is None)):
             raise ValueError("a property condition needs the property and either `under` or `present`")
         if self.except_ is not None and self.under is None:

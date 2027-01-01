@@ -1,4 +1,5 @@
 from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
 from importlib import resources
 
 import yaml
@@ -6,6 +7,16 @@ import yaml
 from trivium.profile import Condition, Profile
 from trivium.things.facts import Refs, ThingFacts
 from trivium.things.text import folded
+
+
+@dataclass(frozen=True)
+class Signals:
+    """What a rule may read of a thing beside its facts and its names."""
+
+    # The share of its views that came from phones.
+    mobile: float = 0.0
+    # Whether it belongs to one of the audience's home countries.
+    home: bool = False
 
 
 def words(text: str) -> set[str]:
@@ -53,13 +64,17 @@ def keywords(rules: dict[str, Condition]) -> dict[str, frozenset[str]]:
     return found
 
 
-def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Refs) -> bool:
+def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Refs, signals: Signals) -> bool:
     if thing.qid in (cond.allow or ()):
         return False
     if cond.any is not None:
-        return any(_matches(part, thing, seen, refs) for part in cond.any)
+        return any(_matches(part, thing, seen, refs, signals) for part in cond.any)
     if cond.all is not None:
-        return all(_matches(part, thing, seen, refs) for part in cond.all)
+        return all(_matches(part, thing, seen, refs, signals) for part in cond.all)
+    if cond.min_mobile_share is not None:
+        return signals.mobile >= cond.min_mobile_share
+    if cond.home is not None:
+        return signals.home == cond.home
     if cond.keywords is not None:
         # A keyword with no word in it would be part of every text.
         wanted = [found for keyword in cond.keywords if (found := words(keyword))]
@@ -73,13 +88,19 @@ def _matches(cond: Condition, thing: ThingFacts, seen: list[set[str]], refs: Ref
     return any(refs.under(value, cond.under, apart=cond.except_) for value in thing.every(cond.property))
 
 
-def matches(cond: Condition, thing: ThingFacts, texts: Iterable[str], refs: Refs) -> bool:
-    return _matches(cond, thing, [words(text) for text in texts], refs)
+def matches(
+    cond: Condition, thing: ThingFacts, texts: Iterable[str], refs: Refs, signals: Signals = Signals()
+) -> bool:
+    return _matches(cond, thing, [words(text) for text in texts], refs, signals)
 
 
 def excluded_by(
-    thing: ThingFacts, texts: Iterable[str], rules: dict[str, Condition], refs: Refs
+    thing: ThingFacts,
+    texts: Iterable[str],
+    rules: dict[str, Condition],
+    refs: Refs,
+    signals: Signals = Signals(),
 ) -> str | None:
     """The first rule that matches, or None."""
     seen = [words(text) for text in texts]
-    return next((name for name, rule in rules.items() if _matches(rule, thing, seen, refs)), None)
+    return next((name for name, rule in rules.items() if _matches(rule, thing, seen, refs, signals)), None)

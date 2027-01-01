@@ -12,7 +12,7 @@ from trivium.things.facts import Refs, ThingFacts
 from trivium.things.fame import affinity, median_views, raw_fame
 from trivium.things.kinds import PART_OF, SEASON_OF, Dropped, classify, load_kinds
 from trivium.things.names import name_in
-from trivium.things.screening import excluded_by, load_rules, rule_properties
+from trivium.things.screening import Signals, excluded_by, load_rules, rule_properties
 
 CANDIDATES = {
     "wiki": "VARCHAR",
@@ -182,14 +182,14 @@ def _items(state: State, properties: set[str], least: float) -> Iterator[tuple]:
     cursor = state.con.cursor().execute(
         f"""
         with page as (
-            select c.wiki, c.page_id, p.title, c.title as dump_title, c.views, c.monthly, p.qid
+            select c.wiki, c.page_id, p.title, c.title as dump_title, c.views, c.monthly, c.mobile, p.qid
             from {state.table("candidates")} as c
             join {state.table("pages", PAGES)} as p using (wiki, page_id)
             where {ARTICLE} and c.mobile >= ?
         ),
         item as (
             select qid, list({{'wiki': wiki, 'page_id': page_id, 'title': title, 'dump_title': dump_title,
-                'views': views, 'monthly': monthly}} order by views desc, wiki, page_id) as pages
+                'views': views, 'monthly': monthly, 'mobile': mobile}} order by views desc, wiki, page_id) as pages
             from page group by qid
         ),
         fact as (
@@ -238,12 +238,14 @@ def sort_things(
             return Dropped("no-name")
         texts = [text for name in names.values() if name for text in (name["name"], *name["accept"])]
         texts += [page[title] for page in pages for title in ("title", "dump_title")]
-        if rule := excluded_by(thing, texts, rules, refs):
+        where = regions(thing, refs)
+        at_home = any(code in home for code in where)
+        # Over all of its pages, each weighing what it is read.
+        phones = sum(page["views"] * page["mobile"] for page in pages) / sum(page["views"] for page in pages)
+        if rule := excluded_by(thing, texts, rules, refs, Signals(phones, at_home)):
             return Dropped(f"excluded:{rule}")
         views = median_views([sum(month) for month in zip(*(page["monthly"] for page in pages), strict=True)])
         near = affinity(views / audience, qrank / world if qrank and world else None, fame.affinity_clamp)
-        where = regions(thing, refs)
-        at_home = any(code in home for code in where)
         raw = raw_fame(views, near, at_home, fame.w_affinity, fame.w_home)
         parts = {"views": views, "affinity": round(near, 6), "home": at_home, "raw": round(raw, 6)}
         return {

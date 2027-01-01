@@ -6,7 +6,7 @@ import yaml
 from helpers import NONE, REFS, SOME, facts
 
 from trivium.profile import Condition, load_profile
-from trivium.things.screening import excluded_by, load_rules, matches, rule_properties, words
+from trivium.things.screening import Signals, excluded_by, load_rules, matches, rule_properties, words
 
 REFERENCE = Path("profiles/reference-ar.yaml")
 AR = load_profile(REFERENCE)
@@ -193,6 +193,14 @@ def test_only_the_rules_a_profile_names_apply(tmp_path):
 def test_a_rule_can_name_items():
     rule = Condition(items=["Q3100749"])
     assert matches(rule, facts(qid="Q3100749"), [], REFS) and not matches(rule, facts(qid="Q31007"), [], REFS)
+
+
+def test_a_rule_can_read_the_share_from_phones_and_home():
+    # A foreign thing read almost only on phones is read for its name. One of the audience's own is not.
+    bait = Condition(all=[Condition(min_mobile_share=0.97), Condition(home=False)])
+    assert matches(bait, facts(), [], REFS, Signals(mobile=0.97, home=False))
+    assert not matches(bait, facts(), [], REFS, Signals(mobile=0.969, home=False))
+    assert not matches(bait, facts(), [], REFS, Signals(mobile=0.99, home=True))
 
 
 def test_a_rule_lets_through_the_items_it_allows():
